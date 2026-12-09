@@ -632,3 +632,30 @@ body{font-variant-ligatures:none}
 .legend.rels .rchip{font-size:17px;padding:6px 14px}
 .pile-stat b{white-space:nowrap}
 .live-panel{height:760px}
+
+/* ================= v13 ================= */
+#sc-trail.st-6 #trail-hint{opacity:0!important}
+#sc-lineup.st-2 #lineup-hint{opacity:0}
+.pile-copy ul{display:none}
+.pile-schema{display:block}
+.pile-copy{top:478px}.pile-copy h2{font-size:56px}
+#sc-close .cover-cta{gap:16px}#sc-close .btn{font-size:21px;padding:13px 18px}
+
+/* ================= v14 ================= */
+.close-for{font-family:Inter,sans-serif;font-size:27px;color:#e9dfc8;margin-top:22px;opacity:0;transition:opacity .8s .6s}
+#sc-close.st-1 .close-for{opacity:1}
+.close-run{margin-top:26px}
+#rotate-hint{display:none;position:fixed;left:0;right:0;bottom:0;z-index:999;background:#12100dee;color:#f4ecd8;font:16px/1.4 Inter,sans-serif;text-align:center;padding:18px 20px}
+#rotate-hint b{color:#ffd94d}
+@media (orientation:portrait) and (max-width:700px){#rotate-hint{display:block}}
+
+/* loading and slow-network states for Relate WASM */
+.live-wait{display:flex;align-items:center;gap:14px;font:500 24px Inter,sans-serif;color:#5b4a36;margin-top:34px}
+.live-wait i{width:18px;height:18px;border-radius:50%;border:3px solid #a31f1b;border-top-color:transparent;animation:lw 1s linear infinite}
+@keyframes lw{to{transform:rotate(360deg)}}
+.relate-on .live-wait,.relate-off .live-wait{display:none}
+.live-slow{display:none;font:22px/1.5 Inter,sans-serif;color:#3b352c;margin-top:22px}
+.relate-slow:not(.relate-on):not(.relate-off) .live-slow{display:block}
+.live-slow table{margin-top:14px;border-collapse:collapse;font:20px JBMono,monospace}
+.live-slow th{text-align:left;font:600 15px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7a6a55;padding:6px 28px 6px 0}
+.live-slow td{padding:6px 28px 6px 0;border-top:1px solid #0002}

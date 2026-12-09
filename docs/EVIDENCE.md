@@ -16,6 +16,7 @@ store. Commands run from the repository root after `pip install -r requirements.
 | The 5-row "ask the graph" result | the snippet in the README |
 | The 19-query briefing takes a few milliseconds | `python3 demo/briefing.py`: per-query times and total on the showcase task |
 | The story demo's live scene: 6 `ON_FAIL` rows in the graph, 5 on this route | computed live by Relate WASM in the tab (`docs/relate-explorer/`); on disk: `make graph-stats` (ON_FAIL 6) and the README's "ask the graph" query (5 rows) |
+| Opening scene: over 1,006 trading days a 99% limit allows for about 10 breaches; the textbook (normal) model had 25, the routed run's GARCH-EVT model 12 | cells 4 and 7 of `run:full-v20114-20261208/evt-pot-var` in `docs/trace/data/graph.json` (`Method normal: violations = 25`, `Method garch_evt: violations = 12`, `Number of forecast days (T = N - W): 1006`); 1% of 1,006 ≈ 10 |
 | The live explorer reports 369 nodes and 126 relationships | `docs/relate-explorer/data/graph.json`, the graph export the browser loads |
 | Store pinned by a hash chain | `Meta` node (`corpus_hash`, `manifest`); `bench/freeze-v20114.json`; [router.md](router.md) |
 

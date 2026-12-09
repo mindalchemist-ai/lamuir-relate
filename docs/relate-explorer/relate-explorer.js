@@ -18,6 +18,9 @@ export const highlight = (q) => esc(q)
   .replace(/(:[A-Z_][A-Za-z_]*)/g, '<b>$1</b>').replace(/(\$[a-z_]+)/g, '<u>$1</u>');
 
 // ---------------------------------------------------------------------------------------------------- the database
+// Once the graph is loaded, run() refuses anything that would change it (checked with strings, quoted names and comments removed).
+const WRITES = /(?<![.\w$])(CREATE|MERGE|SET|DELETE|DETACH|REMOVE|DROP|FOREACH)\b(?!\s*:)|(?<![.\w$])(LOAD\s+CSV|CALL\s*\{|CALL\s+[\w.]+\s*\()/i;
+const bare = (q) => String(q).replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, ' ').replace(/'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`[^`]*`/g, "''");
 const keysOf = (rows) => [...new Set(rows.flatMap((r) => Object.keys(r)))].filter((k) => k !== 'type' && k !== 'src' && k !== 'dst');
 const propMap = (v, keys) => '{' + keys.map((k) => `\`${k}\`: ${v}.\`${k}\``).join(', ') + '}';
 
@@ -27,6 +30,7 @@ const propMap = (v, keys) => '{' + keys.map((k) => `\`${k}\`: ${v}.\`${k}\``).jo
  * @param {string|URL} [opts.dataUrl]   graph export, default ./data/graph.json next to this file
  * @param {string|URL} [opts.relateUrl] Relate WASM glue module, default ./vendor/relate/relate.js
  * @param {object} [opts.data]          already-loaded {nodes, edges, meta}; skips the fetch
+ * @param {boolean} [opts.readOnly]     default true: after loading, run() refuses queries that write
  * @returns {Promise<{run: Function, data: object, stats: {loadMs: number, queries: number, nodes: number, relationships: number}}>}
  */
 export async function openRelate(opts = {}) {
@@ -36,7 +40,9 @@ export async function openRelate(opts = {}) {
   await mod.default();
   const db = new mod.RelateDb();
   const stats = { loadMs: 0, queries: 0, nodes: data.nodes.length, relationships: data.edges.length };
+  let readOnly = false;
   const run = (cypher, params) => {
+    if (readOnly && WRITES.test(bare(cypher))) throw new Error('This graph is read-only here. Queries that write (CREATE, MERGE, SET, DELETE, REMOVE, DROP, LOAD, CALL, FOREACH) are not run.');
     const s = performance.now();
     const res = JSON.parse(db.execute(cypher, params ? JSON.stringify(params) : null));
     const ms = performance.now() - s;
@@ -58,7 +64,7 @@ export async function openRelate(opts = {}) {
     if (t === 'TAGGED') run('UNWIND $rows AS e MATCH (a:Method {id: e.src}), (b:Term {name: e.name}) CREATE (a)-[:TAGGED]->(b)', { rows: rows.map((e) => ({ src: e.src, name: e.dst.slice(5) })) });
     else run(`UNWIND $rows AS e MATCH (a {id: e.src}), (b {id: e.dst}) CREATE (a)-[:${t}${props}]->(b)`, { rows });
   }
-  stats.loadMs = performance.now() - t0; stats.queries = 0;
+  stats.loadMs = performance.now() - t0; stats.queries = 0; readOnly = opts.readOnly !== false;
   return { run, data, stats };
 }
 
@@ -68,7 +74,7 @@ export const ASK_CYPHER = `MATCH (m:Method)-[:VALIDATED_BY]->(k:Snippet)\n      
 // ------------------------------------------------------------------------------------------------ one-click questions
 export const QUESTIONS = [
   { ask: 'A check failed. Where do I go next?',
-    cypher: `MATCH (m:Method)-[:VALIDATED_BY]->(k:Snippet)-[f:ON_FAIL]->(t)\nRETURN k.name AS check, f.match AS if_it_reports,\n       coalesce(t.package_label, t.label, t.id) AS go_to, f.action AS then_do` },
+    cypher: `MATCH (m:Method)-[:VALIDATED_BY]->(k:Snippet)-[f:ON_FAIL]->(t)\nRETURN k.name AS check,\n       CASE WHEN f.match = '.' THEN 'any failure' ELSE f.match END AS if_it_reports,\n       coalesce(t.package_label, t.label, t.id) AS go_to, f.action AS then_do` },
   { ask: 'From two phrases in a task to the whole briefing',
     cypher: `MATCH (t:Term)<-[:TAGGED]-(m:Method)-[:REQUIRES*0..2]->(d:Method)\nWHERE t.name IN ['GARCH-EVT', 'Kupiec'] AND d.package IS NOT NULL\nOPTIONAL MATCH (d)-[:IMPLEMENTED_BY]->(f:Snippet)\nOPTIONAL MATCH (d)-[:VALIDATED_BY]->(k:Snippet)-[x:ON_FAIL]->(r)\nRETURN d.package_label AS method, collect(DISTINCT f.name) AS calls,\n       collect(DISTINCT k.name) AS checks, collect(DISTINCT x.match) AS recovers_from` },
   { ask: 'Two hops: what does extreme-loss risk pull in?',
@@ -83,7 +89,8 @@ export const QUESTIONS = [
     cypher: `MATCH (n) RETURN labels(n)[0] AS label, count(*) AS nodes ORDER BY nodes DESC` },
 ];
 
-const cell = (v) => esc(String(typeof v === 'object' && v !== null ? (Array.isArray(v) ? v.filter((x) => x !== null && x !== '').join(', ') : JSON.stringify(v)) : v ?? '').slice(0, 240));
+const clip = (s, n = 600) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
+const cell = (v) => esc(clip(String(typeof v === 'object' && v !== null ? (Array.isArray(v) ? v.filter((x) => x !== null && x !== '').join(', ') : JSON.stringify(v)) : v ?? '')));
 export function tableHtml(rows, limit = 60) {
   if (!rows.length) return '<p class="rx-empty">no rows</p>';
   const ks = Object.keys(rows[0]);
@@ -111,8 +118,9 @@ export function mountExplorer(el, graph, opts = {}) {
     if (cypher !== undefined) { ta.value = cypher; paint(); }
     try {
       const r = graph.run(ta.value);
-      $('.rx-meta').textContent = `${r.rows.length} row${r.rows.length === 1 ? '' : 's'} · ${fmtMs(r.ms)} · computed in this tab`;
-      $('.rx-meta').classList.remove('rx-bad'); $('.rx-out').innerHTML = tableHtml(r.rows); return r;
+      const cap = opts.limit || 60, n = r.rows.length;
+      $('.rx-meta').textContent = `${n > cap ? `showing ${cap} of ${n} rows` : `${n} row${n === 1 ? '' : 's'}`} · ${fmtMs(r.ms)} · computed in this tab`;
+      $('.rx-meta').classList.remove('rx-bad'); $('.rx-out').innerHTML = tableHtml(r.rows, cap); return r;
     } catch (e) { $('.rx-meta').textContent = 'Relate could not run that'; $('.rx-meta').classList.add('rx-bad'); $('.rx-out').innerHTML = `<pre class="rx-err">${esc(e.message)}</pre>`; return null; }
   };
   const ask = (k) => { for (const b of el.querySelectorAll('.rx-qs button')) b.classList.toggle('on', +b.dataset.k === k); return run(qs[k].cypher); };

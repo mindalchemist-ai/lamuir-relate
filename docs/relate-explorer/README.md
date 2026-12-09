@@ -105,7 +105,7 @@ their own, so in the paper theme put the scene on a light surface.
 const { rows, ms } = graph.run('MATCH (m:Method)-[:TAGGED]->(t:Term) RETURN m.package_label, t.name');
 ```
 
-`run` throws an `Error` with Relate's message on a bad query. `rx.QUESTIONS` is the list of one-click questions
+`run` throws an `Error` with Relate's message on a bad query. After loading, the graph is read-only: `run` refuses queries that write (`CREATE`, `MERGE`, `SET`, `DELETE`, `REMOVE`, `DROP`, `LOAD CSV`, `CALL`, `FOREACH`), so a visitor cannot change or empty it. Pass `openRelate({ readOnly: false })` to turn that off. The explorer shows the first 60 rows and says so ("showing 60 of 115 rows"); change it with `mountExplorer(el, graph, { limit })`. `rx.QUESTIONS` is the list of one-click questions
 (`{ask, cypher}`); pass your own list as `mountExplorer(el, graph, { questions })`. `rx.ASK_CYPHER` is the scene's
 query, `rx.highlight(cypher)` is the syntax colouring, `rx.tableHtml(rows)` renders rows.
 
@@ -121,7 +121,7 @@ query, `rx.highlight(cypher)` is the syntax colouring, `rx.tableHtml(rows)` rend
 | Concept | 16 | | VALIDATED_BY | 3 |
 | Meta | 1 | | REPLACES | 1 |
 
-Useful properties: `Method.package_label` (set on the 5 wired method packages), `Term.name`, `Snippet.name`,
+Useful properties: `label` (the card's full title, or a short hand-written name on the 8 nodes the wired relationships touch), `title`, `Method.package_label` (set on the 5 wired method packages), `Term.name`, `Snippet.name`,
 `REQUIRES.provides` and `.when`, `REQUIRES_PARAMETER.param` and `.why`, `IMPLEMENTED_BY.call`,
 `ON_FAIL.match` and `.action`. Corpus hash `8ff45d053dc034fb`, agent version v20114.
 
@@ -140,7 +140,7 @@ Useful properties: `Method.package_label` (set on the 5 wired method packages), 
 ## Tested
 
 Headless Chrome, 2026-12-09: all seven questions return rows (6, 3, 2, 4, 7, 5, 7), a bad query shows Relate's
-parse error, the scene renders at 1620×1080, 1350×900 and inside a 1620×1080 stage scaled down to 900×600, and
+parse error, write queries are refused and the node count stays 369, the scene renders at 1620×1080, 1350×900 and inside a 1620×1080 stage scaled down to 900×600, and
 there are no console errors. The graph loads in about 0.4 s. Not tested in Safari or Firefox.
 
 The two-hop and plan-B questions build on queries from the race version of the demo (`LIVEQ_REQ`, `LIVEQ_PLANB`).

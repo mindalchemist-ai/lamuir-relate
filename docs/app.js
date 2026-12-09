@@ -196,7 +196,7 @@ const trail = { cards: {}, strings: [], tags: [], slips: [], built: false };
     d.addEventListener('click', () => { if (s.mark) { const m = $(`mark[data-p="${s.mark}"]`, trail.sheet); if (m) { m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); } } });
     layer.appendChild(d); trail.slips.push(d);
   });
-  trail.note = el('div', 'trail-note', '<em>SUSPECT № 3 · CAUGHT</em>the config says <b>0.99</b><br>the function wants <b>0.01</b><br><small>two hops from the word “Kupiec”</small>'); layer.appendChild(trail.note);
+  trail.note = el('div', 'trail-note', '<em>TRAP № 3 · FLAGGED</em>the config says <b>0.99</b><br>the function wants <b>0.01</b><br><small>two hops from the word “Kupiec”</small>'); layer.appendChild(trail.note);
 })();
 function trailAnchor(a) {
   if (a.mark) { const m = $(`mark[data-t="${a.mark}"]`, trail.sheet), r = rectOf(m); return { x: r.x + r.w + 2, y: r.y + r.h / 2 }; }
@@ -253,6 +253,7 @@ function trailCam(c) {
 }
 function trailStep(k, c, hero) {
   if (k !== 6) liveHide();
+  closeDrawer();
   buildTrailStrings();
   if (c != null) trailCam(c);
   const last = ST.trailSteps.length - 1;
@@ -382,7 +383,7 @@ const SCENES = [
   ]},
   { id: 'board', name: 'The evidence board', reset() { wide.set('pile'); wide.paths.forEach(p => p._hide()); $('#cnt-nodes').textContent = '0'; $('#cnt-edges').textContent = '0'; $$('#wide-legend .chip.on').forEach(c => c.click()); }, steps: [
     { cap: 'Enter Lamuir, a coding agent for quant and risk teams: third of sixty-one at Agenthon, same score as first.', d: 7.1 },
-    { cap: 'Two hundred sixteen knowledge cards. Before the graph, earlier versions passed this case four runs in seven.', d: 6.25 },
+    { cap: 'Two hundred sixteen knowledge cards, and nothing connecting them.', d: 3.9 },
     { cap: 'So we gave it an evidence board: Relate, Neo4j’s embedded graph. No server.', d: 5.2, on() { wide.set('board'); } },
     { cap: 'Every card pinned. Then string: requires, implemented by, validated by, on fail.', d: 6.15, on() { wide.paths.forEach((p, i) => p._draw(700 + i * 16)); } },
     { cap: 'Now every relationship is one Cypher query away.', d: 3.9,
@@ -498,6 +499,7 @@ const liveReady = (location.protocol === 'file:' ? Promise.reject(new Error('fil
   stage.classList.add('relate-on');
 })).catch(e => { live.failed = true; stage.classList.add('relate-off'); });
 window.__relate = liveReady;
+setTimeout(() => { if (!live.graph && !live.failed) stage.classList.add('relate-slow'); }, 20000);
 function liveHide() { cancelAnimationFrame(live.raf); $('#live-panel').classList.remove('show'); }
 function liveAsk() {
   const panel = $('#live-panel'); cancelAnimationFrame(live.raf);

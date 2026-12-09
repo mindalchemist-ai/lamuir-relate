@@ -45,12 +45,12 @@
       <p class="memo-note">The answer is one number: the loss we should exceed only one day in a hundred.<br>Banks set limits and capital on numbers like it.</p>
       <div class="promise">
         <div class="promise-row">
-          <span class="promise-lab">The textbook model <b>allowed for</b></span>
+          <span class="promise-lab">A 99% limit <b>allows for</b></span>
           <span class="dots" id="dots-promised"></span>
           <span class="promise-n">10 bad days</span>
         </div>
         <div class="promise-row bad">
-          <span class="promise-lab">The market <b>delivered</b></span>
+          <span class="promise-lab">The textbook limit <b>got</b></span>
           <span class="dots" id="dots-delivered"></span>
           <span class="promise-n">25</span>
         </div>
@@ -103,8 +103,8 @@
       <h2><span class="num">216</span> knowledge cards.</h2>
       <p>Field notes from real quant work: methods, conventions, tested code.</p>
       <p class="but">But a pile of notes is not an investigation.</p>
-      <p class="pile-stat">Before the graph, earlier versions passed this task in<br><b>4 benchmark runs of 7.</b></p>
-      <div class="pile-schema"><span>MISSING: WHAT CONNECTS TO WHAT</span><code>(:Term)&lt;-[:TAGGED]-(:Method)-[:REQUIRES]-&gt;(:Method)</code><code>(:Method)-[:REQUIRES_PARAMETER]-&gt;(:Concept)</code><code>(:Method)-[:IMPLEMENTED_BY | :VALIDATED_BY]-&gt;(:Snippet)-[:ON_FAIL]-&gt;(next step)</code></div>
+      <p class="pile-stat"><b>Nothing connects them.</b></p>
+      <div class="pile-schema"><span>MISSING: WHAT CONNECTS TO WHAT</span><code>(:Term)&lt;-[:TAGGED]-(:Method)-[:REQUIRES]-&gt;(:Method)</code><code>(:Method)-[:REQUIRES_PARAMETER]-&gt;(:Concept)</code><code>(:Method)-[:IMPLEMENTED_BY|VALIDATED_BY]-&gt;(:Snippet)-[:ON_FAIL]-&gt;(next step)</code></div>
       <ul>
         <li>Which cards matter for <em>this</em> case?</li>
         <li>What depends on what?</li>
@@ -159,11 +159,20 @@
     </div>
     <div class="paper live-panel" id="live-panel">
       <div class="live-chip"><i></i>SAME GRAPH · LIVE IN THIS BROWSER TAB · RELATE WASM</div>
+      <div class="live-wait"><i></i>Loading Relate (WebAssembly) and the graph…</div>
+      <div class="live-slow">Relate is still loading on this connection. Until it is ready, these are the recorded rows of the same query:
+        <table><tr><th>check</th><th>if it reports</th><th>go to</th></tr>
+        <tr><td>check_backtest</td><td>“not a probability”</td><td>→ VaR and ES</td></tr>
+        <tr><td>check_form4</td><td>any failure</td><td>→ SEC filing parsers</td></tr>
+        <tr><td>check_garch_fit</td><td>“outside the parameter space”</td><td>→ arch package GARCH</td></tr>
+        <tr><td>check_garch_fit</td><td>“likelihood can still be improved”</td><td>→ GARCH(1,1) fit</td></tr>
+        <tr><td>check_garch_fit</td><td>“check units”</td><td>→ arch package GARCH</td></tr>
+        <tr><td>check_backtest</td><td>“label alignment”</td><td>→ VaR coverage tests</td></tr></table></div>
       <div id="live-ask"></div>
       <div class="live-off">Relate's WebAssembly build could not load here. Serve this folder over http (<code>python3 -m http.server</code>) to run this query live.</div>
     </div>
     <div class="drawer" id="drawer"><button class="drawer-x" data-act="close-drawer">×</button><div id="drawer-body"></div></div>
-    <div class="hint explore-only" id="trail-hint">Click any card or string label to open the evidence</div>
+    <div class="hint explore-only" id="trail-hint">Click any card to open the evidence</div>
   </section>
 
   <!-- ============ 6 · THE BRIEF ============ -->
@@ -231,9 +240,11 @@
       <div class="close-vision">The graph doesn’t answer the case. <b>It briefs the agent.</b></div>
       <div class="close-brand">LAMUIR <i>×</i> RELATE</div>
       <div class="close-sub">Give your agent an evidence board.</div>
+      <div class="close-for">For quant and risk teams whose agents write the numbers they report.</div>
       <div class="close-run">Check every number yourself:&nbsp; <code>pip install -r requirements.txt</code> &nbsp;·&nbsp; <code>python3 demo/briefing.py</code></div>
       <div class="cover-cta explore-only-flex">
         <button class="btn primary" data-act="replay">↺&nbsp; Replay the case</button>
+        <button class="btn" data-act="explore">Investigate it yourself</button>
         <button class="btn" data-act="explorer">Open the evidence board <span>live Cypher</span></button>
       </div>
     </div>
@@ -245,6 +256,8 @@
     <div class="paper ex-sheet">
       <button class="ex-x" data-act="close-explorer" title="Back to the case (Esc)">× back to the case</button>
       <div class="ex-kicker">THE EVIDENCE BOARD · LIVE</div>
+      <div class="live-wait"><i></i>Loading Relate (WebAssembly) and the graph…</div>
+      <div class="live-slow">Relate is still loading on this connection (about 3 MB). The Cypher box appears here as soon as it is ready. The film and “Investigate it yourself” work without it.</div>
       <div id="explorer-mount"></div>
       <div class="live-off">Relate's WebAssembly build could not load here. Serve this folder over http (<code>python3 -m http.server</code>) and reload.</div>
       <div class="ex-foot">The same graph the agent reads from <code>store/router-v20114.db</code> (relate-db 1.2.0, Directory mode), loaded here into Relate WASM. No server. Edit the Cypher and run your own.</div>
@@ -268,6 +281,7 @@
   </div>
 </div>
 </div>
+<div id="rotate-hint">This case file is built for a wide screen.<br><b>Turn your phone sideways</b>, or open it on a laptop.</div>
 <script src="data/graph.js"></script>
 <script src="data/story.js"></script>
 <script src="app.js"></script>

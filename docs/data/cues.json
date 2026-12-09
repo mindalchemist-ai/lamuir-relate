@@ -1,6 +1,6 @@
 {
- "version": "Version 12 (hybrid): Aiden voice, live Relate query in the film.",
- "total_seconds": 115.4,
+ "version": "Version 14 (hybrid): Aiden voice, live Relate query in the film.",
+ "total_seconds": 113.05,
  "cues": [
   {
    "cue": 0,
@@ -115,15 +115,15 @@
    "scene": "board",
    "step": 1,
    "start": 40.15,
-   "window": 6.25,
+   "window": 3.9,
    "silent": false,
-   "text": "Two hundred sixteen knowledge cards. Before the graph, earlier versions passed this case four runs in seven."
+   "text": "Two hundred sixteen knowledge cards, and nothing connecting them."
   },
   {
    "cue": 13,
    "scene": "board",
    "step": 2,
-   "start": 46.4,
+   "start": 44.05,
    "window": 5.2,
    "silent": false,
    "text": "So we gave it an evidence board: Relate, Neo4j’s embedded graph. No server."
@@ -132,7 +132,7 @@
    "cue": 14,
    "scene": "board",
    "step": 3,
-   "start": 51.6,
+   "start": 49.25,
    "window": 6.15,
    "silent": false,
    "text": "Every card pinned. Then string: requires, implemented by, validated by, on fail."
@@ -141,7 +141,7 @@
    "cue": 15,
    "scene": "board",
    "step": 4,
-   "start": 57.75,
+   "start": 55.4,
    "window": 3.9,
    "silent": false,
    "text": "Now every relationship is one Cypher query away."
@@ -150,7 +150,7 @@
    "cue": 16,
    "scene": "trail",
    "step": 0,
-   "start": 61.65,
+   "start": 59.3,
    "window": 1.45,
    "silent": false,
    "text": "A new case comes in."
@@ -159,7 +159,7 @@
    "cue": 17,
    "scene": "trail",
    "step": 1,
-   "start": 63.1,
+   "start": 60.75,
    "window": 2.4,
    "silent": false,
    "text": "Words in the task tip off the methods."
@@ -168,7 +168,7 @@
    "cue": 18,
    "scene": "trail",
    "step": 2,
-   "start": 65.5,
+   "start": 63.15,
    "window": 2.2,
    "silent": false,
    "text": "Each method names what it needs."
@@ -177,7 +177,7 @@
    "cue": 19,
    "scene": "trail",
    "step": 3,
-   "start": 67.7,
+   "start": 65.35,
    "window": 4.5,
    "silent": false,
    "text": "Then an expert’s questions. Strictly above, or at-or-above?"
@@ -186,7 +186,7 @@
    "cue": 20,
    "scene": "trail",
    "step": 4,
-   "start": 72.2,
+   "start": 69.85,
    "window": 4.35,
    "silent": false,
    "text": "Search finds what sounds alike. The graph follows what the method requires."
@@ -195,7 +195,7 @@
    "cue": 21,
    "scene": "trail",
    "step": 5,
-   "start": 76.55,
+   "start": 74.2,
    "window": 3.3,
    "silent": false,
    "text": "A tested function. And a test to check it."
@@ -204,7 +204,7 @@
    "cue": 22,
    "scene": "trail",
    "step": 6,
-   "start": 79.85,
+   "start": 77.5,
    "window": 7.4,
    "silent": false,
    "text": "And when a check fails? Plan B is already on the board. That query just ran, live, in this browser tab."
@@ -213,7 +213,7 @@
    "cue": 23,
    "scene": "brief",
    "step": 0,
-   "start": 87.25,
+   "start": 84.9,
    "window": 2.3,
    "silent": false,
    "text": "All of it sealed into one case brief…"
@@ -222,7 +222,7 @@
    "cue": 24,
    "scene": "brief",
    "step": 1,
-   "start": 89.55,
+   "start": 87.2,
    "window": 2.2,
    "silent": false,
    "text": "Every hop is a query you can read."
@@ -231,7 +231,7 @@
    "cue": 25,
    "scene": "brief",
    "step": 2,
-   "start": 91.75,
+   "start": 89.4,
    "window": 2.2,
    "silent": false,
    "text": "Now the code follows the clues."
@@ -240,7 +240,7 @@
    "cue": 26,
    "scene": "brief",
    "step": 3,
-   "start": 93.95,
+   "start": 91.6,
    "window": 3.75,
    "silent": false,
    "text": "And every clue leaves fingerprints, from graph to grader."
@@ -249,7 +249,7 @@
    "cue": 27,
    "scene": "verdict",
    "step": 0,
-   "start": 97.7,
+   "start": 95.35,
    "window": 4.9,
    "silent": false,
    "text": "The verdict: twelve routed cases. Four solved becomes seven. None lost."
@@ -258,7 +258,7 @@
    "cue": 28,
    "scene": "verdict",
    "step": 1,
-   "start": 102.6,
+   "start": 100.25,
    "window": 4.6,
    "silent": false,
    "text": "And this case? Four passes in seven runs before. Six for six since."
@@ -267,7 +267,7 @@
    "cue": 29,
    "scene": "verdict",
    "step": 2,
-   "start": 107.2,
+   "start": 104.85,
    "window": 1.4,
    "silent": false,
    "text": "Case closed."
@@ -276,7 +276,7 @@
    "cue": 30,
    "scene": "close",
    "step": 0,
-   "start": 108.6,
+   "start": 106.25,
    "window": 3.2,
    "silent": false,
    "text": "The graph doesn’t answer the case. It briefs the agent."
@@ -285,7 +285,7 @@
    "cue": 31,
    "scene": "close",
    "step": 1,
-   "start": 111.8,
+   "start": 109.45,
    "window": 3.6,
    "silent": false,
    "text": "Lamuir and Relate. Give your agent an evidence board."

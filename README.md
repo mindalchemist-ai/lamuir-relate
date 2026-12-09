@@ -250,7 +250,8 @@ python3 -m http.server 5172 --directory docs      # open http://localhost:5172
 
 Plain HTML, CSS and JavaScript, no build step. Press Play for the narrated two-minute story, or step through it and
 click any card on the evidence board. "Open the evidence board" opens a live Cypher explorer: Relate WASM, running
-on an in-memory copy of the same graph in your tab. `python3 demo/verify_queries.py store/router-v20114.db` re-runs the Cypher
+on an in-memory copy of the same graph in your tab. Ask it anything; it is read-only (queries that would write are
+refused, and nothing you run can touch the committed store). `python3 demo/verify_queries.py store/router-v20114.db` re-runs the Cypher
 behind every number on screen. Details: [docs/DEMO.md](docs/DEMO.md).
 
 ### e. More commands (no key)
