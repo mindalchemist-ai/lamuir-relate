@@ -1,17 +1,20 @@
 # Lamuir × Relate
 
-**Models guess. Graphs know.**
+**Models guess. Graphs know.** An AI coding agent for quantitative finance, briefed by a Relate knowledge graph before it writes a line of code.
 
-Lamuir is an AI coding agent for quantitative finance. Relate turns everything it knows into a graph that runs
-inside the repo. Before the agent writes a single line of code, the graph briefs it: which method the task calls
-for, which decisions that method forces, which tested function computes it, which check proves it, and where to go
-when the check fails.
-
-**The graph does not answer the task. It briefs the agent.**
+**[▶ Watch the 2-minute video](<VIDEO_URL>)** · **[Try the live demo](<DEMO_URL>)**: the real graph runs in your browser tab, no install, no key · [Run it locally in 60 seconds](#4-setup-and-run)
 
 [![The Number That Looked Right: the story demo](docs/img/cover.jpg)](<DEMO_URL>)
 
-▶ **Video:** <VIDEO_URL> · 🔎 **Live demo:** <DEMO_URL> · 💻 **Try it in 60 seconds:** [Setup](#4-setup-and-run)
+Lamuir turns everything it knows into a graph that ships inside the repo and runs embedded in Relate. Before the agent
+writes a single line of code, the graph briefs it: which method the task calls for, which decisions that method
+forces, which tested function computes it, which check proves it, and where to go when the check fails.
+
+**The graph does not answer the task. It briefs the agent.**
+
+**Contents:** [Why it matters](#why-this-matters) · [What it is](#1-what-lamuir--relate-is) · [Use case](#2-use-case) ·
+[How it uses Relate](#3-how-it-uses-relate) · [Setup and run](#4-setup-and-run) · [Where the data lives](#5-where-the-data-lives) ·
+[Results](#results) · [How it works](#how-it-works) · [Disclosures](#disclosures) · [License](#license)
 
 ---
 
@@ -62,7 +65,8 @@ call and its input contract, the check to run, and the next step when the check 
 
 Every figure is mapped to a file or a query in [docs/EVIDENCE.md](docs/EVIDENCE.md).
 
-**In plain words**
+<details>
+<summary><b>In plain words</b>: the finance and project terms used below</summary>
 
 | Term | Meaning |
 |---|---|
@@ -74,6 +78,8 @@ Every figure is mapped to a file or a query in [docs/EVIDENCE.md](docs/EVIDENCE.
 | Method package | a method the graph can brief end to end: decisions, tested function, check, fallback |
 | QF-Bench | QuantitativeFinance-Bench, 86 finance coding tasks, each graded by hidden tests the agent never sees |
 | Baseline / submission run | one full benchmark run of the agent before graph routing (v20102) and of the submitted version (v20114) |
+
+</details>
 
 ## 3. How it uses Relate
 
@@ -338,28 +344,25 @@ Deeper: [docs/ontology.md](docs/ontology.md) (what every node and edge means, an
 
 ## Disclosures
 
-**Reused from before the contest.** The Lamuir agent at its base version v20102: the solver, the model loop, the
-tested reference functions and the knowledge cards. In this repository they sit inside
-`bench/versions/v20114/` (`solve.py`, `solver_agent_v205l.py`, `mini_driver.py`, `msw/`, `msw_session/`,
-`peek_data_v7.py`, `profile_data.py`, `qfref/`), together with the benchmark runner `bench/scripts/` and
-`bench/docker/`.
-
-**Built during the contest (from November 11, 2026).** The Relate graph and router (`lamuir_router/`, `store/`),
-the run-evidence store and its export (`docs/trace/data/`), the method packages
-(`bench/versions/v20114/qfref/qfref/entries/graph_packages.json`) and the agent's graph-route step and later changes
-(listed in `bench/versions/v20114/CHANGES.md`), the `--graph-route` option of `bench/scripts/run_qfbench.py`, the
-evaluations (`eval/`, `evidence/`, `bench/runs/`), the tests (`tests/`), and the demos (`demo/`, `docs/`).
-
-**AI tools.** Claude Code (Anthropic) wrote most of the code and documentation under the authors' direction; Codex
-(OpenAI) reviewed designs and code.
-
-**Paid services.** Benchmark runs call NVIDIA Nemotron 3 Super 120B on Nebius Token Factory with your own key. The
-demo, the graph and the tests need no key.
-
-**Third-party material.** Docstrings of numpy, pandas, scipy (BSD-3-Clause) and arch (NCSA) quoted in knowledge
-cards; Relate WASM (Apache-2.0) in the trace viewer; sentences of QuantitativeFinance-Bench tasks (CC BY-NC 4.0) in
-route records and the demo; fonts under SIL OFL 1.1 and Apache-2.0. The narration is synthesized speech, generated
-locally with Qwen3-TTS (Apache-2.0); there is no third-party music. Details: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **Reused from before the contest:** the Lamuir agent at its base version v20102: solver, model loop, tested
+  reference functions and knowledge cards. In this repo they sit inside `bench/versions/v20114/` (`solve.py`,
+  `solver_agent_v205l.py`, `mini_driver.py`, `msw/`, `msw_session/`, `peek_data_v7.py`, `profile_data.py`, `qfref/`),
+  with the benchmark runner in `bench/scripts/` and `bench/docker/`.
+- **Built during the contest (from November 11, 2026):** the Relate graph and router (`lamuir_router/`, `store/`); the
+  run-evidence export (`docs/trace/data/`); the method packages
+  (`bench/versions/v20114/qfref/qfref/entries/graph_packages.json`), the agent's graph-route step and later changes
+  (listed in `bench/versions/v20114/CHANGES.md`); the `--graph-route` option of `bench/scripts/run_qfbench.py`; the
+  evaluations and evidence (`eval/`, `evidence/`, `bench/runs/`); the tests (`tests/`); the demos (`demo/`, `docs/`).
+- **AI tools:** Claude Code (Anthropic) wrote most of the code and documentation under the authors' direction; Codex
+  (OpenAI) reviewed designs and code.
+- **Paid services:** Nebius Token Factory (model `nvidia/nemotron-3-super-120b-a12b`, key in `NEBIUS_API_KEY`), only
+  for full benchmark runs. The demo, the graph and the tests need no key.
+- **Third-party material:** numpy, pandas and scipy docstrings (BSD-3-Clause) and arch docstrings (NCSA) quoted in
+  knowledge cards; Relate WASM (Apache-2.0) in the story demo and the trace viewer; QuantitativeFinance-Bench task
+  sentences (CC BY-NC 4.0) in route records and the demo; fonts under SIL OFL 1.1 and Apache-2.0. Details:
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **Audio:** the narration is synthesized speech generated locally with Qwen3-TTS (Apache-2.0). There is no
+  third-party music and no sound effects; the narration clips are the film's only audio.
 
 ## License
 

@@ -1,10 +1,11 @@
 # Case File B — "The Number That Looked Right"
 
 An interactive detective story about Lamuir × Relate. An AI agent writes risk code that runs clean and is quietly
-wrong; Lamuir solves the case because Relate turned its 216 knowledge cards into an evidence board.
+wrong; Lamuir goes in briefed, because Relate turned its 216 knowledge cards into an evidence board.
 
 **What connects to what.** The graph lives in one Relate store (`relate-db 1.2.0`, Directory mode, no server):
-369 nodes and 126 relationships.
+369 nodes and 126 relationships. The 216 knowledge cards are the 115 Method, 16 Concept and 85 APIRef nodes; the
+other 153 nodes are 39 Snippet, 27 Term, 86 Task and 1 Meta.
 
 ```
 (:Term)<-[:TAGGED]-(:Method)-[:REQUIRES]->(:Method)          words in a task find methods; methods name what they depend on
@@ -30,7 +31,7 @@ Relate parts need the local server above.
 
 ## Three ways in
 
-- **Play the case**: autoplay with narration and captions, 1:53. This is the cut for the submission video.
+- **Play the case**: autoplay with narration and captions, 1:55. This is the cut for the submission video.
 - **Investigate it yourself**: step with the arrow keys, click the suspects, click any card on the close-up board
   to read the real evidence, hover the 369 pins on the wide board, filter by node type.
 
@@ -102,7 +103,7 @@ comparison (`strict`), found two relationships away from the word "Kupiec" in th
 
 `relate-explorer/` is the shared module that loads the graph export (`relate-explorer/data/graph.json`) into
 `@relate/relate-wasm` 1.5.0 (Apache 2.0, vendored) and provides the Cypher box and the "a check failed, where do I
-go next?" scene used at 1:17 in the film. The rows in that scene are computed in the tab when the page loads;
+go next?" scene used at 1:19 in the film. The rows in that scene are computed in the tab when the page loads;
 nothing is pre-baked. It is the same graph the agent reads, not the same store: the agent reads
 `store/router-v20114.db` on disk with `relate-db` 1.2.0 in Directory mode, the browser holds an in-memory copy.
 

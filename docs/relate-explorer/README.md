@@ -13,9 +13,10 @@ No framework, no build step, no network requests outside this folder.
 
 ```
 relate-explorer/
-  relate-explorer.js     the module (ES module, about 177 lines)
+  relate-explorer.js     the module (ES module, about 222 lines)
   relate-explorer.css    styles, all scoped under .rx
-  data/graph.json        the graph export (250 KB)
+  data/graph.json        the graph export (260 KB)
+  data/precomputed.json  saved answers for the one-click questions, shown only if Relate fails to load
   vendor/relate/         @relate/relate-wasm 1.5.0 (Apache 2.0), 7.3 MB of WebAssembly
   index.html             standalone page: scene on top, explorer below
   examples/embed.html    the module inside a fixed-size stage scaled with a CSS transform, in the paper theme
@@ -60,6 +61,29 @@ to its own URL.
 ```
 
 Open the graph once and pass the same `graph` object to both mounts.
+
+### Loading and fallback
+
+Both mount functions also take the **promise** from `openRelate()`, so you can mount before Relate has loaded:
+
+```js
+const opening = rx.openRelate();                       // no await
+const scene = rx.mountAskScene(askEl, opening, { theme: 'paper' });
+rx.mountExplorer(explorerEl, opening, { theme: 'paper' });
+```
+
+- While the promise is pending, each element shows "Loading Relate…".
+- If Relate has not loaded after `timeout` milliseconds (default 20000), or fails to start, the element shows
+  answers saved from the same queries (`data/precomputed.json`) and says so: the scene's kicker and the meta lines
+  read "saved answer" and never "computed in this tab". Only the one-click questions have saved answers.
+- If Relate arrives after the timeout, the element switches to the live graph by itself.
+- The handle works straight away (`seek`, `play`, `ask`, `run` wait or do nothing until something is mounted) and
+  adds `handle.ready` (the promise) and `handle.live` (true once the live graph is showing). Check `handle.live`
+  before recording, so a film never captures saved answers by accident.
+- Passing an already-loaded `graph`, as in the first example, behaves exactly as before.
+- The standalone `index.html` mounts this way, with the 20-second fallback. Its hints depend on context: opened from disk it says to serve the folder over http, and on a web host it says Relate could not start and that the answers shown are saved ones.
+
+Regenerate `data/precomputed.json` if you change the graph or the questions; its keys are the exact query strings.
 
 ### The scene on a timeline
 
@@ -107,7 +131,7 @@ const { rows, ms } = graph.run('MATCH (m:Method)-[:TAGGED]->(t:Term) RETURN m.pa
 
 `run` throws an `Error` with Relate's message on a bad query. After loading, the graph is read-only: `run` refuses queries that write (`CREATE`, `MERGE`, `SET`, `DELETE`, `REMOVE`, `DROP`, `LOAD CSV`, `CALL`, `FOREACH`), so a visitor cannot change or empty it. Pass `openRelate({ readOnly: false })` to turn that off. The explorer shows the first 60 rows and says so ("showing 60 of 115 rows"); change it with `mountExplorer(el, graph, { limit })`. `rx.QUESTIONS` is the list of one-click questions
 (`{ask, cypher}`); pass your own list as `mountExplorer(el, graph, { questions })`. `rx.ASK_CYPHER` is the scene's
-query, `rx.highlight(cypher)` is the syntax colouring, `rx.tableHtml(rows)` renders rows.
+query, `rx.highlight(cypher)` is the syntax colouring, `rx.tableHtml(rows)` renders rows. List values (arrays, and plain `a|b|c` alternations such as `ON_FAIL.match`) are shown as separate chips.
 
 ## What is in the graph
 
@@ -140,7 +164,8 @@ Useful properties: `label` (the card's full title, or a short hand-written name 
 ## Tested
 
 Headless Chrome, 2026-12-09: all seven questions return rows (6, 3, 2, 4, 7, 5, 7), a bad query shows Relate's
-parse error, write queries are refused and the node count stays 369, the scene renders at 1620×1080, 1350×900 and inside a 1620×1080 stage scaled down to 900×600, and
+parse error, write queries are refused and the node count stays 369, the loading state, the timeout fallback, a late arrival and a
+failed start all behave as described, the scene renders at 1620×1080, 1350×900 and inside a 1620×1080 stage scaled down to 900×600, and
 there are no console errors. The graph loads in about 0.4 s. Not tested in Safari or Firefox.
 
 The two-hop and plan-B questions build on queries from the race version of the demo (`LIVEQ_REQ`, `LIVEQ_PLANB`).

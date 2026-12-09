@@ -103,109 +103,109 @@ Then string: requires, implemented by, validated by, on fail.
 Now every relationship is one Cypher query away.
 
 27
-00:00:59,420 --> 00:01:00,823
+00:01:00,520 --> 00:01:01,923
 A new case comes in.
 
 28
-00:01:00,853 --> 00:01:02,925
+00:01:01,953 --> 00:01:04,025
 Words in the task tip off the methods.
 
 29
-00:01:03,253 --> 00:01:05,393
+00:01:04,353 --> 00:01:06,493
 Each method names what it needs.
 
 30
-00:01:05,453 --> 00:01:07,111
+00:01:07,353 --> 00:01:09,011
 Then an expert's questions.
 
 31
-00:01:07,183 --> 00:01:09,749
+00:01:09,083 --> 00:01:11,649
 Strictly above, or at-or-above?
 
 32
-00:01:09,953 --> 00:01:11,781
+00:01:11,853 --> 00:01:13,681
 Search finds what sounds alike.
 
 33
-00:01:11,853 --> 00:01:14,279
+00:01:13,753 --> 00:01:16,179
 The graph follows what the method requires.
 
 34
-00:01:14,320 --> 00:01:15,706
+00:01:16,220 --> 00:01:17,606
 A tested function.
 
 35
-00:01:15,746 --> 00:01:17,227
+00:01:17,646 --> 00:01:19,127
 And a test to check it.
 
 36
-00:01:17,620 --> 00:01:19,093
+00:01:19,520 --> 00:01:20,993
 And when a check fails?
 
 37
-00:01:19,133 --> 00:01:21,014
+00:01:21,033 --> 00:01:22,914
 Plan B is already on the board.
 
 38
-00:01:21,086 --> 00:01:24,221
+00:01:22,986 --> 00:01:26,121
 That query just ran, live, in this browser tab.
 
 39
-00:01:25,020 --> 00:01:27,245
+00:01:26,920 --> 00:01:29,145
 All of it sealed into one case brief
 
 40
-00:01:27,320 --> 00:01:29,320
+00:01:29,220 --> 00:01:31,220
 Every hop is a query you can read.
 
 41
-00:01:29,520 --> 00:01:31,625
+00:01:31,420 --> 00:01:33,525
 Now the code follows the clues.
 
 42
-00:01:31,720 --> 00:01:35,423
+00:01:33,620 --> 00:01:37,323
 And every clue leaves fingerprints, from graph to grader.
 
 43
-00:01:35,453 --> 00:01:37,610
+00:01:37,353 --> 00:01:39,510
 The verdict: twelve routed cases.
 
 44
-00:01:37,682 --> 00:01:39,388
+00:01:39,582 --> 00:01:41,288
 Four solved becomes seven.
 
 45
-00:01:39,428 --> 00:01:40,222
+00:01:41,328 --> 00:01:42,122
 None lost.
 
 46
-00:01:40,353 --> 00:01:41,415
+00:01:42,253 --> 00:01:43,315
 And this case?
 
 47
-00:01:41,445 --> 00:01:43,469
+00:01:43,345 --> 00:01:45,369
 Four passes in seven runs before.
 
 48
-00:01:43,541 --> 00:01:44,860
+00:01:45,441 --> 00:01:46,760
 Six for six since.
 
 49
-00:01:44,953 --> 00:01:45,743
+00:01:46,853 --> 00:01:47,643
 Case closed.
 
 50
-00:01:46,353 --> 00:01:48,066
+00:01:48,253 --> 00:01:49,966
 The graph doesn't answer the case.
 
 51
-00:01:48,138 --> 00:01:49,271
+00:01:50,038 --> 00:01:51,171
 It briefs the agent.
 
 52
-00:01:49,553 --> 00:01:50,807
+00:01:51,453 --> 00:01:52,707
 Lamuir and Relate.
 
 53
-00:01:50,879 --> 00:01:52,606
+00:01:52,779 --> 00:01:54,506
 Give your agent an evidence board.

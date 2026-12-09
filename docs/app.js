@@ -386,13 +386,13 @@ const SCENES = [
     { cap: 'Two hundred sixteen knowledge cards, and nothing connecting them.', d: 3.9 },
     { cap: 'So we gave it an evidence board: Relate, Neo4j’s embedded graph. No server.', d: 5.2, on() { wide.set('board'); } },
     { cap: 'Every card pinned. Then string: requires, implemented by, validated by, on fail.', d: 6.15, on() { wide.paths.forEach((p, i) => p._draw(700 + i * 16)); } },
-    { cap: 'Now every relationship is one Cypher query away.', d: 3.9,
+    { cap: 'Now every relationship is one Cypher query away.', d: 5.0,
       on() { wide.paths.forEach(p => p._draw(0)); countUp($('#cnt-nodes'), 369, 1600); countUp($('#cnt-edges'), 126, 2000); } },
   ]},
   { id: 'trail', name: 'Follow the string', reset: trailReset, steps: [
     { cap: 'A new case comes in.', d: 1.45, on: () => trailStep(0, 0) },
     { cap: 'Words in the task tip off the methods.', d: 2.4, on: () => trailStep(1, 1) },
-    { cap: 'Each method names what it needs.', d: 2.2, on: () => trailStep(2, 2) },
+    { cap: 'Each method names what it needs.', d: 3.0, on: () => trailStep(2, 2) },
     { cap: 'Then an expert’s questions. Strictly above, or at-or-above?', d: 4.5, on: () => trailStep(3, 3) },
     { cap: 'Search finds what sounds alike. The graph follows what the method requires.', d: 4.35, on: () => trailStep(3, 6, 5) },
     { cap: 'A tested function. And a test to check it.', d: 3.3, on: () => { trailStep(4, 4); later(() => trailStep(5, 5), 1500); } },
@@ -527,7 +527,16 @@ function playClip(c, done) {
   let fired = false; const fin = () => { if (!fired) { fired = true; done(); } };
   clipAudio = new Audio('voice/' + c.file); clipAudio.playbackRate = speed;
   clipAudio.onended = fin; clipAudio.onerror = fin;
-  const pr = clipAudio.play(); if (pr && pr.catch) pr.catch(fin);
+  const pr = clipAudio.play(); if (pr && pr.catch) pr.catch(e => { if (e && e.name === 'NotAllowedError' && Q.get('hold') !== '1') soundGate(); else fin(); });
+}
+/* browsers block audio until the first click: stop, and offer one clear button instead of playing silently */
+function soundGate() {
+  if ($('#sound-gate')) return;
+  pause(); go(0, 0, { instant: true }); setMode('idle');
+  const g = el('div', '', '<button class="sg-go">▶ Play with sound</button><button class="sg-mute">or watch silently, with captions</button>'); g.id = 'sound-gate';
+  stage.appendChild(g);
+  $('.sg-go', g).onclick = () => { g.remove(); play([0, 0]); };
+  $('.sg-mute', g).onclick = () => { g.remove(); state.voice = false; play([0, 0]); };
 }
 let clipsReady = Promise.resolve();
 if (Q.get('voice') !== '0') {

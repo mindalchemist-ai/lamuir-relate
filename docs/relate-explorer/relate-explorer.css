@@ -67,3 +67,13 @@
 .rx[data-rx-theme="paper"] .rx-rows tr.rx-feat.rx-on td { background: rgba(255, 217, 77, .55); }
 /* browsers without container query units (before Safari 16, Firefox 110): size the scene from the window instead */
 @supports not (font-size: 1cqw) { .rx-s-in { font-size: clamp(8px, 1.05vw, 28px); } }
+
+/* ------------------------------------------------------------------ loading and fallback */
+.rx-loading { display: flex; align-items: center; justify-content: center; gap: .7em; width: 100%; min-height: 6em; color: var(--rx-dim); font: .95em var(--rx-mono); letter-spacing: .06em; }
+.rx-loading.rx-failed { color: var(--rx-warn); }
+.rx-spin { width: 1em; height: 1em; border-radius: 50%; border: .16em solid var(--rx-line); border-top-color: var(--rx-accent); animation: rx-spin .9s linear infinite; }
+@keyframes rx-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rx-spin { animation: none; } }
+
+/* list values in the results table */
+.rx-chipv { display: inline-block; margin: .1em .15em .1em 0; padding: .05em .55em; border: 1px solid var(--rx-line); border-radius: .5em; background: var(--rx-chip); }

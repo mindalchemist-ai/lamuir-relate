@@ -90,7 +90,10 @@ export const QUESTIONS = [
 ];
 
 const clip = (s, n = 600) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
-const cell = (v) => esc(clip(String(typeof v === 'object' && v !== null ? (Array.isArray(v) ? v.filter((x) => x !== null && x !== '').join(', ') : JSON.stringify(v)) : v ?? '')));
+// A list (an array, or a plain "a|b|c" alternation such as ON_FAIL.match) is shown as separate chips, never joined with a bare "|".
+const parts = (v) => (Array.isArray(v) ? v.flatMap(parts) : v === null || v === undefined || v === '' ? []
+  : typeof v === 'object' ? [JSON.stringify(v)] : typeof v === 'string' && v.includes('|') && !/[()[\]\\^$*+?{}]/.test(v) ? v.split('|').map((x) => x.trim()).filter(Boolean) : [String(v)]);
+const cell = (v) => { const ps = parts(v); return ps.length > 1 || Array.isArray(v) ? ps.map((x) => `<span class="rx-chipv">${esc(clip(x))}</span>`).join(' ') : esc(clip(ps[0] ?? '')); };
 export function tableHtml(rows, limit = 60) {
   if (!rows.length) return '<p class="rx-empty">no rows</p>';
   const ks = Object.keys(rows[0]);
@@ -104,10 +107,11 @@ export function tableHtml(rows, limit = 60) {
  * @param {object} [opts] {title, subtitle, questions, first}  `first` is the index of the question run on mount (-1 for none)
  * @returns {{ask: (i: number) => void, run: (cypher?: string) => object, destroy: () => void}}
  */
-export function mountExplorer(el, graph, opts = {}) {
+export function mountExplorer(el, graph, opts = {}) { return deferred(el, graph, opts, explorer, 'rx-explorer'); }
+function explorer(el, graph, opts) {
   const qs = opts.questions || QUESTIONS, st = graph.stats || {};
   el.classList.add('rx', 'rx-explorer'); if (opts.theme) el.dataset.rxTheme = opts.theme;
-  el.innerHTML = `<div class="rx-head"><b>${esc(opts.title || 'Ask the graph')}</b><span>${esc(opts.subtitle || `Relate is running in this tab${st.nodes ? ` · ${st.nodes} nodes · ${st.relationships} relationships` : ''}. Every answer is computed here.`)}</span></div>
+  el.innerHTML = `<div class="rx-head"><b>${esc(opts.title || 'Ask the graph')}</b><span>${esc(graph.offline ? `${graph.offline} The one-click questions show answers saved from the same queries.` : opts.subtitle || `Relate is running in this tab${st.nodes ? ` · ${st.nodes} nodes · ${st.relationships} relationships` : ''}. Every answer is computed here.`)}</span></div>
     <div class="rx-qs">${qs.map((q, k) => `<button type="button" data-k="${k}">${esc(q.ask)}</button>`).join('')}</div>
     <div class="rx-editor"><pre class="rx-hl" aria-hidden="true"></pre><textarea class="rx-q" spellcheck="false" aria-label="Cypher query"></textarea></div>
     <div class="rx-bar"><button type="button" class="rx-run">Run in Relate</button><span class="rx-meta"></span></div>
@@ -119,9 +123,9 @@ export function mountExplorer(el, graph, opts = {}) {
     try {
       const r = graph.run(ta.value);
       const cap = opts.limit || 60, n = r.rows.length;
-      $('.rx-meta').textContent = `${n > cap ? `showing ${cap} of ${n} rows` : `${n} row${n === 1 ? '' : 's'}`} · ${fmtMs(r.ms)} · computed in this tab`;
+      $('.rx-meta').textContent = `${n > cap ? `showing ${cap} of ${n} rows` : `${n} row${n === 1 ? '' : 's'}`} · ${graph.offline ? 'saved answer, not computed in this tab' : `${fmtMs(r.ms)} · computed in this tab`}`;
       $('.rx-meta').classList.remove('rx-bad'); $('.rx-out').innerHTML = tableHtml(r.rows, cap); return r;
-    } catch (e) { $('.rx-meta').textContent = 'Relate could not run that'; $('.rx-meta').classList.add('rx-bad'); $('.rx-out').innerHTML = `<pre class="rx-err">${esc(e.message)}</pre>`; return null; }
+    } catch (e) { $('.rx-meta').textContent = graph.offline ? 'Relate is not running here' : 'Relate could not run that'; $('.rx-meta').classList.add('rx-bad'); $('.rx-out').innerHTML = `<pre class="rx-err">${esc(e.message)}</pre>`; return null; }
   };
   const ask = (k) => { for (const b of el.querySelectorAll('.rx-qs button')) b.classList.toggle('on', +b.dataset.k === k); return run(qs[k].cypher); };
   const onClick = (e) => { const b = e.target.closest('.rx-qs button'); if (b) ask(+b.dataset.k); else if (e.target.closest('.rx-run')) run(); };
@@ -142,22 +146,23 @@ export function mountExplorer(el, graph, opts = {}) {
  * @param {object} [opts] {kicker, question, cypher, duration, columns, featured}  `featured` is a regex that marks the row to spotlight
  * @returns {{duration: number, result: object, seek: (t: number) => void, play: () => Promise<void>, stop: () => void, destroy: () => void}}
  */
-export function mountAskScene(el, graph, opts = {}) {
+export function mountAskScene(el, graph, opts = {}) { return deferred(el, graph, opts, askScene, 'rx-scene'); }
+function askScene(el, graph, opts) {
   const Q = QUESTIONS[0], cypher = opts.cypher || ASK_CYPHER, duration = opts.duration || 8;
   const featured = opts.featured || /check units/;
   const heads = opts.columns || ['check', 'if it reports', 'go to'];
-  graph.run(cypher); // first run warms the engine up, the next one is the one shown
+  if (!graph.offline) graph.run(cypher); // first run warms the engine up, the next one is the one shown
   let result = graph.run(cypher), raf = 0;
   const short = (v, n = 30) => { const x = String(v ?? '').split('|')[0]; return x.length < 3 ? null : (x.length > n ? x.slice(0, n - 1) + '…' : x); };
   const build = () => {
     const rows = [...result.rows].sort((a, b) => (featured.test(String(Object.values(b)[1])) ? 1 : 0) - (featured.test(String(Object.values(a)[1])) ? 1 : 0));
     el.classList.add('rx', 'rx-scene'); if (opts.theme) el.dataset.rxTheme = opts.theme;
     el.innerHTML = `<div class="rx-s-in">
-      <div class="rx-kicker" data-at="0.1">${esc(opts.kicker || 'Not an animation. The real graph, in this tab.')}</div>
+      <div class="rx-kicker" data-at="0.1">${esc(graph.offline ? 'Relate has not loaded here. Saved answer from this query.' : opts.kicker || 'Not an animation. The real graph, in this tab.')}</div>
       <div class="rx-ask" data-at="0.4"><span>Ask Relate</span>${esc(opts.question || Q.ask)}</div>
       <div class="rx-pair">
         <pre class="rx-code" data-at="1.1"><code data-type="1.3,2.9"></code></pre>
-        <div class="rx-rows" data-at="3.1"><div class="rx-rmeta">${result.rows.length} rows · ${fmtMs(result.ms)} · computed in this tab</div>
+        <div class="rx-rows" data-at="3.1"><div class="rx-rmeta">${result.rows.length} rows · ${graph.offline ? 'saved answer' : `${fmtMs(result.ms)} · computed in this tab`}</div>
           <table><tr data-at="3.3">${heads.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${rows.map((r, k) => { const v = Object.values(r), m = short(v[1]);
             return `<tr data-at="${(3.5 + k * 0.24).toFixed(2)}"${featured.test(String(v[1])) ? ' class="rx-feat" data-glow="5.4"' : ''}><td>${esc(short(v[0], 26))}</td><td class="rx-w">${m ? `“${esc(m)}”` : 'any failure'}</td><td class="rx-g">→ ${esc(short(v[2], 28))}</td></tr>`; }).join('')}</table></div>
       </div>
@@ -182,4 +187,39 @@ export function mountAskScene(el, graph, opts = {}) {
   });
   build(); seek(opts.startAt ?? duration);
   return { duration, get result() { return result; }, seek, play, stop, destroy() { stop(); el.innerHTML = ''; el.classList.remove('rx', 'rx-scene'); } };
+}
+
+// ------------------------------------------------------------------------------------------- loading and fallback
+// Both mount functions also accept a promise for the graph, so a page can mount before Relate has loaded:
+//   mountExplorer(el, openRelate())
+// While the promise is pending the element shows "Loading Relate…". If it has not resolved after opts.timeout
+// milliseconds (default 20000), or it rejects, the element shows answers saved from the same queries
+// (data/precomputed.json), says so plainly, and switches to the live graph if Relate arrives later.
+async function savedGraph(why, url) {
+  const saved = await (await fetch(new URL(url || 'data/precomputed.json', HERE))).json();
+  return { offline: why, stats: {}, run(cypher) {
+    const rows = saved.answers[cypher] || saved.answers[String(cypher).trim()];
+    if (!rows) throw new Error('Only the one-click questions have saved answers. Reload the page to try loading Relate again.');
+    return { rows, ms: 0 };
+  } };
+}
+function deferred(el, graph, opts, mount, cls) {
+  if (!graph || typeof graph.then !== 'function') return mount(el, graph, opts);
+  let inner = null, dead = false, live = false, timer = 0;
+  const show = (g) => { if (dead) return; if (inner) inner.destroy(); inner = mount(el, g, opts); };
+  const fallback = (why) => { if (dead || live || inner) return;
+    savedGraph(why, opts.savedUrl).then((g) => { if (!live && !inner) show(g); },
+      () => { if (!dead && !live) el.innerHTML = `<div class="rx-loading rx-failed">${esc(why)}</div>`; }); };
+  el.classList.add('rx', cls); if (opts.theme) el.dataset.rxTheme = opts.theme;
+  el.innerHTML = '<div class="rx-loading"><span class="rx-spin"></span>Loading Relate…</div>';
+  timer = setTimeout(() => fallback('Relate is taking a long time to load in this tab.'), opts.timeout ?? 20000);
+  const ready = Promise.resolve(graph).then((g) => { clearTimeout(timer); live = true; show(g); return g; },
+    (e) => { clearTimeout(timer); fallback('Relate could not start in this browser.'); throw e; });
+  ready.catch(() => {});
+  const call = (name, miss) => (...a) => (inner ? inner[name](...a) : miss);
+  return { ready, ask: call('ask', null), run: call('run', null), seek: call('seek'), stop: call('stop'),
+    play: (...a) => (inner && inner.play ? inner.play(...a) : ready.then(() => inner.play(...a))),
+    get duration() { return inner ? inner.duration : opts.duration || 8; }, get result() { return inner ? inner.result : null; },
+    get live() { return live; },
+    destroy() { dead = true; clearTimeout(timer); if (inner) inner.destroy(); else { el.innerHTML = ''; el.classList.remove('rx', cls); } } };
 }

@@ -35,30 +35,35 @@
     <p>This is Lamuir's knowledge graph, loaded into Relate, Neo4j's embedded graph database, compiled to WebAssembly. There is no server. Every row below is computed in this browser tab.</p>
   </header>
   <div id="status">Loading Relate…</div>
+  <p id="hint" class="note" hidden></p>
   <div id="stage" hidden></div>
   <div class="row" hidden><button id="replay" type="button">▶ Replay the scene</button><span class="note">The rows are the live result of the query on the left.</span></div>
   <div id="explorer" hidden></div>
 </main>
+<script>
+  // A page opened from disk cannot load ES modules or WebAssembly, so say that here, where a plain script still runs.
+  if (location.protocol === 'file:') document.getElementById('status').textContent = 'This page needs to be served over http. In this folder run: python3 -m http.server 8778, then open http://localhost:8778/';
+</script>
 <script type="module">
   import { openRelate, mountExplorer, mountAskScene } from './relate-explorer.js';
   const q = new URLSearchParams(location.search), view = q.get('view'), theme = q.get('theme') || undefined;
   if (theme === 'paper') document.body.classList.add('paper');
   if (view === 'scene' || view === 'explorer') document.body.classList.add('only', 'only-' + view);
   const status = document.getElementById('status');
-  try {
-    const graph = await openRelate();
-    status.remove();
-    for (const n of document.querySelectorAll('[hidden]')) n.hidden = false;
-    const scene = mountAskScene(document.getElementById('stage'), graph, { theme });
-    const explorer = mountExplorer(document.getElementById('explorer'), graph, { theme });
-    document.getElementById('replay').onclick = () => scene.play();
-    // For frame capture: __rx.scene.seek(t) renders any moment of the scene exactly.
-    window.__rx = { graph, scene, explorer, ready: true };
-    if (q.has('play')) scene.play();
-  } catch (e) {
-    status.textContent = 'Relate could not start here: ' + e.message + ' (serve this folder over http, WebAssembly does not load from file://)';
-    window.__rx = { ready: false, error: String(e) };
-  }
+  status.remove();
+  for (const n of document.querySelectorAll('#stage, .row, #explorer')) n.hidden = false;
+  // Mount with the promise: each piece shows "Loading Relate…" until the graph is ready, and saved answers if it never is.
+  const opening = openRelate(), timeout = q.has('timeout') ? +q.get('timeout') : undefined;
+  const scene = mountAskScene(document.getElementById('stage'), opening, { theme, timeout });
+  const explorer = mountExplorer(document.getElementById('explorer'), opening, { theme, timeout });
+  document.getElementById('replay').onclick = () => scene.play();
+  // For frame capture: wait for __rx.ready, then __rx.scene.seek(t) renders any moment of the scene exactly.
+  window.__rx = { scene, explorer, ready: false };
+  opening.then((graph) => { window.__rx.graph = graph; window.__rx.ready = true; if (q.has('play')) scene.play(); },
+    (e) => { window.__rx.error = String(e);
+      const hint = document.getElementById('hint'); hint.hidden = false; hint.style.display = 'block';
+      hint.textContent = 'Relate could not start in this browser, so the answers on this page are saved ones. '
+        + (navigator.onLine === false ? 'You appear to be offline. ' : '') + 'Reloading the page, or opening it in a current Chrome, Edge, Firefox or Safari, usually fixes it. (' + (e && e.message ? e.message : e) + ')'; });
 </script>
 </body>
 </html>
