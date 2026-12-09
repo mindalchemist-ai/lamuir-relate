@@ -402,7 +402,7 @@ const SCENES = [
     { cap: 'All of it sealed into one case brief…', d: 2.3 },
     { cap: 'Every hop is a query you can read.', d: 2.2, on() { thud(160); } },
     { cap: 'Now the code follows the clues.', d: 2.2, on: briefCode },
-    { cap: 'And every clue leaves fingerprints, from graph to grader.', d: 3.75, on() { $$('#ladder .rung').forEach((r, i) => later(() => r.classList.add('show'), 250 + i * 400)); } },
+    { cap: 'And every clue leaves fingerprints, from graph to grader.', d: 4.75, on() { $$('#ladder .rung').forEach((r, i) => later(() => r.classList.add('show'), 150 + i * 220)); } },
   ]},
   { id: 'verdict', name: 'The verdict', steps: [
     { cap: 'The verdict: twelve routed cases. Four solved becomes seven. None lost.', d: 4.9 },
@@ -411,7 +411,7 @@ const SCENES = [
   ]},
   { id: 'close', name: 'Models guess. Graphs know.', steps: [
     { cap: 'The graph doesn’t answer the case. It briefs the agent.', d: 3.2, on() { (brief.close || []).forEach((p, i) => p._draw(i * 150)); } },
-    { cap: 'Lamuir and Relate. Give your agent an evidence board.', d: 3.6 },
+    { cap: 'Lamuir and Relate. Give your agent an evidence board.', d: 4.8 },
   ]},
 ];
 SCENES.forEach(s => { s.el = $('#sc-' + s.id); s.steps.forEach(st => { if (!st.d) st.d = Math.max(2.4, +(st.cap.split(/\s+/).length / 3.0 + 0.7).toFixed(1)); }); });
@@ -508,9 +508,9 @@ function liveAsk() {
   later(() => {
     panel.classList.add('show');
     const t0 = performance.now();
-    const tick = () => { const t = (performance.now() - t0) / 1000 * speed * 1.35; if (live.scene) live.scene.seek(t); if (t < 9 && panel.classList.contains('show')) live.raf = requestAnimationFrame(tick); };
+    const tick = () => { const t = 2.3 + (performance.now() - t0) / 1000 * speed * 1.35; if (live.scene) live.scene.seek(t); if (t < 9 && panel.classList.contains('show')) live.raf = requestAnimationFrame(tick); };
     tick();
-  }, 1100);
+  }, 2700);
 }
 function openExplorer() {
   if (state.playing) pause();
