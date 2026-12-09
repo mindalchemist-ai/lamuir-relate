@@ -131,7 +131,7 @@ but never called) shows where a route was lost.
    plan. A task with two sub-problems keeps both.
 5. **A ban must target the method.** "Do not fit GARCH" sets the GARCH seed aside; "do not demean before fitting
    GARCH" does not. A banned method that comes back through a link is shown with the task's ban sentence.
-6. **No automatic retirement.** An audit (2026-12-06, [supersedes-audit-2026-12-06.md](supersedes-audit-2026-12-06.md))
+6. **No automatic retirement.** An audit (2026-12-06)
    found that every "older" card still held knowledge the newer one lacked, so all 24 `supersedes` were withdrawn.
    Same-topic cards are now merged by hand into one card (v20111: `evt_pot_gpd`, `bump_and_revalue`); the retired card
    keeps its file, has `match` emptied and `merged_into` set, and is checked never to be attached or read

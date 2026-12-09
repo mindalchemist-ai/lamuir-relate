@@ -14,7 +14,7 @@ store. Commands run from the repository root after `pip install -r requirements.
 | 17 methods wired with relationships, 5 heading a method package | `make graph-stats` (last line) |
 | "Kupiec" → VaR coverage tests → `alpha`, `strict` | `make graph-stats` (the path at the end) |
 | The 5-row "ask the graph" result | the snippet in the README |
-| A graph query answers in under 1 ms | `python3 demo/briefing.py`: per-query times on the showcase task |
+| The 19-query briefing takes a few milliseconds | `python3 demo/briefing.py`: per-query times and total on the showcase task |
 | Store pinned by a hash chain | `Meta` node (`corpus_hash`, `manifest`); `bench/freeze-v20114.json`; [router.md](router.md) |
 
 ## The showcase task (`evt-pot-var`)

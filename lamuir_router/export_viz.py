@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export store/router.db and store/runs.db to docs/trace/data/graph.json for the in-browser viewer.
+"""Export the router store (LAMUIR_STORE, default store/router-v20114.db) and store/runs.db to docs/trace/data/graph.json for the in-browser viewer.
 
 Everything is read back from the two Relate stores with Cypher (nothing is recomputed here). The
 viewer loads this file into Relate WASM and draws only subgraphs it queries for one run.

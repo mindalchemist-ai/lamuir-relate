@@ -58,9 +58,22 @@ call and its input contract, the check to run, and the next step when the check 
 - **The showcase task** (extreme-loss risk on the S&P 500, "how bad can a bad day get?") passed 4 of 7 benchmark
   runs before graph routing. **Routed through the graph: 6 runs, 6 passes.**
 - On that task the agent called the tested functions the graph pointed it to **4,036 times**, with no error.
-- A graph query answers in **under 1 ms**. The whole briefing takes 19 queries.
+- The whole briefing, **19 Cypher queries, takes a few milliseconds** on a laptop: no server, no network hop.
 
 Every figure is mapped to a file or a query in [docs/EVIDENCE.md](docs/EVIDENCE.md).
+
+**In plain words**
+
+| Term | Meaning |
+|---|---|
+| VaR (value at risk) | "how bad can a bad day get?": the loss a portfolio should exceed only rarely, e.g. on 1 day in 100 |
+| Backtest, Kupiec test | count the days the loss really went past the VaR, and test whether that matches the promise |
+| Extreme-value method (EVT, GPD) | model only the worst days, the tail, instead of all days |
+| GARCH | a model of how jumpy the market is, day by day |
+| Knowledge card | one page of Lamuir's expert notes: a method, a convention, or library documentation |
+| Method package | a method the graph can brief end to end: decisions, tested function, check, fallback |
+| QF-Bench | QuantitativeFinance-Bench, 86 finance coding tasks, each graded by hidden tests the agent never sees |
+| Baseline / submission run | one full benchmark run of the agent before graph routing (v20102) and of the submitted version (v20114) |
 
 ## 3. How it uses Relate
 
@@ -76,7 +89,9 @@ there is no server to deploy, and the committed directory is the exact graph the
 ### What the graph models: how an expert works, not what documents are about
 
 **369 nodes, 126 relationships.** All 216 knowledge cards are already nodes; 17 methods are wired with
-relationships, five of them heading executable method packages, and the rest are ready to be wired next.
+relationships, five of them heading executable method packages, and the rest are ready to be wired next. The 86
+`Task` nodes hold a hash of each benchmark task, so a route can be tied to the exact statement it read; tasks reach
+the graph through the `Term`s their text contains, matched at run time.
 
 ```mermaid
 graph LR
@@ -92,7 +107,7 @@ graph LR
 | Relationship | Meaning |
 |---|---|
 | `(Method)-[:TAGGED]->(Term)` | a phrase in the task that calls for this method |
-| `(Method)-[:REQUIRES]->(Method)` | what it depends on |
+| `(Method)-[:REQUIRES]->(Method, Concept or APIRef)` | what it depends on: another method, a convention, or library documentation (a Concept can also `REQUIRES` the library docs it relies on) |
 | `(Method)-[:REQUIRES_PARAMETER]->(Concept)` | a decision it must make first (loss sign, units, strict or not) |
 | `(Method)-[:IMPLEMENTED_BY]->(Snippet)` | the tested function that computes it |
 | `(Method)-[:VALIDATED_BY]->(Snippet)` | the check to run |
@@ -133,10 +148,13 @@ greater than."*) and, for `alpha`, reads the value from the task's parameter fil
 - **The embedded Python library** `relate-db`: `relate.connect("store/router-v20114.db", read_only=True)`.
 - **Cypher with parameters and variable-length paths** (`REQUIRES*1..2`): 19 Cypher queries brief the agent on the
   showcase task, each logged with its parameters and row count in the route record.
-- **A second store for run evidence**: what a run `RETRIEVED`, `PREPARED`, `INJECTED` and `EXECUTED` is recorded as
-  its own graph, so "the graph knew", "the model was told" and "the model used it" are three separate facts.
+- **A second store for run evidence**: `lamuir_router.runs` records what a run `RETRIEVED`, `PREPARED`, `INJECTED`
+  and `EXECUTED` as its own Relate graph, built from the run folders, so "the graph knew", "the model was told" and
+  "the model used it" are three separate facts. The submission run's evidence ships as its export,
+  `docs/trace/data/graph.json`.
 - **Relate WebAssembly (in memory) in the browser**: the trace viewer (`docs/trace/`, `make viz`) loads an export of
-  the same graph and every run's evidence into Relate WASM and draws only what Cypher returns.
+  the same graph (its methods, concepts, library docs, functions and checks) and the submission run's evidence into
+  Relate WASM and draws only what Cypher returns.
 - **A hash chain**: the store's `Meta` node holds the hash of every knowledge file. The router refuses a stale store,
   and inside the sandbox the agent re-checks the hashes before it accepts a briefing.
 
@@ -148,29 +166,30 @@ Python 3.11+.
 
 ```bash
 git clone <REPO_URL> lamuir-relate && cd lamuir-relate
+python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python3 demo/briefing.py
 ```
 
-Output (on a laptop; your milliseconds will differ):
+Output from a fresh clone (your milliseconds will differ):
 
 ```
 Task: evt-pot-var
 Phrases found in the task (9): Christoffersen independence, EVT, GARCH, GARCH(1,1), GARCH-EVT, GPD, Kupiec, conditional coverage, unconditional coverage
 
- 1. store identity                                               1 rows   0.37 ms  ok
- 2. all trigger phrases                                         27 rows   0.09 ms  ok
- 3. seed: methods with a package tagged by the phrases found     3 rows   0.56 ms  ok
- 4. REQUIRES*1..2: methods that may supply an input              2 rows   0.16 ms  ok
+ 1. store identity                                               1 rows   2.35 ms  ok
+ 2. all trigger phrases                                         27 rows   0.12 ms  ok
+ 3. seed: methods with a package tagged by the phrases found     3 rows   0.84 ms  ok
+ 4. REQUIRES*1..2: methods that may supply an input              2 rows   0.28 ms  ok
  ...
-14. ON_FAIL: next step when a check fails                        2 rows   0.35 ms  ok
-15. REQUIRES_PARAMETER: parameters the method needs              4 rows   0.35 ms  ok
-16. IMPLEMENTED_BY: callable code                                2 rows   0.06 ms  ok
+14. ON_FAIL: next step when a check fails                        2 rows   0.43 ms  ok
+15. REQUIRES_PARAMETER: parameters the method needs              4 rows   0.43 ms  ok
+16. IMPLEMENTED_BY: callable code                                2 rows   0.07 ms  ok
 17. VALIDATED_BY: checks                                         1 rows   0.05 ms  ok
-18. ON_FAIL: next step when a check fails                        3 rows   0.35 ms  ok
-19. trigger phrases of the methods (to show a ban next to a me   0 rows   0.06 ms  ok
+18. ON_FAIL: next step when a check fails                        3 rows   0.42 ms  ok
+19. trigger phrases of the methods (to show a ban next to a me   0 rows   0.08 ms  ok
 
-19 Cypher queries, 4 ms in total, every row count matches the recorded run.
+19 Cypher queries, 6 ms in total, every row count matches the recorded run.
 Methods chosen: method_evt_pot_tail_risk, method_var_backtest_coverage, garch_fit_algorithm
 ----- the briefing the agent receives -----
 ...
@@ -233,6 +252,7 @@ behind every number on screen. Details: [docs/DEMO.md](docs/DEMO.md).
 
 ```bash
 make graph-stats   # node and relationship counts, plus one real path
+make verify-demo   # re-run the Cypher behind every number in the story demo
 make test          # 117 unit tests; tests that need a QF-Bench checkout skip without QFBENCH_TASKS
 make viz           # trace viewer with Relate WASM on http://localhost:8766
 ```
@@ -335,4 +355,5 @@ third-party music. Details: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Third-party material keeps its own license (above).
+MIT for the team's own work, see [LICENSE](LICENSE). Third-party material keeps its own license, including the
+non-commercial CC BY-NC 4.0 benchmark excerpts: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [LICENSES/](LICENSES/).
