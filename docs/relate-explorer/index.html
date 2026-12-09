@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lamuir × Relate: ask the graph</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="relate-explorer.css">
+<style>
+  html, body { margin: 0; min-height: 100%; background: #070910; color: #eef2fb; font-family: Inter, "Helvetica Neue", Arial, system-ui, sans-serif; }
+  body { background: radial-gradient(1200px 800px at 50% 0%, #16203a 0%, #0a0d16 55%, #070910 100%) fixed; }
+  body.paper { background: #e9dfc6; color: #1e1a15; }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 60px; }
+  header h1 { font-size: 26px; margin: 0 0 4px; } header p { margin: 0; color: #9aa6c4; font-size: 14px; max-width: 70ch; }
+  body.paper header p, body.paper .note { color: #5a5145; }
+  /* the scene sizes itself from the width of its container; ?view=scene fills the window, at 3:2 or any other shape */
+  #stage { aspect-ratio: 2 / 1; width: 100%; margin: 22px 0 10px; border: 1px solid rgba(150, 170, 220, .2); border-radius: 14px; background: rgba(5, 7, 12, .55); padding: 3%; }
+  body.paper #stage { background: #f4ecd8; border-color: rgba(30, 26, 21, .28); }
+  .row { display: flex; gap: 12px; align-items: center; margin-bottom: 34px; }
+  .row button { font: 600 14px inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 99px; padding: 7px 16px; cursor: pointer; opacity: .85; }
+  .note { font-size: 13px; color: #9aa6c4; }
+  #explorer { font-size: 16px; }
+  #status { padding: 80px 0; text-align: center; color: #9aa6c4; }
+  /* ?view=scene and ?view=explorer fill the window with one piece, for an iframe or a screen recording */
+  body.only main { max-width: none; padding: 0; } body.only header, body.only .row, body.only .note { display: none; }
+  body.only-scene #explorer, body.only-explorer #stage { display: none; }
+  body.only-scene { overflow: hidden; } body.only-scene #stage { position: fixed; inset: 0; margin: 0; border: 0; border-radius: 0; aspect-ratio: auto; width: auto; background: transparent; }
+  body.only-explorer #explorer { padding: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Ask the graph</h1>
+    <p>This is Lamuir's knowledge graph, loaded into Relate, Neo4j's embedded graph database, compiled to WebAssembly. There is no server. Every row below is computed in this browser tab.</p>
+  </header>
+  <div id="status">Loading Relate…</div>
+  <div id="stage" hidden></div>
+  <div class="row" hidden><button id="replay" type="button">▶ Replay the scene</button><span class="note">The rows are the live result of the query on the left.</span></div>
+  <div id="explorer" hidden></div>
+</main>
+<script type="module">
+  import { openRelate, mountExplorer, mountAskScene } from './relate-explorer.js';
+  const q = new URLSearchParams(location.search), view = q.get('view'), theme = q.get('theme') || undefined;
+  if (theme === 'paper') document.body.classList.add('paper');
+  if (view === 'scene' || view === 'explorer') document.body.classList.add('only', 'only-' + view);
+  const status = document.getElementById('status');
+  try {
+    const graph = await openRelate();
+    status.remove();
+    for (const n of document.querySelectorAll('[hidden]')) n.hidden = false;
+    const scene = mountAskScene(document.getElementById('stage'), graph, { theme });
+    const explorer = mountExplorer(document.getElementById('explorer'), graph, { theme });
+    document.getElementById('replay').onclick = () => scene.play();
+    // For frame capture: __rx.scene.seek(t) renders any moment of the scene exactly.
+    window.__rx = { graph, scene, explorer, ready: true };
+    if (q.has('play')) scene.play();
+  } catch (e) {
+    status.textContent = 'Relate could not start here: ' + e.message + ' (serve this folder over http, WebAssembly does not load from file://)';
+    window.__rx = { ready: false, error: String(e) };
+  }
+</script>
+</body>
+</html>

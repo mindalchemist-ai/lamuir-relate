@@ -1,0 +1,69 @@
+/* relate-explorer styles. Everything is scoped under .rx and sized in em, so the host page controls the scale with
+   font-size on the mount element. Theme by overriding the custom properties below on .rx or any ancestor. */
+.rx {
+  --rx-fg: #eef2fb; --rx-dim: #9aa6c4; --rx-faint: #5c6785;
+  --rx-panel: rgba(12, 16, 28, .82); --rx-line: rgba(150, 170, 220, .2); --rx-chip: rgba(255, 255, 255, .05); --rx-on-accent: #0a0d16; --rx-th-bg: #0a0d16;
+  --rx-accent: #ffb347; --rx-accent2: #ff7ab8; --rx-ok: #5dffa8; --rx-warn: #ff8f8f; --rx-code: #57d7ff; --rx-kw: #ff7ab8; --rx-label: #ffb347; --rx-param: #57d7ff;
+  --rx-sans: Inter, "Helvetica Neue", Arial, system-ui, sans-serif; --rx-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  color: var(--rx-fg); font-family: var(--rx-sans); line-height: 1.45; box-sizing: border-box;
+}
+.rx *, .rx *::before, .rx *::after { box-sizing: border-box; }
+.rx i { font-style: normal; color: var(--rx-kw); } .rx pre b, .rx code b { font-weight: 500; color: var(--rx-label); } .rx u { text-decoration: none; color: var(--rx-param); }
+
+/* ------------------------------------------------------------------ explorer */
+.rx-explorer { display: flex; flex-direction: column; gap: .8em; min-width: 0; }
+.rx-head b { display: block; font-size: 1.25em; } .rx-head span { color: var(--rx-dim); font-size: .85em; }
+.rx-qs { display: flex; flex-wrap: wrap; gap: .45em; }
+.rx-qs button { font: inherit; font-size: .85em; color: var(--rx-fg); background: var(--rx-chip); border: 1px solid var(--rx-line); border-radius: 99px; padding: .4em .95em; cursor: pointer; text-align: left; }
+.rx-qs button:hover { border-color: var(--rx-accent); } .rx-qs button.on { background: linear-gradient(90deg, var(--rx-accent), var(--rx-accent2)); color: var(--rx-on-accent); border-color: transparent; font-weight: 600; }
+.rx-qs button:focus-visible, .rx-run:focus-visible, .rx-q:focus-visible { outline: 2px solid var(--rx-accent); outline-offset: 2px; }
+.rx-editor { position: relative; background: var(--rx-panel); border: 1px solid var(--rx-line); border-radius: .7em; min-height: 8.5em; }
+.rx-hl, .rx-q { margin: 0; padding: .9em 1em; font: .88em/1.55 var(--rx-mono); white-space: pre-wrap; word-break: break-word; tab-size: 2; border: 0; }
+.rx-hl { position: absolute; inset: 0; overflow: hidden; pointer-events: none; color: #dbe3f5; }
+.rx-q { position: relative; display: block; width: 100%; min-height: 8.5em; resize: vertical; background: transparent; color: transparent; caret-color: var(--rx-fg); outline: none; }
+.rx-bar { display: flex; align-items: center; gap: 1em; flex-wrap: wrap; }
+.rx-run { font: inherit; font-weight: 700; font-size: .9em; color: var(--rx-on-accent); background: linear-gradient(90deg, var(--rx-accent), var(--rx-accent2)); border: 0; border-radius: 99px; padding: .55em 1.3em; cursor: pointer; }
+.rx-meta { font: .8em var(--rx-mono); color: var(--rx-ok); } .rx-meta.rx-bad { color: var(--rx-warn); }
+.rx-out { overflow: auto; max-height: 22em; border-radius: .7em; }
+.rx-table { border-collapse: collapse; width: 100%; font-size: .85em; }
+.rx-table th { text-align: left; font: 600 .78em var(--rx-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--rx-dim); padding: .5em .9em .5em 0; border-bottom: 1px solid var(--rx-line); position: sticky; top: 0; background: var(--rx-th-bg); }
+.rx-table td { padding: .45em .9em .45em 0; border-bottom: 1px solid rgba(150, 170, 220, .09); vertical-align: top; }
+.rx-table td:first-child { color: var(--rx-accent); font-weight: 600; }
+.rx-empty { color: var(--rx-dim); } .rx-err { color: var(--rx-warn); white-space: pre-wrap; font: .85em var(--rx-mono); }
+
+/* ------------------------------------------------------------------ the ask scene */
+.rx-scene { display: flex; align-items: center; justify-content: center; container-type: inline-size; }
+.rx-s-in { width: 100%; text-align: center; font-size: clamp(8px, 1.12cqw, 28px); }
+.rx-kicker { font: 600 .95em var(--rx-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--rx-dim); }
+.rx-ask { font-size: 2.9em; font-weight: 700; margin-top: .35em; line-height: 1.15; }
+.rx-ask span { display: inline-block; vertical-align: middle; font: 600 .31em var(--rx-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rx-on-accent); background: linear-gradient(90deg, var(--rx-accent), var(--rx-accent2)); border-radius: 99px; padding: .45em 1em; margin-right: 1em; }
+.rx-pair { display: flex; gap: 1.4em; align-items: stretch; margin-top: 2em; text-align: left; }
+.rx-code, .rx-rows { background: var(--rx-panel); border: 1px solid var(--rx-line); border-radius: .9em; padding: 1.2em 1.4em; margin: 0; }
+.rx-code, .rx-rows { min-width: 0; }
+.rx-code { flex: 1 1 44%; font: 1em/1.6 var(--rx-mono); color: #dbe3f5; white-space: pre-wrap; word-break: break-word; }
+.rx-ghost { visibility: hidden; } .rx-caret { display: inline-block; width: .55em; height: 1.05em; margin-bottom: -.18em; background: var(--rx-accent); }
+.rx-rows { flex: 1 1 56%; border-color: rgba(93, 255, 168, .5); }
+.rx-rmeta { font: .85em var(--rx-mono); color: var(--rx-ok); margin-bottom: .6em; }
+.rx-rows table { border-collapse: collapse; font-size: 1.05em; width: 100%; }
+.rx-rows th { text-align: left; font: 600 .76em var(--rx-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--rx-dim); padding: .2em 1em .4em .5em; }
+.rx-rows td { padding: .3em 1em .3em .5em; font-family: var(--rx-mono); color: var(--rx-code); white-space: nowrap; }
+.rx-rows td.rx-w { color: var(--rx-warn); font-family: var(--rx-sans); } .rx-rows td.rx-g { color: var(--rx-accent); font-family: var(--rx-sans); font-weight: 600; }
+.rx-rows tr.rx-feat td { transition: background .5s; } .rx-rows tr.rx-feat.rx-on td { background: rgba(93, 255, 168, .13); }
+.rx-rows tr.rx-feat.rx-on td:first-child { border-radius: .4em 0 0 .4em; box-shadow: inset 3px 0 0 var(--rx-ok); } .rx-rows tr.rx-feat.rx-on td:last-child { border-radius: 0 .4em .4em 0; }
+.rx-foot { margin-top: 1.6em; font-size: 1.35em; color: var(--rx-dim); } .rx-foot b { font-family: var(--rx-mono); font-weight: 500; color: var(--rx-fg); }
+@media (max-width: 720px) { .rx-pair { flex-direction: column; } }
+
+/* ------------------------------------------------------------------ paper theme (case-file look)
+   Add data-rx-theme="paper" to the mount element, or pass {theme: 'paper'} to the mount functions. */
+.rx[data-rx-theme="paper"] {
+  --rx-fg: #1e1a15; --rx-dim: #5a5145; --rx-faint: #8d8a84;
+  --rx-panel: #f4ecd8; --rx-line: rgba(30, 26, 21, .28); --rx-chip: rgba(30, 26, 21, .06); --rx-on-accent: #f4ecd8; --rx-th-bg: #e9dfc6;
+  --rx-accent: #a31f1b; --rx-accent2: #d2322c; --rx-ok: #1f8a55; --rx-warn: #a31f1b; --rx-code: #1c5f86; --rx-kw: #a31f1b; --rx-label: #1f6f4a; --rx-param: #2f6fb0;
+}
+.rx[data-rx-theme="paper"] .rx-hl, .rx[data-rx-theme="paper"] .rx-code { color: #1e1a15; }
+.rx[data-rx-theme="paper"] .rx-table td { border-bottom-color: rgba(30, 26, 21, .12); }
+.rx[data-rx-theme="paper"] .rx-rows { border-color: rgba(31, 138, 85, .6); box-shadow: 0 .3em 1.2em rgba(0, 0, 0, .25); }
+.rx[data-rx-theme="paper"] .rx-code { box-shadow: 0 .3em 1.2em rgba(0, 0, 0, .25); }
+.rx[data-rx-theme="paper"] .rx-rows tr.rx-feat.rx-on td { background: rgba(255, 217, 77, .55); }
+/* browsers without container query units (before Safari 16, Firefox 110): size the scene from the window instead */
+@supports not (font-size: 1cqw) { .rx-s-in { font-size: clamp(8px, 1.05vw, 28px); } }

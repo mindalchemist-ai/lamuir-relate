@@ -15,7 +15,8 @@ wrong; Lamuir solves the case because Relate turned its 216 knowledge cards into
 
 For each task the router runs these as Cypher, seals the rows into one brief, and the agent writes code from it.
 
-Plain HTML, CSS and JavaScript. No build step, no network, fonts vendored.
+Plain HTML, CSS and JavaScript. No build step, no network, fonts vendored. **Relate itself runs in the page**: the
+same graph, loaded into Relate WASM, answers the film's plan-B query and every query you type into the evidence board.
 
 ## Run it
 
@@ -24,13 +25,17 @@ cd docs
 python3 -m http.server 5172      # then open http://localhost:5172
 ```
 
-Opening `index.html` straight from disk also works.
+Opening `index.html` straight from disk plays the story, but WebAssembly does not load from `file://`, so the live
+Relate parts need the local server above.
 
-## Two modes
+## Three ways in
 
-- **Play the case**: autoplay with narration and captions, 1:58. This is the cut for the submission video.
+- **Play the case**: autoplay with narration and captions, 1:55. This is the cut for the submission video.
 - **Investigate it yourself**: step with the arrow keys, click the suspects, click any card on the close-up board
   to read the real evidence, hover the 369 pins on the wide board, filter by node type.
+
+- **Open the evidence board**: live Cypher on Relate WASM (369 nodes, 126 relationships). Seven one-click
+  questions, or edit the query and run your own. Direct link: `index.html?view=explorer`.
 
 | Key | Action |
 |---|---|
@@ -92,6 +97,14 @@ two hops from 'Kupiec'        2 rows   median 0.49 ms
 
 The last two rows are the ones on screen in the story: the tail probability (`alpha`) and the strict-or-not
 comparison (`strict`), found two relationships away from the word "Kupiec" in the task.
+
+## Relate in the browser
+
+`relate-explorer/` is the shared module that loads the graph export (`relate-explorer/data/graph.json`) into
+`@relate/relate-wasm` 1.5.0 (Apache 2.0, vendored) and provides the Cypher box and the "a check failed, where do I
+go next?" scene used at 1:20 in the film. The rows in that scene are computed in the tab when the page loads;
+nothing is pre-baked. It is the same graph the agent reads, not the same store: the agent reads
+`store/router-v20114.db` on disk with `relate-db` 1.2.0 in Directory mode, the browser holds an in-memory copy.
 
 ## Voice
 

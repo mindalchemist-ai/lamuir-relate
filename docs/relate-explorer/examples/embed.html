@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>relate-explorer embedded in a scaled 3:2 stage (case-file theme)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../relate-explorer.css">
+<style>
+  /* A host page in the style of the detective demo: a fixed-size stage scaled to fit the window with a transform. */
+  html, body { height: 100%; margin: 0; background: #0b0907; overflow: hidden; font-family: Georgia, serif; }
+  #viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #stage { width: 1620px; height: 1080px; flex: none; position: relative; overflow: hidden; background: radial-gradient(1200px 800px at 50% 38%, #4a3523 0%, #2a1d13 45%, #120d09 100%); }
+  .sheet { position: absolute; inset: 70px 90px; background: #f4ecd8; box-shadow: 0 30px 80px rgba(0, 0, 0, .6); padding: 50px 60px; transform: rotate(-.4deg); }
+  .sheet.explorer { overflow: auto; }
+  #explorer { font-size: 21px; --rx-th-bg: #f4ecd8; } /* the table header matches the sheet it sits on */
+  .tabs { position: absolute; left: 20px; top: 16px; z-index: 5; display: flex; gap: 8px; }
+  .tabs button { font: 14px monospace; padding: 6px 12px; background: #e3c48a; border: 0; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+  <div class="tabs"><button data-show="scene">scene</button><button data-show="explorer">explorer</button></div>
+  <div class="sheet scene" id="scene"></div>
+  <div class="sheet explorer" hidden><div id="explorer"></div></div>
+</div></div>
+<!-- A classic script on purpose: the module loads with a dynamic import, so the host page does not need type="module". -->
+<script>
+  const stage = document.getElementById('stage');
+  const fit = () => { stage.style.transform = `scale(${Math.min(innerWidth / 1620, innerHeight / 1080)})`; };
+  addEventListener('resize', fit); fit();
+  import('../relate-explorer.js').then(async (rx) => {
+    const graph = await rx.openRelate();
+    const scene = rx.mountAskScene(document.getElementById('scene'), graph, {
+      theme: 'paper', kicker: 'Exhibit F · computed in this tab', question: 'A check failed. Where do I go next?',
+    });
+    const explorer = rx.mountExplorer(document.getElementById('explorer'), graph, { theme: 'paper', title: 'Interrogate the graph' });
+    for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => {
+      const s = b.dataset.show === 'scene';
+      document.querySelector('.sheet.scene').hidden = !s; document.querySelector('.sheet.explorer').hidden = s;
+      if (s) scene.play();
+    };
+    window.__rx = { graph, scene, explorer, ready: true };
+    if (!location.search.includes('still')) scene.play();
+  });
+</script>
+</body>
+</html>

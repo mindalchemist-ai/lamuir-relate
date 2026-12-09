@@ -134,6 +134,7 @@ const wide = { nodes: [], paths: [] };
     o.e.style.transform = pile ? `translate(${o.px}px,${o.py}px) rotate(${o.pr}deg) scale(1.5)` : `translate(${o.bx}px,${o.by}px) rotate(${o.br}deg)`;
   });
   wide.set('pile');
+  { const wired = new Set(); G.edges.forEach(ed => { wired.add(ed[1]); wired.add(ed[2]); }); wide.nodes.forEach((o, i) => { if (!wired.has(i)) o.e.classList.add('unwired'); }); }
   G.edges.forEach((ed, k) => {
     const a = wide.nodes[ed[1]], b = wide.nodes[ed[2]];
     const p = addString(wideSvg, { x: a.bx + 17, y: a.by - 1 }, { x: b.bx + 17, y: b.by - 1 }, 'w t-' + ed[0], { sagK: 0.05, sagMin: 6 });
@@ -195,7 +196,7 @@ const trail = { cards: {}, strings: [], tags: [], slips: [], built: false };
     d.addEventListener('click', () => { if (s.mark) { const m = $(`mark[data-p="${s.mark}"]`, trail.sheet); if (m) { m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); } } });
     layer.appendChild(d); trail.slips.push(d);
   });
-  trail.note = el('div', 'trail-note', 'the config says <b>0.99</b><br>the function wants <b>0.01</b><br><small>two hops from the word “Kupiec”</small>'); layer.appendChild(trail.note);
+  trail.note = el('div', 'trail-note', '<em>SUSPECT № 3 · CAUGHT</em>the config says <b>0.99</b><br>the function wants <b>0.01</b><br><small>two hops from the word “Kupiec”</small>'); layer.appendChild(trail.note);
 })();
 function trailAnchor(a) {
   if (a.mark) { const m = $(`mark[data-t="${a.mark}"]`, trail.sheet), r = rectOf(m); return { x: r.x + r.w + 2, y: r.y + r.h / 2 }; }
@@ -251,6 +252,7 @@ function trailCam(c) {
   camEl.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s})`;
 }
 function trailStep(k, c, hero) {
+  if (k !== 6) liveHide();
   buildTrailStrings();
   if (c != null) trailCam(c);
   const last = ST.trailSteps.length - 1;
@@ -278,6 +280,7 @@ function trailStep(k, c, hero) {
   $('#q-human').textContent = q.human; $('#q-cypher').textContent = q.cypher; $('#q-rows').textContent = q.rows ? '→ ' + q.rows : '';
 }
 function trailReset() {
+  liveHide();
   camEl.style.transform = '';
   trail.sheet.classList.remove('show'); trail.sheet.style.transform = ''; trail.note.classList.remove('show');
   Object.entries(ST.nodes).forEach(([key, n]) => { const c = trail.cards[key]; c.classList.remove('show', 'sel'); c.style.transform = `rotate(${n.rot}deg) scale(.7)`; });
@@ -361,56 +364,53 @@ function briefReset() {
 function thud(delay = 0) { later(() => { if (instant) return; stage.classList.remove('thud'); void stage.offsetWidth; stage.classList.add('thud'); }, delay); }
 const SCENES = [
   { id: 'cover', name: 'Case file', steps: [
-    { cap: 'Every number in a risk report looks right. This one wasn’t.', d: 3.9 },
+    { cap: 'Every number in a risk report looks right. This one wasn’t.', d: 3.4 },
   ]},
   { id: 'crime', name: 'The crime', reset() { clearDots('#dots-promised'); clearDots('#dots-delivered'); $$('#term-body span').forEach(s => s.classList.remove('on')); }, steps: [
-    { cap: 'A risk desk asks: how bad can tomorrow get?', d: 3.3 },
-    { cap: 'The textbook model allowed for ten bad days. The market delivered twenty-five.', d: 4.64, on() { lightDots('#dots-promised', 60, 300); lightDots('#dots-delivered', 70, 1500); } },
-    { cap: 'So the pros use a sharper method.', d: 2.4 },
-    { cap: 'An AI agent writes the code. It runs clean.', d: 3.3, on() { $$('#term-body span').forEach((s, i) => later(() => s.classList.add('on'), 250 + i * 300)); } },
-    { cap: 'One hidden test fails.', d: 1.7, on() { thud(140); } },
-    { cap: 'In finance, wrong code doesn’t crash. It returns a number.', d: 3.89 },
+    { cap: 'A risk desk asks: how bad can tomorrow get?', d: 3.05 },
+    { cap: 'The textbook model allowed for ten bad days. The market delivered twenty-five.', d: 4.3, on() { lightDots('#dots-promised', 60, 300); lightDots('#dots-delivered', 70, 1500); } },
+    { cap: 'So the pros use a sharper method.', d: 2.3 },
+    { cap: 'An AI agent writes the code. It runs clean.', d: 3.4, on() { $$('#term-body span').forEach((s, i) => later(() => s.classList.add('on'), 250 + i * 300)); } },
+    { cap: 'One hidden test fails.', d: 1.6, on() { thud(140); } },
+    { cap: 'In finance, wrong code doesn’t crash. It returns a number.', d: 3.6 },
   ]},
   { id: 'lineup', name: 'The lineup', reset() { $$('.suspect').forEach(s => s.classList.remove('guilty', 'spot')); }, steps: [
-    { cap: 'Four lines of code. One is lying. Which one?', d: 3.08 },
-    { cap: 'Four lines of code. One is lying. Which one?', d: 1.5, silent: true, on() { $$('.suspect').forEach((s, i) => { later(() => s.classList.add('spot'), i * 360); later(() => s.classList.remove('spot'), i * 360 + 340); }); } },
-    { cap: 'Trick question. All four. Each one runs. Each one bends the answer.', d: 4.5, on() { $$('.suspect').forEach((s, i) => { later(() => s.classList.add('guilty'), i * 420); thud(i * 420 + 60); }); } },
-    { cap: 'And nothing tells the model it’s wrong.', d: 2.25 },
+    { cap: 'Four traps in one task. Which line is lying?', d: 2.75 },
+    { cap: 'Four traps in one task. Which line is lying?', d: 1.2, silent: true, on() { $$('.suspect').forEach((s, i) => { later(() => s.classList.add('spot'), i * 360); later(() => s.classList.remove('spot'), i * 360 + 340); }); } },
+    { cap: 'Trick question. All four can. Each one runs. Each one bends the answer.', d: 5.35, on() { $$('.suspect').forEach((s, i) => { later(() => s.classList.add('guilty'), i * 420); thud(i * 420 + 60); }); } },
+    { cap: 'And nothing tells the model it’s wrong.', d: 2.1 },
   ]},
   { id: 'board', name: 'The evidence board', reset() { wide.set('pile'); wide.paths.forEach(p => p._hide()); $('#cnt-nodes').textContent = '0'; $('#cnt-edges').textContent = '0'; $$('#wide-legend .chip.on').forEach(c => c.click()); }, steps: [
-    { cap: 'Enter Lamuir, a quant coding agent: third at Agenthon, tied on the top score.', d: 5.28 },
-    { cap: 'Two hundred sixteen knowledge cards. In a pile, it still failed this case three runs in seven.', d: 5.59 },
-    { cap: 'So we gave it an evidence board: Relate, Neo4j’s embedded graph. No server.', d: 5.37, on() { wide.set('board'); } },
-    { cap: 'Every card pinned. Then what a pile can’t hold: string.', d: 3.6, on() { wide.paths.forEach((p, i) => p._draw(700 + i * 16)); } },
-    { cap: 'Now every relationship is one Cypher query away.', d: 4.2,
+    { cap: 'Enter Lamuir, a coding agent for quant and risk teams: third of sixty-one at Agenthon, same score as first.', d: 7.1 },
+    { cap: 'Two hundred sixteen knowledge cards. Before the graph, earlier versions passed this case four runs in seven.', d: 6.25 },
+    { cap: 'So we gave it an evidence board: Relate, Neo4j’s embedded graph. No server.', d: 5.2, on() { wide.set('board'); } },
+    { cap: 'Every card pinned. Then string: requires, implemented by, validated by, on fail.', d: 6.15, on() { wide.paths.forEach((p, i) => p._draw(700 + i * 16)); } },
+    { cap: 'Now every relationship is one Cypher query away.', d: 3.9,
       on() { wide.paths.forEach(p => p._draw(0)); countUp($('#cnt-nodes'), 369, 1600); countUp($('#cnt-edges'), 126, 2000); } },
   ]},
   { id: 'trail', name: 'Follow the string', reset: trailReset, steps: [
-    { cap: 'A new case comes in.', d: 1.51, on: () => trailStep(0, 0) },
-    { cap: 'Words in the task tip off the methods.', d: 2.8, on: () => trailStep(1, 1) },
-    { cap: 'Each method names its accomplices.', d: 2.39, on: () => trailStep(2, 2) },
-    { cap: 'Then an expert’s questions. Strictly above, or at-or-above?', d: 4.04, on: () => trailStep(3, 3) },
-    { cap: 'Search finds what sounds alike. The graph follows what the method requires.', d: 4.34, on: () => trailStep(3, 6, 5) },
-    { cap: 'Tested tools, fine print attached.', d: 2.8, on: () => trailStep(4, 4) },
-    { cap: 'And an alibi check.', d: 2.5, on: () => trailStep(5, 5) },
+    { cap: 'A new case comes in.', d: 1.45, on: () => trailStep(0, 0) },
+    { cap: 'Words in the task tip off the methods.', d: 2.4, on: () => trailStep(1, 1) },
+    { cap: 'Each method names what it needs.', d: 2.2, on: () => trailStep(2, 2) },
+    { cap: 'Then an expert’s questions. Strictly above, or at-or-above?', d: 4.5, on: () => trailStep(3, 3) },
+    { cap: 'Search finds what sounds alike. The graph follows what the method requires.', d: 4.35, on: () => trailStep(3, 6, 5) },
+    { cap: 'A tested function. And a test to check it.', d: 3.3, on: () => { trailStep(4, 4); later(() => trailStep(5, 5), 1500); } },
+    { cap: 'And when a check fails? Plan B is already on the board. That query just ran, live, in this browser tab.', d: 7.4, on: () => { trailStep(6, 5); liveAsk(); } },
   ]},
   { id: 'brief', name: 'The case brief', reset: briefReset, steps: [
-    { cap: 'All of it sealed into one case brief…', d: 2.6 },
-    { cap: 'The graph doesn’t answer the case. It briefs the agent.', d: 3.62, on() { thud(160); } },
-    { cap: 'Now the code follows the clues.', d: 2.3, on: briefCode },
+    { cap: 'All of it sealed into one case brief…', d: 2.3 },
+    { cap: 'Every hop is a query you can read.', d: 2.2, on() { thud(160); } },
+    { cap: 'Now the code follows the clues.', d: 2.2, on: briefCode },
     { cap: 'And every clue leaves fingerprints, from graph to grader.', d: 3.75, on() { $$('#ladder .rung').forEach((r, i) => later(() => r.classList.add('show'), 250 + i * 400)); } },
   ]},
-  { id: 'verdict', name: 'The verdict', reset() { clearDots('#vd-promised'); clearDots('#vd-normal'); clearDots('#vd-lamuir'); }, steps: [
-    { cap: 'The verdict. Twelve cases, routed through the graph.', d: 3.6 },
-    { cap: 'Four solved becomes seven. None lost.', d: 3.2 },
-    { cap: 'And this case? Four passes in seven runs before. Six for six since.', d: 5.0 },
-    { cap: 'And the breaches? Twelve. The textbook gave twenty-five.', d: 3.9, on() { lightDots('#vd-promised', 40, 300); lightDots('#vd-normal', 40, 900); lightDots('#vd-lamuir', 60, 1500); } },
-    { cap: 'Case closed.', d: 1.7, on() { thud(140); } },
+  { id: 'verdict', name: 'The verdict', steps: [
+    { cap: 'The verdict: twelve routed cases. Four solved becomes seven. None lost.', d: 4.9 },
+    { cap: 'And this case? Four passes in seven runs before. Six for six since.', d: 4.6 },
+    { cap: 'Case closed.', d: 1.4, on() { thud(140); } },
   ]},
   { id: 'close', name: 'Models guess. Graphs know.', steps: [
-    { cap: 'Models guess. Graphs know.', d: 2.12, on() { (brief.close || []).forEach((p, i) => p._draw(i * 150)); } },
-    { cap: 'For quant and risk teams whose agents write the numbers they report.', d: 4.27 },
-    { cap: 'Lamuir and Relate. Give your agent an evidence board.', d: 3.58 },
+    { cap: 'The graph doesn’t answer the case. It briefs the agent.', d: 3.2, on() { (brief.close || []).forEach((p, i) => p._draw(i * 150)); } },
+    { cap: 'Lamuir and Relate. Give your agent an evidence board.', d: 3.6 },
   ]},
 ];
 SCENES.forEach(s => { s.el = $('#sc-' + s.id); s.steps.forEach(st => { if (!st.d) st.d = Math.max(2.4, +(st.cap.split(/\s+/).length / 3.0 + 0.7).toFixed(1)); }); });
@@ -489,6 +489,34 @@ function setMode(m) { state.mode = m; stage.classList.remove('mode-idle', 'mode-
 function play(from) { setMode('auto'); state.playing = true; if (from) go(from[0], from[1]); else schedule(SCENES[cur.si].steps[cur.st]); updateHud(); }
 function pause() { state.playing = false; clearTimeout(autoTimer); if (clipAudio) clipAudio.pause(); if ('speechSynthesis' in window) speechSynthesis.cancel(); setMode('explore'); updateHud(); }
 
+/* ---------- Relate, live in the tab (relate-explorer module: Relate WASM on the same graph) ---------- */
+const live = { rx: null, graph: null, scene: null, explorer: null, raf: 0, failed: false };
+const liveReady = (location.protocol === 'file:' ? Promise.reject(new Error('file')) : import('./relate-explorer/relate-explorer.js').then(async rx => {
+  live.rx = rx; live.graph = await rx.openRelate();
+  live.scene = rx.mountAskScene($('#live-ask'), live.graph, { theme: 'paper', startAt: 0, featured: /not a probability/,
+    kicker: 'Relate WASM · an in-memory copy of the same graph', question: 'A check failed. Where do I go next?' });
+  stage.classList.add('relate-on');
+})).catch(e => { live.failed = true; stage.classList.add('relate-off'); });
+window.__relate = liveReady;
+function liveHide() { cancelAnimationFrame(live.raf); $('#live-panel').classList.remove('show'); }
+function liveAsk() {
+  const panel = $('#live-panel'); cancelAnimationFrame(live.raf);
+  if (instant) { panel.classList.add('show'); liveReady.then(() => { if (live.scene && panel.classList.contains('show')) live.scene.seek(99); }); return; }
+  if (live.scene) live.scene.seek(0);
+  later(() => {
+    panel.classList.add('show');
+    const t0 = performance.now();
+    const tick = () => { const t = (performance.now() - t0) / 1000 * speed * 1.35; if (live.scene) live.scene.seek(t); if (t < 9 && panel.classList.contains('show')) live.raf = requestAnimationFrame(tick); };
+    tick();
+  }, 1100);
+}
+function openExplorer() {
+  if (state.playing) pause();
+  $('#explorer-overlay').classList.add('show'); stage.classList.add('explorer-open');
+  liveReady.then(() => { if (live.graph && !live.explorer) live.explorer = live.rx.mountExplorer($('#explorer-mount'), live.graph, { theme: 'paper', title: 'Interrogate the graph' }); });
+}
+function closeExplorer() { $('#explorer-overlay').classList.remove('show'); stage.classList.remove('explorer-open'); }
+
 /* ---------- voice clips (optional): voice/manifest.json + one mp3 per cue, ids c00, c01, … ---------- */
 let clips = null, clipAudio = null;
 function cueIndex(si, st) { let n = 0; for (let i = 0; i < si; i++) n += SCENES[i].steps.length; return n + st; }
@@ -534,9 +562,12 @@ const acts = {
   captions() { state.captions = !state.captions; stage.classList.toggle('nocap', !state.captions); },
   home() { pause(); setMode('idle'); go(0, 0, { instant: true }); },
   'close-drawer'() { closeDrawer(); },
+  explorer() { openExplorer(); },
+  'close-explorer'() { closeExplorer(); },
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && acts[b.dataset.act]) { e.preventDefault(); acts[b.dataset.act](); } });
 addEventListener('keydown', e => {
+  if ($('#explorer-overlay').classList.contains('show')) { if (e.key === 'Escape') closeExplorer(); return; }
   if (e.key === ' ') { e.preventDefault(); state.mode === 'idle' ? acts.play() : acts.toggle(); }
   else if (e.key === 'ArrowRight' || e.key === 'PageDown') { state.mode === 'idle' ? acts.explore() : acts.next(); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') acts.prev();
@@ -552,6 +583,7 @@ if (!state.captions) stage.classList.add('nocap');
 /* ---------- boot ---------- */
 function boot() {
   const s = Q.get('s');
+  if (Q.get('view') === 'explorer') { setMode('idle'); go(0, 0, { instant: true }); openExplorer(); return; }
   if (s && idx(s) >= 0) { setMode('explore'); const sc = SCENES[idx(s)]; go(idx(s), Q.has('st') ? +Q.get('st') : sc.steps.length - 1, { instant: true }); }
   else if (Q.get('auto') === '1') { go(0, 0, { instant: true }); if (Q.get('hold') === '1') window.__go = () => play([0, 0]); else clipsReady.then(() => setTimeout(() => play([0, 0]), 400)); }
   else { setMode('idle'); go(0, 0); }

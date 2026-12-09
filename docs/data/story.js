@@ -6,11 +6,11 @@
 window.STORY = {
   terminal: [
     ['$ agent solve evt-pot-var', 'cmd'],
-    ['› reading sp500.csv … 1,507 prices', ''],
+    ['› reading sp500.csv … done', ''],
     ['› fitting GARCH(1,1) … done', ''],
     ['› fitting tail distribution (GPD) … done', ''],
     ['› backtesting 1,006 days … done', ''],
-    ['✓ wrote results.json (53 values)', 'ok'],
+    ['✓ wrote results.json', 'ok'],
     ['✓ exit 0', 'ok'],
   ],
 
@@ -65,10 +65,10 @@ window.STORY = {
     // Tested tools (green) and checks (teal)
     s_fit:  { kind: 'Snippet', x: 1090, y: 100, w: 210, h: 64, rot: 0.4, title: 'fit_garch11()', sub: 'tested function', id: 'qfref.garch11.fit_garch11', step: 4 },
     s_roll: { kind: 'Snippet', x: 1318, y: 100, w: 310, h: 64, rot: -0.4, title: 'rolling_garch11_forecasts()', sub: 'tested function', id: 'qfref.garch11.rolling_garch11_forecasts', step: 4 },
-    k_fit:  { kind: 'Check', x: 1646, y: 100, w: 216, h: 64, rot: 0.6, title: 'check_garch_fit()', sub: 'alibi check', id: 'qfref.garch11.check_garch_fit', step: 5 },
+    k_fit:  { kind: 'Check', x: 1646, y: 100, w: 216, h: 64, rot: 0.6, title: 'check_garch_fit()', sub: 'check', id: 'qfref.garch11.check_garch_fit', step: 5 },
     s_viol: { kind: 'Snippet', x: 1090, y: 772, w: 210, h: 64, rot: -0.5, title: 'violations()', sub: 'tested function', id: 'qfref.var_backtest.violations', step: 4 },
     s_cc:   { kind: 'Snippet', x: 1318, y: 772, w: 310, h: 64, rot: 0.4, title: 'conditional_coverage()', sub: 'tested function', id: 'qfref.var_backtest.conditional_coverage', step: 4 },
-    k_bt:   { kind: 'Check', x: 1646, y: 772, w: 216, h: 64, rot: -0.6, title: 'check_backtest()', sub: 'alibi check', id: 'qfref.var_backtest.check_backtest', step: 5 },
+    k_bt:   { kind: 'Check', x: 1646, y: 772, w: 216, h: 64, rot: -0.6, title: 'check_backtest()', sub: 'check', id: 'qfref.var_backtest.check_backtest', step: 5 },
   },
   /* strings. pts: anchors — {n:key, s:side, dx, dy} | {mark:'phrase'} | {slip:i}. from/to name the real endpoints. */
   edges: [
@@ -95,8 +95,8 @@ window.STORY = {
     { type: 'IMPLEMENTED_BY', from: 'm_var', to: 's_cc', step: 4, pts: [{ n: 's_viol', s: 'r' }, { n: 's_cc', s: 'l' }], nolab: true },
     { type: 'VALIDATED_BY', from: 'm_garch', to: 'k_fit', step: 5, pts: [{ n: 'm_garch', s: 'r', dy: -6 }, { n: 'k_fit', s: 'bl', dy: 6 }], flat: true, labAt: 0.42 },
     { type: 'VALIDATED_BY', from: 'm_var', to: 'k_bt', step: 5, pts: [{ n: 'm_var', s: 'r', dy: -8 }, { n: 'k_bt', s: 'tl', dy: -6 }], flat: true, nolab: true },
-    { type: 'ON_FAIL', from: 'k_fit', to: 'c_arch', step: 5, pts: [{ n: 'k_fit', s: 'b', dx: 30 }, { n: 'c_arch', s: 't', dx: 30 }], flat: true, nolab: true },
-    { type: 'ON_FAIL', from: 'k_bt', to: 'c_var', step: 5, pts: [{ n: 'k_bt', s: 't', dx: 40 }, { n: 'c_var', s: 'b', dx: 60 }], flat: true, labAt: 0.25,
+    { type: 'ON_FAIL', from: 'k_fit', to: 'c_arch', step: 6, pts: [{ n: 'k_fit', s: 'b', dx: 30 }, { n: 'c_arch', s: 't', dx: 30 }], flat: true, nolab: true },
+    { type: 'ON_FAIL', from: 'k_bt', to: 'c_var', step: 6, pts: [{ n: 'k_bt', s: 't', dx: 40 }, { n: 'c_var', s: 'b', dx: 60 }], flat: true, labAt: 0.25,
       tag: 'if “not a probability”<br>→ recheck 0·ln(0) and alpha', tagAt: 0.6, tagDx: -70 },
   ],
   /* question slips (REQUIRES_PARAMETER) — real parameters, real quoted evidence */
@@ -112,18 +112,20 @@ window.STORY = {
     { edge: null, human: 'A new case lands on the board.', cypher: '', rows: '' },
     { edge: 'TAGGED', human: 'The tip-off — phrases in the task point to the methods.',
       cypher: "MATCH (m:Method)-[:TAGGED]->(t:Term) WHERE t.name IN $hits RETURN m.id, collect(t.name)", rows: '3 methods' },
-    { edge: 'REQUIRES', human: 'The accomplices — what each method depends on, and when.',
+    { edge: 'REQUIRES', human: 'What each method needs, and when.',
       cypher: "MATCH (m:Method {id:$id})-[rs:REQUIRES*1..2]->(s:Method) RETURN s, rs", rows: '2 linked methods' },
     { edge: 'REQUIRES_PARAMETER', human: 'The questions a pro would ask — with the task’s own words pinned as evidence.',
-      cypher: "MATCH (m {id:$id})-[d:REQUIRES_PARAMETER]->(c) RETURN d.param, d.why, d.rules", rows: '9 parameters' },
+      cypher: "MATCH (m {id:$id})-[d:REQUIRES_PARAMETER]->(c) RETURN d.param, d.why, d.rules", rows: '9 parameters · 6 shown' },
     { edge: 'IMPLEMENTED_BY', human: 'The right tool for the job — tested code, with its fine print.',
       cypher: "MATCH (m {id:$id})-[e:IMPLEMENTED_BY]->(s:Snippet) RETURN s.name, e.call, e.contract", rows: '4 functions' },
-    { edge: 'VALIDATED_BY · ON_FAIL', human: 'Check the alibi — and know the next move if it breaks.',
-      cypher: "MATCH (k {id:$id})-[f:ON_FAIL]->(t) RETURN f.match, f.action, t.id", rows: '2 checks · 5 fallbacks' },
+    { edge: 'VALIDATED_BY', human: 'A test to check the work.',
+      cypher: "MATCH (m {id:$id})-[e:VALIDATED_BY]->(k:Snippet) RETURN k.name, e.call, e.condition", rows: '2 checks' },
+    { edge: 'ON_FAIL', human: 'Plan B — where to go when a check fails.',
+      cypher: "MATCH (k {id:$id})-[f:ON_FAIL]->(t) RETURN f.match, f.action, t.id", rows: '5 on this route · 6 in the graph' },
   ],
   edgeHuman: {
     TAGGED: 'the tip-off', REQUIRES: 'depends on', REQUIRES_PARAMETER: 'must establish',
-    IMPLEMENTED_BY: 'the tool for the job', VALIDATED_BY: 'check the alibi', ON_FAIL: 'if the alibi breaks', MENTIONS: 'found in the task',
+    IMPLEMENTED_BY: 'the tool for the job', VALIDATED_BY: 'check it with this test', ON_FAIL: 'if the check fails, go here', MENTIONS: 'found in the task',
   },
   kindHuman: {
     Method: ['Method', 'a playbook — how to do it'],

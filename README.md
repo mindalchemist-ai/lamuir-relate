@@ -143,6 +143,8 @@ greater than."*) and, for `alpha`, reads the value from the task's parameter fil
 
 **Search finds what sounds alike. The graph follows what the method requires.**
 
+![Live in the browser tab: Relate WASM answers "a check failed, where do I go next?"](docs/img/live.jpg)
+
 ### Relate capabilities used
 
 - **The embedded Python library** `relate-db`: `relate.connect("store/router-v20114.db", read_only=True)`.
@@ -152,9 +154,11 @@ greater than."*) and, for `alpha`, reads the value from the task's parameter fil
   and `EXECUTED` as its own Relate graph, built from the run folders, so "the graph knew", "the model was told" and
   "the model used it" are three separate facts. The submission run's evidence ships as its export,
   `docs/trace/data/graph.json`.
-- **Relate WebAssembly (in memory) in the browser**: the trace viewer (`docs/trace/`, `make viz`) loads an export of
-  the same graph (its methods, concepts, library docs, functions and checks) and the submission run's evidence into
-  Relate WASM and draws only what Cypher returns.
+- **Relate WebAssembly (in memory) in the browser**: the story demo runs Relate WASM live in the browser tab, on an
+  in-memory copy of the same graph (369 nodes, 126 relationships): its "a check failed, where do I go next?" scene
+  and its Cypher explorer compute every row in the tab, with no server (`docs/relate-explorer/`). The trace viewer
+  (`docs/trace/`, `make viz`) does too, loading the same graph's methods, concepts, library docs, functions and
+  checks with the submission run's evidence, and draws only what Cypher returns.
 - **A hash chain**: the store's `Meta` node holds the hash of every knowledge file. The router refuses a stale store,
   and inside the sandbox the agent re-checks the hashes before it accepts a briefing.
 
@@ -245,7 +249,8 @@ python3 -m http.server 5172 --directory docs      # open http://localhost:5172
 ```
 
 Plain HTML, CSS and JavaScript, no build step. Press Play for the narrated two-minute story, or step through it and
-click any card on the evidence board. `python3 demo/verify_queries.py store/router-v20114.db` re-runs the Cypher
+click any card on the evidence board. "Open the evidence board" opens a live Cypher explorer: Relate WASM, running
+on an in-memory copy of the same graph in your tab. `python3 demo/verify_queries.py store/router-v20114.db` re-runs the Cypher
 behind every number on screen. Details: [docs/DEMO.md](docs/DEMO.md).
 
 ### e. More commands (no key)
@@ -283,7 +288,7 @@ More in [bench/README.md](bench/README.md).
 | `evidence/` | per-task results and the showcase task's run history, mapped in [docs/EVIDENCE.md](docs/EVIDENCE.md) |
 | `bench/versions/v20114/` | the agent: solver, model loop, 216 knowledge cards, method packages, tested functions |
 | `lamuir_router/` | builds the store from the agent's knowledge, routes a task, records runs, exports the viewer data |
-| `docs/` | the story demo (GitHub Pages root), the trace viewer (`docs/trace/`), design notes |
+| `docs/` | the story demo (GitHub Pages root), its live Relate WASM module (`docs/relate-explorer/`), the trace viewer (`docs/trace/`), design notes |
 
 ---
 
@@ -325,6 +330,8 @@ Factory throughout. Sources: [docs/EVIDENCE.md](docs/EVIDENCE.md).
 **Receipts from the showcase task:** 19 Cypher queries; 11 knowledge nodes returned, 9 put into the briefing; 4,036
 logged calls to the tested functions; 6 of 6 hidden tests.
 
+![Every clue leaves fingerprints: from graph to grader](docs/img/brief.jpg)
+
 Deeper: [docs/ontology.md](docs/ontology.md) (what every node and edge means, and why),
 [docs/router.md](docs/router.md) (matching, evidence, the hash chain).
 
@@ -350,8 +357,8 @@ demo, the graph and the tests need no key.
 
 **Third-party material.** Docstrings of numpy, pandas, scipy (BSD-3-Clause) and arch (NCSA) quoted in knowledge
 cards; Relate WASM (Apache-2.0) in the trace viewer; sentences of QuantitativeFinance-Bench tasks (CC BY-NC 4.0) in
-route records and the demo; fonts under SIL OFL 1.1 and Apache-2.0. The narration is synthesized speech; there is no
-third-party music. Details: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+route records and the demo; fonts under SIL OFL 1.1 and Apache-2.0. The narration is synthesized speech, generated
+locally with Qwen3-TTS (Apache-2.0); there is no third-party music. Details: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License
 

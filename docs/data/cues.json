@@ -1,13 +1,13 @@
 {
- "version": "Version 9 (two-minute cut, recorded voice, 3:2 video).",
- "total_seconds": 118.52,
+ "version": "Version 12 (hybrid): Aiden voice, live Relate query in the film.",
+ "total_seconds": 115.4,
  "cues": [
   {
    "cue": 0,
    "scene": "cover",
    "step": 0,
    "start": 0,
-   "window": 3.9,
+   "window": 3.4,
    "silent": false,
    "text": "Every number in a risk report looks right. This one wasn’t."
   },
@@ -15,8 +15,8 @@
    "cue": 1,
    "scene": "crime",
    "step": 0,
-   "start": 3.9,
-   "window": 3.3,
+   "start": 3.4,
+   "window": 3.05,
    "silent": false,
    "text": "A risk desk asks: how bad can tomorrow get?"
   },
@@ -24,8 +24,8 @@
    "cue": 2,
    "scene": "crime",
    "step": 1,
-   "start": 7.2,
-   "window": 4.64,
+   "start": 6.45,
+   "window": 4.3,
    "silent": false,
    "text": "The textbook model allowed for ten bad days. The market delivered twenty-five."
   },
@@ -33,8 +33,8 @@
    "cue": 3,
    "scene": "crime",
    "step": 2,
-   "start": 11.84,
-   "window": 2.4,
+   "start": 10.75,
+   "window": 2.3,
    "silent": false,
    "text": "So the pros use a sharper method."
   },
@@ -42,8 +42,8 @@
    "cue": 4,
    "scene": "crime",
    "step": 3,
-   "start": 14.24,
-   "window": 3.3,
+   "start": 13.05,
+   "window": 3.4,
    "silent": false,
    "text": "An AI agent writes the code. It runs clean."
   },
@@ -51,8 +51,8 @@
    "cue": 5,
    "scene": "crime",
    "step": 4,
-   "start": 17.54,
-   "window": 1.7,
+   "start": 16.45,
+   "window": 1.6,
    "silent": false,
    "text": "One hidden test fails."
   },
@@ -60,8 +60,8 @@
    "cue": 6,
    "scene": "crime",
    "step": 5,
-   "start": 19.24,
-   "window": 3.89,
+   "start": 18.05,
+   "window": 3.6,
    "silent": false,
    "text": "In finance, wrong code doesn’t crash. It returns a number."
   },
@@ -69,17 +69,17 @@
    "cue": 7,
    "scene": "lineup",
    "step": 0,
-   "start": 23.13,
-   "window": 3.08,
+   "start": 21.65,
+   "window": 2.75,
    "silent": false,
-   "text": "Four lines of code. One is lying. Which one?"
+   "text": "Four traps in one task. Which line is lying?"
   },
   {
    "cue": 8,
    "scene": "lineup",
    "step": 1,
-   "start": 26.21,
-   "window": 1.5,
+   "start": 24.4,
+   "window": 1.2,
    "silent": true,
    "text": ""
   },
@@ -87,17 +87,17 @@
    "cue": 9,
    "scene": "lineup",
    "step": 2,
-   "start": 27.71,
-   "window": 4.5,
+   "start": 25.6,
+   "window": 5.35,
    "silent": false,
-   "text": "Trick question. All four. Each one runs. Each one bends the answer."
+   "text": "Trick question. All four can. Each one runs. Each one bends the answer."
   },
   {
    "cue": 10,
    "scene": "lineup",
    "step": 3,
-   "start": 32.21,
-   "window": 2.25,
+   "start": 30.95,
+   "window": 2.1,
    "silent": false,
    "text": "And nothing tells the model it’s wrong."
   },
@@ -105,26 +105,26 @@
    "cue": 11,
    "scene": "board",
    "step": 0,
-   "start": 34.46,
-   "window": 5.28,
+   "start": 33.05,
+   "window": 7.1,
    "silent": false,
-   "text": "Enter Lamuir, a quant coding agent: third at Agenthon, tied on the top score."
+   "text": "Enter Lamuir, a coding agent for quant and risk teams: third of sixty-one at Agenthon, same score as first."
   },
   {
    "cue": 12,
    "scene": "board",
    "step": 1,
-   "start": 39.74,
-   "window": 5.59,
+   "start": 40.15,
+   "window": 6.25,
    "silent": false,
-   "text": "Two hundred sixteen knowledge cards. In a pile, it still failed this case three runs in seven."
+   "text": "Two hundred sixteen knowledge cards. Before the graph, earlier versions passed this case four runs in seven."
   },
   {
    "cue": 13,
    "scene": "board",
    "step": 2,
-   "start": 45.33,
-   "window": 5.37,
+   "start": 46.4,
+   "window": 5.2,
    "silent": false,
    "text": "So we gave it an evidence board: Relate, Neo4j’s embedded graph. No server."
   },
@@ -132,17 +132,17 @@
    "cue": 14,
    "scene": "board",
    "step": 3,
-   "start": 50.7,
-   "window": 3.6,
+   "start": 51.6,
+   "window": 6.15,
    "silent": false,
-   "text": "Every card pinned. Then what a pile can’t hold: string."
+   "text": "Every card pinned. Then string: requires, implemented by, validated by, on fail."
   },
   {
    "cue": 15,
    "scene": "board",
    "step": 4,
-   "start": 54.3,
-   "window": 4.2,
+   "start": 57.75,
+   "window": 3.9,
    "silent": false,
    "text": "Now every relationship is one Cypher query away."
   },
@@ -150,8 +150,8 @@
    "cue": 16,
    "scene": "trail",
    "step": 0,
-   "start": 58.5,
-   "window": 1.51,
+   "start": 61.65,
+   "window": 1.45,
    "silent": false,
    "text": "A new case comes in."
   },
@@ -159,8 +159,8 @@
    "cue": 17,
    "scene": "trail",
    "step": 1,
-   "start": 60.01,
-   "window": 2.8,
+   "start": 63.1,
+   "window": 2.4,
    "silent": false,
    "text": "Words in the task tip off the methods."
   },
@@ -168,17 +168,17 @@
    "cue": 18,
    "scene": "trail",
    "step": 2,
-   "start": 62.81,
-   "window": 2.39,
+   "start": 65.5,
+   "window": 2.2,
    "silent": false,
-   "text": "Each method names its accomplices."
+   "text": "Each method names what it needs."
   },
   {
    "cue": 19,
    "scene": "trail",
    "step": 3,
-   "start": 65.2,
-   "window": 4.04,
+   "start": 67.7,
+   "window": 4.5,
    "silent": false,
    "text": "Then an expert’s questions. Strictly above, or at-or-above?"
   },
@@ -186,8 +186,8 @@
    "cue": 20,
    "scene": "trail",
    "step": 4,
-   "start": 69.24,
-   "window": 4.34,
+   "start": 72.2,
+   "window": 4.35,
    "silent": false,
    "text": "Search finds what sounds alike. The graph follows what the method requires."
   },
@@ -195,26 +195,26 @@
    "cue": 21,
    "scene": "trail",
    "step": 5,
-   "start": 73.58,
-   "window": 2.8,
+   "start": 76.55,
+   "window": 3.3,
    "silent": false,
-   "text": "Tested tools, fine print attached."
+   "text": "A tested function. And a test to check it."
   },
   {
    "cue": 22,
    "scene": "trail",
    "step": 6,
-   "start": 76.38,
-   "window": 2.5,
+   "start": 79.85,
+   "window": 7.4,
    "silent": false,
-   "text": "And an alibi check."
+   "text": "And when a check fails? Plan B is already on the board. That query just ran, live, in this browser tab."
   },
   {
    "cue": 23,
    "scene": "brief",
    "step": 0,
-   "start": 78.88,
-   "window": 2.6,
+   "start": 87.25,
+   "window": 2.3,
    "silent": false,
    "text": "All of it sealed into one case brief…"
   },
@@ -222,17 +222,17 @@
    "cue": 24,
    "scene": "brief",
    "step": 1,
-   "start": 81.48,
-   "window": 3.62,
+   "start": 89.55,
+   "window": 2.2,
    "silent": false,
-   "text": "The graph doesn’t answer the case. It briefs the agent."
+   "text": "Every hop is a query you can read."
   },
   {
    "cue": 25,
    "scene": "brief",
    "step": 2,
-   "start": 85.1,
-   "window": 2.3,
+   "start": 91.75,
+   "window": 2.2,
    "silent": false,
    "text": "Now the code follows the clues."
   },
@@ -240,7 +240,7 @@
    "cue": 26,
    "scene": "brief",
    "step": 3,
-   "start": 87.4,
+   "start": 93.95,
    "window": 3.75,
    "silent": false,
    "text": "And every clue leaves fingerprints, from graph to grader."
@@ -249,71 +249,44 @@
    "cue": 27,
    "scene": "verdict",
    "step": 0,
-   "start": 91.15,
-   "window": 3.6,
+   "start": 97.7,
+   "window": 4.9,
    "silent": false,
-   "text": "The verdict. Twelve cases, routed through the graph."
+   "text": "The verdict: twelve routed cases. Four solved becomes seven. None lost."
   },
   {
    "cue": 28,
    "scene": "verdict",
    "step": 1,
-   "start": 94.75,
-   "window": 3.2,
+   "start": 102.6,
+   "window": 4.6,
    "silent": false,
-   "text": "Four solved becomes seven. None lost."
+   "text": "And this case? Four passes in seven runs before. Six for six since."
   },
   {
    "cue": 29,
    "scene": "verdict",
    "step": 2,
-   "start": 97.95,
-   "window": 5,
-   "silent": false,
-   "text": "And this case? Four passes in seven runs before. Six for six since."
-  },
-  {
-   "cue": 30,
-   "scene": "verdict",
-   "step": 3,
-   "start": 102.95,
-   "window": 3.9,
-   "silent": false,
-   "text": "And the breaches? Twelve. The textbook gave twenty-five."
-  },
-  {
-   "cue": 31,
-   "scene": "verdict",
-   "step": 4,
-   "start": 106.85,
-   "window": 1.7,
+   "start": 107.2,
+   "window": 1.4,
    "silent": false,
    "text": "Case closed."
   },
   {
-   "cue": 32,
+   "cue": 30,
    "scene": "close",
    "step": 0,
-   "start": 108.55,
-   "window": 2.12,
+   "start": 108.6,
+   "window": 3.2,
    "silent": false,
-   "text": "Models guess. Graphs know."
+   "text": "The graph doesn’t answer the case. It briefs the agent."
   },
   {
-   "cue": 33,
+   "cue": 31,
    "scene": "close",
    "step": 1,
-   "start": 110.67,
-   "window": 4.27,
-   "silent": false,
-   "text": "For quant and risk teams whose agents write the numbers they report."
-  },
-  {
-   "cue": 34,
-   "scene": "close",
-   "step": 2,
-   "start": 114.94,
-   "window": 3.58,
+   "start": 111.8,
+   "window": 3.6,
    "silent": false,
    "text": "Lamuir and Relate. Give your agent an evidence board."
   }

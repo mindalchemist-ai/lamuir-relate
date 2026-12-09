@@ -1,6 +1,6 @@
 // Trace viewer: loads the router graph and the run records into Relate WASM, then draws, for one run,
 // only the subgraph that Cypher returns. Steps are shown only when the run has the record behind them.
-import init, { RelateDb } from './vendor/relate/relate.js';
+import init, { RelateDb } from '../relate-explorer/vendor/relate/relate.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
