@@ -1,0 +1,14 @@
+{
+  "task": "crypto-funding-rate-basis-carry",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 101.3,
+  "requests": 16,
+  "reward": 0.0,
+  "passed": false,
+  "tests_passed": 24,
+  "tests_total": 33,
+  "seconds": 103.3
+}

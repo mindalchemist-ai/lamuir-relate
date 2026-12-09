@@ -1,0 +1,14 @@
+{
+  "task": "stable-residual",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 508.2,
+  "requests": 21,
+  "reward": 0.0,
+  "passed": false,
+  "tests_passed": 8,
+  "tests_total": 12,
+  "seconds": 522.4
+}

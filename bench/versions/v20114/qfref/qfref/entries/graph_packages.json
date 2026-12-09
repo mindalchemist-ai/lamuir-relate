@@ -1,0 +1,434 @@
+{
+  "_about": "Method packages for the Relate router (relate-lamuir/lamuir_router). Read only by the graph build on the host; the solver never reads this file. Each package hangs off one method card (by id) and states, in a fixed form, when the method applies, the parameters it requires (REQUIRES_PARAMETER), the callable entry points with the condition under which each applies, the checks, and where to go when a check fails. The package does NOT decide a parameter from the task wording: 'rules' only find sentences that may bear on a parameter ('re' phrase, optional 'context' the sentence must also match, optional 'scope' label; 'hint' is recorded for analysis and never shown). These sentences are quoted in full as candidate evidence; the model decides from the whole task. A value is filled in only from a task parameter file field whose meaning and conversion are declared in 'from_fields' (e.g. alpha = 1 - backtest_level). Packages are candidates, not a plan: several may apply to one task, or none. 'requires_methods' are data dependencies ('provides' says what the linked method produces; 'use_if' when it is needed), not a recipe to always run. Each call may carry a 'contract' (what its inputs must be). Each on_fail carries a 'kind': 'contract' (the result breaks the function's contract: fix it) or 'diagnostic' (a signal; what to do depends on what the task asks).",
+  "version": "v20111",
+  "packages": [
+    {
+      "id": "pkg_garch11",
+      "method": "garch_fit_algorithm",
+      "label": "GARCH(1,1) fit",
+      "priority": 10,
+      "applies_when": "The task fits a univariate GARCH(1,1) to one return series, or uses its conditional volatility / one-step forecast. The qfref functions below are for normal innovations only.",
+      "triggers": [
+        "GARCH(1,1)",
+        "GARCH (1,1)",
+        "GARCH"
+      ],
+      "entry": [
+        {
+          "snippet": "qfref.garch11.fit_garch11",
+          "call": "fit = fit_garch11(r, mean=<mean>, scale=<scale>)",
+          "returns": "omega (units of r squared), alpha, beta, mu (units of r); sigma = in-sample conditional VOLATILITY; forecast_var = one-step VARIANCE (sqrt for volatility). All already converted back to the units of r: do not rescale them.",
+          "condition": "only if the task's GARCH uses normal (Gaussian) innovations. For Student-t or skew-t innovations they do not apply: use arch_model(..., dist='t') as the method card describes",
+          "contract": "r: one clean 1-D return series (no prices, no NaN), in the units the task wants the results in"
+        },
+        {
+          "snippet": "qfref.garch11.rolling_garch11_forecasts",
+          "call": "rolling_garch11_forecasts(r, window, mean=<mean>, scale=<scale>)",
+          "returns": "forecast_var (a VARIANCE, units of r squared) for each day from strictly past windows",
+          "when": "rolling|re-?fit|walk[- ]forward|out[- ]of[- ]sample",
+          "condition": "only if the task's GARCH uses normal (Gaussian) innovations. For Student-t or skew-t innovations they do not apply: use arch_model(..., dist='t') as the method card describes",
+          "contract": "a fixed-length rolling window of `window` past observations only; for an expanding window, refit fit_garch11 on each growing sample instead"
+        }
+      ],
+      "checks": [
+        {
+          "snippet": "qfref.garch11.check_garch_fit",
+          "call": "report = check_garch_fit(fit, r)",
+          "on_fail": [
+            {
+              "match": "outside the parameter space|non-finite",
+              "target": "arch_conventions",
+              "action": "Check the scale and that r is one clean 1-D return series (no NaN, no prices).",
+              "kind": "contract"
+            },
+            {
+              "match": "likelihood can still be improved",
+              "target": "garch_fit_algorithm",
+              "action": "The optimizer may have stopped early. If the task asks for the maximum-likelihood estimate, refit (engine='numpy'); if it asks to reproduce a named tool's result (e.g. arch's), keep that result and say so.",
+              "kind": "diagnostic"
+            },
+            {
+              "match": "check units|long-run variance",
+              "target": "arch_conventions",
+              "action": "Units: fit_garch11 already returns omega, sigma and forecast_var in the units of r (omega and forecast_var in r squared); do not rescale them again. Only numbers read directly from a model fitted on scaled returns (arch_model on 100*r) need converting: omega/1e4, volatility/100.",
+              "kind": "diagnostic"
+            }
+          ],
+          "condition": "only if the task's GARCH uses normal (Gaussian) innovations. For Student-t or skew-t innovations they do not apply: use arch_model(..., dist='t') as the method card describes"
+        }
+      ],
+      "limits": "A clean check is evidence, not proof of the global optimum, and says nothing about the rest of the task.",
+      "requires_parameter": [
+        {
+          "param": "scale",
+          "concept": "arch_conventions",
+          "why": "fit_garch11 requires it: 100 = fit on percent returns, 1 = raw units. Its results come back in the units of r either way.",
+          "rules": [
+            {
+              "re": "do not rescale|not rescale|no rescal|disable that\\s+rescaling|native units|\\braw\\b[^.\\n]{0,40}returns",
+              "hint": 1
+            },
+            {
+              "re": "percent(age)?\\s+(log\\s+)?returns|100\\s*[\\\\]?(cdot|\\*|x|×)\\s*r\\b|returns?\\s*(×|x|\\*|times)\\s*100|multipl\\w+ (the )?(decimal )?returns? by 100",
+              "hint": 100
+            }
+          ]
+        },
+        {
+          "param": "mean",
+          "concept": "arch_conventions",
+          "why": "fit_garch11 requires mean='Zero' or 'Constant'.",
+          "rules": [
+            {
+              "re": "zero[ -]mean|no mean term|without (a )?mean|mean\\s*=\\s*['\"]?zero",
+              "hint": "Zero"
+            },
+            {
+              "re": "constant[ -]mean|mean\\s*=\\s*['\"]?constant",
+              "hint": "Constant"
+            }
+          ]
+        },
+        {
+          "param": "innovations",
+          "concept": "arch_conventions",
+          "why": "fit_garch11 is Gaussian only; a Student-t or skew-t GARCH needs arch_model with dist=... instead.",
+          "rules": [
+            {
+              "re": "normal innovations|gaussian innovations|dist\\s*=\\s*['\"]?normal",
+              "hint": "normal"
+            },
+            {
+              "re": "student[- ]?t innovations|t[- ]distributed innovations|dist\\s*=\\s*['\"]?(t|studentst)\\b|skew[- ]?t\\b",
+              "context": "GARCH|innovation|dist",
+              "hint": "student-t"
+            }
+          ]
+        },
+        {
+          "param": "volatility_used",
+          "concept": "arch_conventions",
+          "why": "The last in-sample conditional volatility and the one-step-ahead forecast are different numbers.",
+          "rules": [
+            {
+              "re": "one[- ]step[- ]ahead|next[- ]day (variance|volatility)|forecast(ed)? vol",
+              "scope": "forecast",
+              "hint": "one-step forecast: fit['forecast_var'] is a VARIANCE, volatility = sqrt(fit['forecast_var'])"
+            },
+            {
+              "re": "last in[- ]sample conditional vol|last conditional vol|final conditional vol|\\blast_vol\\b|sigma_T\\b",
+              "scope": "in-sample",
+              "hint": "last in-sample: fit['sigma'][-1] (already a volatility)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkg_evt_pot",
+      "method": "method_evt_pot_tail_risk",
+      "label": "EVT-POT tail VaR",
+      "priority": 30,
+      "applies_when": "The task estimates tail VaR / ES with peaks over threshold and a generalized Pareto fit, possibly on GARCH-standardized losses (GARCH-EVT).",
+      "triggers": [
+        "peaks over threshold",
+        "peaks-over-threshold",
+        "generalized Pareto",
+        "GPD",
+        "extreme value theory",
+        "EVT",
+        "GARCH-EVT"
+      ],
+      "requires_methods": [
+        {
+          "method": "garch_fit_algorithm",
+          "when": "GARCH",
+          "provides": "conditional volatilities and standardized residuals",
+          "use_if": "the task filters losses with a GARCH model (GARCH-EVT) and does not provide them"
+        },
+        {
+          "method": "method_var_backtest_coverage",
+          "when": "backtest|Kupiec|violation|exceedance rate",
+          "provides": "violation counts and coverage tests of VaR forecasts",
+          "use_if": "the task backtests the VaR forecasts"
+        }
+      ],
+      "entry": [
+        {
+          "snippet": "scipy.stats.genpareto.fit",
+          "call": "xi, _, sigma = genpareto.fit(excesses, floc=0)",
+          "returns": "shape xi and scale sigma of the excesses"
+        }
+      ],
+      "checks": [],
+      "limits": "The GPD fit is sensitive to the threshold; report the threshold and the exceedance count with the estimates.",
+      "requires_parameter": [
+        {
+          "param": "threshold_rule",
+          "concept": "var_es_return_series",
+          "why": "Which quantile rule sets u, and whether exceedances are strictly above u.",
+          "rules": [
+            {
+              "re": "lower interpolation|(interpolation|method)\\s*=\\s*['\"]?lower",
+              "hint": "np.quantile(losses, q, method='lower')"
+            },
+            {
+              "re": "higher interpolation|(interpolation|method)\\s*=\\s*['\"]?higher",
+              "hint": "np.quantile(losses, q, method='higher')"
+            },
+            {
+              "re": "linear interpolation",
+              "hint": "np.quantile(losses, q) (linear)"
+            }
+          ]
+        },
+        {
+          "param": "exceedance",
+          "concept": "var_es_return_series",
+          "why": "Whether POT exceedances are strictly above the threshold u or at or above it.",
+          "rules": [
+            {
+              "re": "strict(ly)? greater than|strictly above|>\\s*u\\b",
+              "context": "exceed|threshold|POT|\\bu\\b",
+              "hint": "loss > u"
+            },
+            {
+              "re": "at or above|greater than or equal|>=\\s*u\\b",
+              "context": "exceed|threshold|POT|\\bu\\b",
+              "hint": "loss >= u"
+            }
+          ]
+        },
+        {
+          "param": "loss_sign",
+          "concept": "var_es_return_series",
+          "why": "Losses are the negative of returns; VaR reported as a positive loss unless stated.",
+          "rules": [
+            {
+              "re": "negative (of the )?(daily )?log[- ]returns?|loss(es)?\\s*=\\s*[−-]",
+              "hint": "loss = -log return"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkg_var_backtest",
+      "method": "method_var_backtest_coverage",
+      "label": "VaR coverage tests",
+      "priority": 20,
+      "applies_when": "The task counts VaR violations and runs Kupiec unconditional coverage and/or Christoffersen independence / conditional coverage tests.",
+      "triggers": [
+        "Kupiec",
+        "Christoffersen independence",
+        "Christoffersen conditional coverage",
+        "conditional coverage",
+        "unconditional coverage",
+        "proportion of failures",
+        "VaR backtest",
+        "VaR violations",
+        "exception count"
+      ],
+      "entry": [
+        {
+          "snippet": "qfref.var_backtest.violations",
+          "call": "v = violations(loss=<loss>, var=<var_forecast>, strict=<strict>)",
+          "returns": "0/1 indicator array",
+          "contract": "loss and VaR in the same units and aligned on the same forecast days; loss = -return only if the task's series are returns (P&L or losses given directly: use them as the task defines)"
+        },
+        {
+          "snippet": "qfref.var_backtest.conditional_coverage",
+          "call": "res = conditional_coverage(v, alpha=<alpha>)",
+          "returns": "lr_uc, p_uc, lr_ind, lr_cc, p_cc, counts"
+        }
+      ],
+      "checks": [
+        {
+          "snippet": "qfref.var_backtest.check_backtest",
+          "call": "problems = check_backtest(res, v)",
+          "on_fail": [
+            {
+              "match": "label alignment|differ from the positional",
+              "target": "method_var_backtest_coverage",
+              "action": "pandas aligned v[:-1] with v[1:] by label. Convert to a plain numpy array before counting transitions.",
+              "kind": "contract"
+            },
+            {
+              "match": "not a probability|non-negative statistic",
+              "target": "var_es_return_series",
+              "action": "Recompute the statistic; check 0*ln(0) handling and the alpha used.",
+              "kind": "contract"
+            }
+          ]
+        }
+      ],
+      "limits": "Consistency checks catch counting and alignment errors, not a wrong VaR series.",
+      "requires_parameter": [
+        {
+          "param": "strict",
+          "concept": "var_es_return_series",
+          "why": "violations(...) needs strict=True (loss > VaR) or strict=False (loss >= VaR).",
+          "rules": [
+            {
+              "re": "strict(ly)? greater than|strictly (exceeds?|above)|falls below\\s*[−-]\\s*VaR|return\\s*<\\s*[−-]\\s*VaR|loss\\s*>\\s*VaR|exceed(s|ed)? (the )?(VaR|value.at.risk)",
+              "context": "violation|backtest|exception|exceed(s|ed)? (the )?VaR|falls below|loss\\s*>",
+              "hint": true
+            },
+            {
+              "re": "greater than or equal|at or above|exceeds? or equals|at least (the )?VaR|loss\\s*>=\\s*VaR|return\\s*<=\\s*[−-]\\s*VaR",
+              "context": "violation|backtest|exception",
+              "hint": false
+            }
+          ]
+        },
+        {
+          "param": "alpha",
+          "concept": "var_es_return_series",
+          "why": "The tail probability the coverage test is run at (0.01 for a 99% VaR).",
+          "rules": [
+            {
+              "re": "(?<![\\d.])99\\s*%|(?<![\\d.])1\\s*%|(?<![\\d.])0\\.01(?!\\d)|(?<![\\d.])0\\.99(?!\\d)",
+              "context": "backtest|violation|Kupiec|coverage|exceed|expected_rate",
+              "hint": 0.01
+            },
+            {
+              "re": "(?<![\\d.])95\\s*%|(?<![\\d.])5\\s*%|(?<![\\d.])0\\.05(?!\\d)|(?<![\\d.])0\\.95(?!\\d)",
+              "context": "backtest|violation|Kupiec|coverage|exceed|expected_rate",
+              "hint": 0.05
+            }
+          ],
+          "from_fields": [
+            {
+              "key": "backtest_level",
+              "meaning": "confidence level of the backtested VaR",
+              "transform": "1 - x"
+            },
+            {
+              "key": "backtest_confidence",
+              "meaning": "confidence level of the backtested VaR",
+              "transform": "1 - x"
+            },
+            {
+              "key": "backtest_alpha",
+              "meaning": "tail probability of the backtested VaR",
+              "transform": "x"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkg_dcc",
+      "method": "method_dcc_garch",
+      "label": "DCC-GARCH",
+      "priority": 40,
+      "applies_when": "The task estimates scalar DCC(1,1) correlations from standardized residuals (its own, or ones it provides), possibly with portfolio VaR from the conditional covariances.",
+      "triggers": [
+        "DCC",
+        "dynamic conditional correlation",
+        "DCC-GARCH"
+      ],
+      "requires_methods": [
+        {
+          "method": "garch_fit_algorithm",
+          "when": "GARCH|conditional vol|univariate",
+          "provides": "standardized residuals and conditional volatilities per asset",
+          "use_if": "the task does not provide the standardized residuals; if it does, use them and do not refit"
+        },
+        {
+          "method": "method_var_backtest_coverage",
+          "when": "Kupiec|Christoffersen|violation",
+          "provides": "violation counts and coverage tests of VaR forecasts",
+          "use_if": "the task backtests the VaR forecasts"
+        }
+      ],
+      "entry": [],
+      "checks": [],
+      "limits": "The DCC step itself has no qfref implementation; follow the method card.",
+      "requires_parameter": [
+        {
+          "param": "dcc_loglik",
+          "concept": "arch_conventions",
+          "why": "Which log-likelihood is reported: correlation part only, or full.",
+          "rules": [
+            {
+              "re": "correlation (part|component) of the log-?likelihood|second[- ]stage",
+              "hint": "correlation part only"
+            },
+            {
+              "re": "full log-?likelihood|total log-?likelihood",
+              "hint": "full"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkg_filings",
+      "method": "filing_state_and_context",
+      "label": "SEC filing parsers",
+      "priority": 25,
+      "applies_when": "The task reads SEC filings: Form 3/4/5 XML, inline XBRL / 10-K tables, or 8-K text.",
+      "triggers": [
+        "Form 4",
+        "Form 13F",
+        "10-K",
+        "8-K",
+        "XBRL"
+      ],
+      "entry": [
+        {
+          "snippet": "qfref.form4.parse_form4",
+          "call": "doc = parse_form4(path); df = to_frame(doc)",
+          "returns": "one row per table entry with footnote ids",
+          "when": "Form [345]|Form 4"
+        },
+        {
+          "snippet": "qfref.xbrl_facts.facts",
+          "call": "df = facts(path); pick(df, concept, ...)",
+          "returns": "scaled facts with unit, period, dimensions",
+          "when": "XBRL|10-K"
+        },
+        {
+          "snippet": "qfref.eightk.items",
+          "call": "text = html_to_text(src); items(text); amounts(text)",
+          "returns": "8-K items and money amounts with units",
+          "when": "8-K"
+        }
+      ],
+      "checks": [
+        {
+          "snippet": "qfref.form4.check_form4",
+          "call": "problems = check_form4(doc)",
+          "when": "Form [345]|Form 4",
+          "on_fail": [
+            {
+              "match": ".",
+              "target": "filing_state_and_context",
+              "action": "Re-read the footnotes for the flagged field; do not drop rows to make the check pass.",
+              "kind": "diagnostic"
+            }
+          ]
+        }
+      ],
+      "limits": "Parsers return what the filing says; deciding which rows the task counts is still the task's rule.",
+      "requires_parameter": [
+        {
+          "param": "units",
+          "concept": "unit_conventions",
+          "why": "Displayed table values carry a unit note (in thousands / millions); apply the multiplier once.",
+          "rules": [
+            {
+              "re": "in millions|\\$\\s*millions|millions of dollars",
+              "hint": "millions"
+            },
+            {
+              "re": "in thousands",
+              "hint": "thousands"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

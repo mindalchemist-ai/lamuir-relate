@@ -1,0 +1,260 @@
+{
+ "_about": "Expected routing per task, labeled from the task statements (instruction.md and data files) by the developer (Claude, AI) on 2026-12-06. Not an independent annotation: the same developer wrote the packages and the rules, on the same 86 tasks, so a full match shows consistency on this development set, not generalisation to new wording. 'candidates': the expected candidate packages, first one listed first (tasks not listed get no package); compared as a set, plus the first entry. Linked methods reached only through REQUIRES are no longer expected separately: where a task names them they are candidates of their own. 'parameters': for every required parameter of the 12 routed tasks, the expected status (filled = from a declared parameter-file field with its conversion; evidence = sentences quoted, no value; no evidence), the value where filled, and key phrases that must be among the quotes. Reviewed by hand against the statements after the Codex review.",
+ "candidates": {
+  "barrier-garch-var": [
+   "garch_fit_algorithm"
+  ],
+  "cta-basel-capital": [
+   "garch_fit_algorithm"
+  ],
+  "regime-cta-vol-target": [
+   "garch_fit_algorithm"
+  ],
+  "structured-note-risk": [
+   "garch_fit_algorithm"
+  ],
+  "evt-pot-var": [
+   "method_evt_pot_tail_risk",
+   "method_var_backtest_coverage",
+   "garch_fit_algorithm"
+  ],
+  "smith-tail-index": [
+   "method_evt_pot_tail_risk"
+  ],
+  "dcc-garch-portfolio-var": [
+   "method_dcc_garch",
+   "method_var_backtest_coverage",
+   "garch_fit_algorithm"
+  ],
+  "standard-var-methods": [
+   "method_var_backtest_coverage"
+  ],
+  "13f-amendment-aware-crowding": [
+   "filing_state_and_context"
+  ],
+  "form4-cross-sectional-sale-pressure": [
+   "filing_state_and_context"
+  ],
+  "sec-10k-report-long": [
+   "filing_state_and_context"
+  ],
+  "sec-8k-event-alpha": [
+   "filing_state_and_context"
+  ]
+ },
+ "parameters": {
+  "barrier-garch-var": {
+   "garch_fit_algorithm.volatility_used": {
+    "status": "evidence",
+    "must_quote": [
+     "one-step-ahead"
+    ]
+   },
+   "garch_fit_algorithm.innovations": {
+    "status": "no evidence"
+   },
+   "garch_fit_algorithm.mean": {
+    "status": "no evidence"
+   },
+   "garch_fit_algorithm.scale": {
+    "status": "no evidence"
+   }
+  },
+  "cta-basel-capital": {
+   "garch_fit_algorithm.volatility_used": {
+    "status": "no evidence"
+   },
+   "garch_fit_algorithm.innovations": {
+    "status": "no evidence"
+   },
+   "garch_fit_algorithm.mean": {
+    "status": "evidence",
+    "must_quote": [
+     "no mean term"
+    ]
+   },
+   "garch_fit_algorithm.scale": {
+    "status": "evidence",
+    "must_quote": [
+     "native units",
+     "disable that rescaling"
+    ]
+   }
+  },
+  "regime-cta-vol-target": {
+   "garch_fit_algorithm.volatility_used": {
+    "status": "no evidence"
+   },
+   "garch_fit_algorithm.innovations": {
+    "status": "no evidence"
+   },
+   "garch_fit_algorithm.mean": {
+    "status": "no evidence"
+   },
+   "garch_fit_algorithm.scale": {
+    "status": "no evidence"
+   }
+  },
+  "structured-note-risk": {
+   "garch_fit_algorithm.volatility_used": {
+    "status": "no evidence"
+   },
+   "garch_fit_algorithm.innovations": {
+    "status": "no evidence"
+   },
+   "garch_fit_algorithm.mean": {
+    "status": "no evidence"
+   },
+   "garch_fit_algorithm.scale": {
+    "status": "no evidence"
+   }
+  },
+  "evt-pot-var": {
+   "method_evt_pot_tail_risk.loss_sign": {
+    "status": "evidence",
+    "must_quote": [
+     "negative log return"
+    ]
+   },
+   "method_evt_pot_tail_risk.exceedance": {
+    "status": "evidence",
+    "must_quote": [
+     "strict greater than",
+     "strictly above"
+    ]
+   },
+   "method_evt_pot_tail_risk.threshold_rule": {
+    "status": "evidence",
+    "must_quote": [
+     "lower interpolation"
+    ]
+   },
+   "method_var_backtest_coverage.alpha": {
+    "status": "filled",
+    "value": 0.01
+   },
+   "method_var_backtest_coverage.strict": {
+    "status": "evidence",
+    "must_quote": [
+     "strict greater than"
+    ]
+   },
+   "garch_fit_algorithm.volatility_used": {
+    "status": "evidence",
+    "must_quote": [
+     "one step ahead",
+     "last in sample conditional vol"
+    ]
+   },
+   "garch_fit_algorithm.innovations": {
+    "status": "evidence",
+    "must_quote": [
+     "normal innovations"
+    ]
+   },
+   "garch_fit_algorithm.mean": {
+    "status": "evidence",
+    "must_quote": [
+     "zero mean"
+    ]
+   },
+   "garch_fit_algorithm.scale": {
+    "status": "evidence",
+    "must_quote": [
+     "percentage returns"
+    ]
+   }
+  },
+  "smith-tail-index": {
+   "method_evt_pot_tail_risk.loss_sign": {
+    "status": "evidence",
+    "must_quote": [
+     "negative log-returns"
+    ]
+   },
+   "method_evt_pot_tail_risk.exceedance": {
+    "status": "no evidence"
+   },
+   "method_evt_pot_tail_risk.threshold_rule": {
+    "status": "no evidence"
+   }
+  },
+  "dcc-garch-portfolio-var": {
+   "method_dcc_garch.dcc_loglik": {
+    "status": "no evidence"
+   },
+   "method_var_backtest_coverage.alpha": {
+    "status": "evidence",
+    "must_quote": [
+     "1%"
+    ]
+   },
+   "method_var_backtest_coverage.strict": {
+    "status": "evidence",
+    "must_quote": [
+     "falls below −VaR",
+     "return < −var"
+    ]
+   },
+   "garch_fit_algorithm.volatility_used": {
+    "status": "no evidence"
+   },
+   "garch_fit_algorithm.innovations": {
+    "status": "evidence",
+    "must_quote": [
+     "normal innovations"
+    ]
+   },
+   "garch_fit_algorithm.mean": {
+    "status": "evidence",
+    "must_quote": [
+     "zero mean"
+    ]
+   },
+   "garch_fit_algorithm.scale": {
+    "status": "evidence",
+    "must_quote": [
+     "percentage returns"
+    ]
+   }
+  },
+  "standard-var-methods": {
+   "method_var_backtest_coverage.alpha": {
+    "status": "evidence",
+    "must_quote": [
+     "99%",
+     "0.01"
+    ]
+   },
+   "method_var_backtest_coverage.strict": {
+    "status": "evidence",
+    "must_quote": [
+     "exceeded the VaR"
+    ]
+   }
+  },
+  "13f-amendment-aware-crowding": {
+   "filing_state_and_context.units": {
+    "status": "no evidence"
+   }
+  },
+  "form4-cross-sectional-sale-pressure": {
+   "filing_state_and_context.units": {
+    "status": "no evidence"
+   }
+  },
+  "sec-10k-report-long": {
+   "filing_state_and_context.units": {
+    "status": "no evidence"
+   }
+  },
+  "sec-8k-event-alpha": {
+   "filing_state_and_context.units": {
+    "status": "evidence",
+    "must_quote": [
+     "in millions"
+    ]
+   }
+  }
+ }
+}

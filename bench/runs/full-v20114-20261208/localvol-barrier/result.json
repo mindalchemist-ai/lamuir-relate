@@ -1,0 +1,14 @@
+{
+  "task": "localvol-barrier",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 467.2,
+  "requests": 49,
+  "reward": 0.594143,
+  "passed": false,
+  "tests_passed": 17,
+  "tests_total": 24,
+  "seconds": 470.8
+}

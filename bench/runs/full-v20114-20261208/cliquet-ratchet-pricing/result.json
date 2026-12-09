@@ -1,0 +1,14 @@
+{
+  "task": "cliquet-ratchet-pricing",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 47.2,
+  "requests": 5,
+  "reward": 1.0,
+  "passed": true,
+  "tests_passed": 17,
+  "tests_total": 17,
+  "seconds": 48.6
+}

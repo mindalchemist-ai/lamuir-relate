@@ -1,0 +1,23 @@
+# secrets: never commit (a run folder keeps the Nebius key in .secret/model.env)
+.env
+.env.*
+**/.secret/
+*.pem
+*.key
+model.env
+
+# OS / Python
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# outputs of your own runs (bench/runs/ keeps only the committed result.json evidence)
+/runs/
+bench/runs/*/*/*
+!bench/runs/*/*/result.json
+store/runs.db/
+
+# The committed store is NOT ignored, marker files included: relate-db 1.2.0 needs its
+# .cypherlite.lock / .cypherlite.writer files to open store/router-v20114.db/ read-only.

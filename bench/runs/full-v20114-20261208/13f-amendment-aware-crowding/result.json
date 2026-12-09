@@ -1,0 +1,14 @@
+{
+  "task": "13f-amendment-aware-crowding",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 154.6,
+  "requests": 16,
+  "reward": 1.0,
+  "passed": true,
+  "tests_passed": 51,
+  "tests_total": 51,
+  "seconds": 157.6
+}

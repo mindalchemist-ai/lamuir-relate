@@ -1,0 +1,14 @@
+{
+  "task": "lob-pc-signal",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 112.4,
+  "requests": 4,
+  "reward": 0.0,
+  "passed": false,
+  "tests_passed": 1,
+  "tests_total": 2,
+  "seconds": 114.3
+}

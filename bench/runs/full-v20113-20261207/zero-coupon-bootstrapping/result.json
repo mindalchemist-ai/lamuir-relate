@@ -1,0 +1,14 @@
+{
+  "task": "zero-coupon-bootstrapping",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20113",
+  "agent_exit": 0,
+  "agent_seconds": 86.5,
+  "requests": 4,
+  "reward": 1.0,
+  "passed": true,
+  "tests_passed": 6,
+  "tests_total": 6,
+  "seconds": 87.8
+}

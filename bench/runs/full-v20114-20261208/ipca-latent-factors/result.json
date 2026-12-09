@@ -1,0 +1,14 @@
+{
+  "task": "ipca-latent-factors",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 160.4,
+  "requests": 10,
+  "reward": 0.0,
+  "passed": false,
+  "tests_passed": 0,
+  "tests_total": 1,
+  "seconds": 161.9
+}

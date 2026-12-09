@@ -1,0 +1,14 @@
+{
+  "task": "momentum-backtest",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 72.7,
+  "requests": 12,
+  "reward": 1.0,
+  "passed": true,
+  "tests_passed": 26,
+  "tests_total": 26,
+  "seconds": 74.5
+}

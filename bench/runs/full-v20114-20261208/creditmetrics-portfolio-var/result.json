@@ -1,0 +1,14 @@
+{
+  "task": "creditmetrics-portfolio-var",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 75.7,
+  "requests": 8,
+  "reward": 0.0,
+  "passed": false,
+  "tests_passed": 9,
+  "tests_total": 26,
+  "seconds": 77.3
+}

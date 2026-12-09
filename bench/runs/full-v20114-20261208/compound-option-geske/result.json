@@ -1,0 +1,14 @@
+{
+  "task": "compound-option-geske",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 86.1,
+  "requests": 9,
+  "reward": 1.0,
+  "passed": true,
+  "tests_passed": 34,
+  "tests_total": 34,
+  "seconds": 87.8
+}

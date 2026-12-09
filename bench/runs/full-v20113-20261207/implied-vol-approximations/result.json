@@ -1,0 +1,14 @@
+{
+  "task": "implied-vol-approximations",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20113",
+  "agent_exit": 0,
+  "agent_seconds": 51.0,
+  "requests": 8,
+  "reward": 1.0,
+  "passed": true,
+  "tests_passed": 10,
+  "tests_total": 10,
+  "seconds": 52.7
+}

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Lamuir × Relate — Case File: The Number That Looked Right</title>
+<meta name="claude:search" content="An interactive noir detective story explaining Lamuir × Relate, a quant-finance coding agent guided by a knowledge graph. Play an autoplaying two-minute case file or step through it: a risk report, a code lineup of suspect lines, a corkboard evidence board with pinned cards and red string, and a verdict. Hackathon demo, pitch, explainer.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="viewport">
+<div id="stage" class="mode-idle">
+
+  <!-- ============ 1 · COVER ============ -->
+  <section class="scene desk" id="sc-cover">
+    <div class="lamp"></div>
+    <div class="coffee"></div>
+    <div class="folder">
+      <div class="folder-tab">CASE FILE · QF-86 / EVT</div>
+      <div class="folder-body">
+        <div class="folder-stamp">OPEN</div>
+        <div class="kicker">A LAMUIR × RELATE INVESTIGATION</div>
+        <h1 class="cover-title">The Number<br>That Looked <em>Right</em></h1>
+        <p class="cover-sub">An AI agent wrote the risk code. It ran clean.<br>It was wrong. We reopened the case with a knowledge graph.</p>
+        <div class="cover-cta">
+          <button class="btn primary" data-act="play">▶&nbsp; Play the case <span>2 min</span></button>
+          <button class="btn" data-act="explore">Investigate it yourself</button>
+        </div>
+      </div>
+    </div>
+    <div class="cover-foot">Lamuir — quant-finance coding agent · 3rd of 61 teams at Agenthon @ NeurIPS 2026, tied on the top score · built on <b>Relate</b>, the embedded graph database by Neo4j</div>
+  </section>
+
+  <!-- ============ 2 · THE CRIME ============ -->
+  <section class="scene desk" id="sc-crime">
+    <div class="lamp"></div>
+    <div class="chapter-tag">EXHIBIT A · THE CRIME</div>
+
+    <div class="paper memo" id="crime-memo">
+      <div class="memo-head">RISK DESK — MORNING REQUEST</div>
+      <p class="memo-q">“How bad can tomorrow get for the S&amp;P 500?”</p>
+      <p class="memo-note">The answer is one number: the loss we should exceed only one day in a hundred.<br>Banks set limits and capital on numbers like it.</p>
+      <div class="promise">
+        <div class="promise-row">
+          <span class="promise-lab">The textbook model <b>allowed for</b></span>
+          <span class="dots" id="dots-promised"></span>
+          <span class="promise-n">10 bad days</span>
+        </div>
+        <div class="promise-row bad">
+          <span class="promise-lab">The market <b>delivered</b></span>
+          <span class="dots" id="dots-delivered"></span>
+          <span class="promise-n">25</span>
+        </div>
+        <div class="promise-src">S&amp;P 500 · 1,006 trading days · 99% bell-curve limit · measured in Lamuir's own run</div>
+      </div>
+      <p class="memo-so">So the pros use a sharper method — <b>GARCH-EVT</b>.<br>More moving parts. Every one of them a trap.</p>
+    </div>
+
+    <div class="terminal" id="crime-term">
+      <div class="term-bar"><i></i><i></i><i></i><span>agent run — evt-pot-var — a run before routing</span></div>
+      <pre id="term-body"></pre>
+    </div>
+
+    <div class="stamp red" id="crime-stamp">BASELINE RUN<b>5 / 6</b><span>HIDDEN TESTS</span></div>
+    <div class="punch" id="crime-punch">In finance, wrong code doesn't crash.<br><em>It returns a number.</em></div>
+  </section>
+
+  <!-- ============ 3 · THE LINEUP ============ -->
+  <section class="scene lineup" id="sc-lineup">
+    <div class="chapter-tag light">EXHIBIT B · THE LINEUP</div>
+    <h2 class="lineup-q">One of these lines is lying. <span>Which one?</span></h2>
+    <div class="wall">
+      <div class="ruler"></div>
+      <div class="suspects" id="suspects"></div>
+    </div>
+    <div class="lineup-reveal" id="lineup-reveal">
+      <b>Trick question. All four.</b> Each one runs. Each one silently bends the answer.
+    </div>
+    <div class="lineup-foot" id="lineup-foot">
+      A language model picks by instinct. <b>And nothing tells it when it's wrong.</b>
+      <small>Reconstruction — each trap is documented in Lamuir's knowledge graph.</small>
+    </div>
+    <div class="hint explore-only" id="lineup-hint">Click a suspect to interrogate it</div>
+  </section>
+
+  <!-- ============ 4 · THE DETECTIVE, THE PILE, THE BOARD ============ -->
+  <section class="scene" id="sc-board">
+    <div class="deskbg"></div>
+    <div class="cork" id="cork-wide"><div class="cork-frame"></div></div>
+    <div class="chapter-tag" id="board-tag">EXHIBIT C · THE DETECTIVE</div>
+
+    <div class="badge" id="badge">
+      <div class="badge-shield">
+        <div class="badge-top">QUANT · CODING · AGENT</div>
+        <div class="badge-name">LAMUIR</div>
+        <div class="badge-bot">3rd of 61 · Agenthon 2026<br>tied on the top score</div>
+      </div>
+    </div>
+    <div class="pile-copy" id="pile-copy">
+      <h2><span class="num">216</span> knowledge cards.</h2>
+      <p>Field notes from real quant work: methods, conventions, tested code.</p>
+      <p class="but">But a pile of notes is not an investigation.</p>
+      <p class="pile-stat">With the cards in a pile, this case still<br><b>failed 3 runs in 7.</b></p>
+      <div class="pile-schema"><span>MISSING: WHAT CONNECTS TO WHAT</span><code>(:Term)&lt;-[:TAGGED]-(:Method)-[:REQUIRES]-&gt;(:Method)</code><code>(:Method)-[:REQUIRES_PARAMETER]-&gt;(:Concept)</code><code>(:Method)-[:IMPLEMENTED_BY | :VALIDATED_BY]-&gt;(:Snippet)-[:ON_FAIL]-&gt;(next step)</code></div>
+      <ul>
+        <li>Which cards matter for <em>this</em> case?</li>
+        <li>What depends on what?</li>
+        <li>Which tool — and how do you know it worked?</li>
+      </ul>
+    </div>
+
+    <div id="cards-layer"></div>
+    <svg id="wide-strings" viewBox="0 0 1920 1080"></svg>
+
+    <div class="board-title" id="board-title">
+      <div class="bt-kicker">ENTER RELATE</div>
+      <div class="bt-main">The pile becomes an <em>evidence board</em>.</div>
+    </div>
+    <div class="board-stats" id="board-stats">
+      <div class="stat"><b id="cnt-nodes">0</b><span>nodes</span></div>
+      <div class="stat"><b id="cnt-edges">0</b><span>relationships</span></div>
+      <div class="stat small"><b>0</b><span>servers · Directory mode<br>one folder, inside the agent</span></div>
+      <div class="stat small"><b>17</b><span>methods wired so far<br>the rest are ready for string</span></div>
+    </div>
+    <div class="legend" id="wide-legend"></div>
+    <div class="legend rels" id="wide-rels"><span class="rchip"><b>71</b> :REQUIRES</span><span class="rchip"><b>27</b> :TAGGED</span><span class="rchip"><b>11</b> :REQUIRES_PARAMETER</span><span class="rchip"><b>7</b> :IMPLEMENTED_BY</span><span class="rchip"><b>3</b> :VALIDATED_BY</span><span class="rchip"><b>6</b> :ON_FAIL</span><span class="rchip"><b>1</b> :REPLACES</span></div>
+    <div class="tooltip" id="tip"></div>
+      <div class="rterm" id="rterm">
+      <div class="term-bar"><i></i><i></i><i></i><span>python — the real store, the real query</span></div>
+      <pre><span class="l l1"><b>&gt;&gt;&gt;</b> import relate</span>
+<span class="l l1"><b>&gt;&gt;&gt;</b> cur = relate.connect(<em>"store/router-v20114.db"</em>, read_only=True).cursor()  <u># no server</u></span>
+<span class="l l2"><b>&gt;&gt;&gt;</b> cur.execute("""<i>MATCH</i> (t:Term {name:<em>'Kupiec'</em>})&lt;-[:TAGGED]-(m:Method)
+...                      -[d:REQUIRES_PARAMETER]-&gt;(c:Concept)
+...                <i>RETURN</i> d.param, d.why""").fetchall()</span>
+<span class="l l3"><strong>alpha </strong>  The tail probability the coverage test is run at (0.01 for a 99% VaR).</span>
+<span class="l l3"><strong>strict</strong>  violations(...) needs strict=True (loss &gt; VaR) or strict=False (loss &gt;= VaR).</span>
+<span class="l l4"><u>2 rows · under 1 ms · no server</u></span></pre>
+    </div>
+</section>
+
+  <!-- ============ 5 · FOLLOW THE STRING ============ -->
+  <section class="scene" id="sc-trail">
+    <div id="trail-cam">
+      <div class="cork full nofr"></div>
+      <div id="trail-layer"></div>
+      <svg id="trail-strings" viewBox="0 0 1920 1080"></svg>
+      <div id="trail-tags"></div>
+    </div>
+    <div class="cork-frame outer"></div>
+    <div class="chapter-tag">EXHIBIT D · FOLLOW THE STRING</div>
+    <div class="qstrip" id="qstrip">
+      <div class="q-edge" id="q-edge"></div>
+      <div class="q-human" id="q-human"></div>
+      <code class="q-cypher" id="q-cypher"></code>
+      <div class="q-rows" id="q-rows"></div>
+    </div>
+    <div class="drawer" id="drawer"><button class="drawer-x" data-act="close-drawer">×</button><div id="drawer-body"></div></div>
+    <div class="hint explore-only" id="trail-hint">Click any card or string label to open the evidence</div>
+  </section>
+
+  <!-- ============ 6 · THE BRIEF ============ -->
+  <section class="scene desk" id="sc-brief">
+    <div class="lamp"></div>
+    <div class="chapter-tag">EXHIBIT E · THE CASE BRIEF</div>
+    <div class="paper brief" id="brief">
+      <div class="brief-head">CASE BRIEF <span>method package · from the graph</span></div>
+      <div class="brief-body" id="brief-body"></div>
+      <div class="seal" id="seal"><div>SEALED</div><small>a29cca64e421fddc</small></div>
+    </div>
+    <div class="brief-when" id="brief-when">Handed over <b>before</b> the agent writes a single line.<br><span>19 Cypher queries · sealed with a fingerprint of exactly what the graph said</span></div>
+    <div class="codepanel" id="codepanel">
+      <div class="term-bar"><i></i><i></i><i></i><span>lamuir — evt-pot-var — run full-v20114</span></div>
+      <div class="code-lines" id="code-lines"></div>
+    </div>
+    <svg id="brief-strings" viewBox="0 0 1920 1080"></svg>
+    <div class="prints" id="prints">
+      <div class="prints-title">EVERY CLUE LEAVES FINGERPRINTS</div>
+      <div class="ladder" id="ladder"></div>
+    </div>
+  </section>
+
+  <!-- ============ 7 · VERDICT ============ -->
+  <section class="scene desk" id="sc-verdict">
+    <div class="lamp"></div>
+    <div class="chapter-tag">THE VERDICT</div>
+    <div class="paper verdict">
+      <div class="v-head">The verdict: <em>routed through the graph.</em></div>
+      <div class="v-grid">
+        <div class="v-cell" id="v1">
+          <div class="v-lab">THE 12 ROUTED CASES</div>
+          <div class="v-big"><span class="was">4</span><i>→</i><span class="now">7</span><small>solved</small></div>
+          <div class="v-sub"><b>3 fixed. None lost.</b><br>Among the cases the graph routes.</div>
+        </div>
+        <div class="v-cell" id="v2">
+          <div class="v-lab">THE SHOWCASE CASE · RUNS THAT PASSED</div>
+          <div class="v-big"><span class="was">4 of 7</span><i>→</i><span class="now">6 of 6</span></div>
+          <div class="v-sub">Before routing: passed 4 runs in 7.<br><b>Routed through the graph: 6 runs, 6 passes.</b></div>
+        </div>
+        <div class="v-cell" id="v3">
+          <div class="v-lab">WHY THE METHOD MATTERS<br>BAD DAYS IN 1,006 · ONE RUN</div>
+          <div class="v-dots">
+            <div><span class="dots" id="vd-promised"></span><label>target · 10</label></div>
+            <div class="bad"><span class="dots" id="vd-normal"></span><label>textbook model · 25</label></div>
+            <div class="good"><span class="dots" id="vd-lamuir"></span><label>the tail model, coded right · 12</label></div>
+          </div>
+        </div>
+      </div>
+      <div class="v-foot">QF-Bench hidden tests · Nemotron 3 Super 120B throughout · all 86 tasks: 57 → 58</div>
+    </div>
+    <div class="stamp green" id="closed-stamp">CASE<b>CLOSED</b></div>
+  </section>
+
+  <!-- ============ 8 · CLOSE ============ -->
+  <section class="scene" id="sc-close">
+    <div class="cork full dim"><div class="cork-frame"></div></div>
+    <svg id="close-strings" viewBox="0 0 1920 1080"></svg>
+    <div class="close-inner">
+      <div class="close-tag">Models guess. <em>Graphs know.</em></div>
+      <div class="pillars">
+        <div class="pillar"><b>Knows the method</b><span>The right playbook, pulled in by the task's own words.</span></div>
+        <div class="pillar"><b>Asks the right questions</b><span>Names every convention that can silently flip the answer.</span></div>
+        <div class="pillar"><b>Proves what it used</b><span>Sealed briefs. Fingerprints on every clue.</span></div>
+      </div>
+      <div class="close-vision">Anywhere wrong code still returns a number,<br>an agent needs this board.</div>
+      <div class="close-brand">LAMUIR <i>×</i> RELATE</div>
+      <div class="close-sub">Give your agent an evidence board.</div>
+      <div class="close-run">Check every number yourself:&nbsp; <code>pip install relate-db==1.2.0</code> &nbsp;·&nbsp; <code>python3 demo/verify_queries.py</code></div>
+      <div class="cover-cta explore-only-flex">
+        <button class="btn primary" data-act="replay">↺&nbsp; Replay the case</button>
+        <button class="btn" data-act="goto-board">Explore the evidence board</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HUD ============ -->
+  <div id="caption"><span id="caption-text"></span></div>
+  <div id="hud">
+    <div id="chapters"></div>
+    <div id="controls">
+      <button data-act="prev" title="Previous (←)">◀</button>
+      <button data-act="toggle" id="btn-toggle" title="Play / pause (space)">▶</button>
+      <button data-act="next" title="Next (→)">▶▶</button>
+      <span class="sep"></span>
+      <button data-act="voice" id="btn-voice" title="Narration voice (V)">🔇</button>
+      <button data-act="captions" id="btn-cap" title="Captions (C)">CC</button>
+      <button data-act="home" title="Back to cover">⌂</button>
+    </div>
+    <div id="progress"><div id="progress-fill"></div></div>
+  </div>
+</div>
+</div>
+<script src="data/graph.js"></script>
+<script src="data/story.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

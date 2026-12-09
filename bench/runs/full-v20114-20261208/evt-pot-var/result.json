@@ -1,0 +1,14 @@
+{
+  "task": "evt-pot-var",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 163.8,
+  "requests": 13,
+  "reward": 1.0,
+  "passed": true,
+  "tests_passed": 6,
+  "tests_total": 6,
+  "seconds": 165.3
+}

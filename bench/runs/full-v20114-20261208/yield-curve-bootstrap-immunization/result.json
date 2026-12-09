@@ -1,0 +1,14 @@
+{
+  "task": "yield-curve-bootstrap-immunization",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 151.6,
+  "requests": 13,
+  "reward": 1.0,
+  "passed": true,
+  "tests_passed": 52,
+  "tests_total": 52,
+  "seconds": 154.5
+}

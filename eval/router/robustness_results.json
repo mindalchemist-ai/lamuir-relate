@@ -1,0 +1,166 @@
+[
+ {
+  "case": "negated method is not a candidate",
+  "known_limit": false,
+  "ok": true,
+  "errors": [],
+  "entries": [],
+  "negated_hits": [
+   "GARCH"
+  ]
+ },
+ {
+  "case": "negated method, other wording",
+  "known_limit": false,
+  "ok": true,
+  "errors": [],
+  "entries": [],
+  "negated_hits": [
+   "GARCH"
+  ]
+ },
+ {
+  "case": "two independent sub-tasks both get a package",
+  "known_limit": false,
+  "ok": true,
+  "errors": [],
+  "entries": [
+   "filing_state_and_context",
+   "method_var_backtest_coverage"
+  ],
+  "negated_hits": []
+ },
+ {
+  "case": "provided standardized residuals: no unconditional GARCH refit",
+  "known_limit": false,
+  "ok": true,
+  "errors": [],
+  "entries": [
+   "method_dcc_garch",
+   "garch_fit_algorithm"
+  ],
+  "negated_hits": []
+ },
+ {
+  "case": "dollar P&L: no hidden return-to-loss conversion",
+  "known_limit": false,
+  "ok": true,
+  "errors": [],
+  "entries": [
+   "method_var_backtest_coverage"
+  ],
+  "negated_hits": []
+ },
+ {
+  "case": "Student-t innovations: the Gaussian-only condition sits right above the calls",
+  "known_limit": false,
+  "ok": true,
+  "errors": [],
+  "entries": [
+   "garch_fit_algorithm"
+  ],
+  "negated_hits": []
+ },
+ {
+  "case": "expanding window: the fixed-window function is limited explicitly",
+  "known_limit": false,
+  "ok": true,
+  "errors": [],
+  "entries": [
+   "garch_fit_algorithm"
+  ],
+  "negated_hits": []
+ },
+ {
+  "case": "outside the graph: no package, the agent keeps its usual reference",
+  "known_limit": false,
+  "ok": true,
+  "errors": [],
+  "entries": [],
+  "negated_hits": []
+ },
+ {
+  "case": "numbers that look like a filing name are not one",
+  "known_limit": false,
+  "ok": true,
+  "errors": [],
+  "entries": [],
+  "negated_hits": []
+ },
+ {
+  "case": "renamed parameter field is not converted",
+  "known_limit": false,
+  "ok": true,
+  "errors": [],
+  "entries": [
+   "method_var_backtest_coverage"
+  ],
+  "negated_hits": []
+ },
+ {
+  "case": "declared parameter field is converted",
+  "known_limit": false,
+  "ok": true,
+  "errors": [],
+  "entries": [
+   "method_var_backtest_coverage"
+  ],
+  "negated_hits": []
+ },
+ {
+  "case": "reworded method name (no trigger phrase)",
+  "known_limit": true,
+  "ok": false,
+  "errors": [
+   "missing garch_fit_algorithm"
+  ],
+  "entries": [],
+  "negated_hits": []
+ },
+ {
+  "case": "contrast is not a ban: the candidate stays and the model decides",
+  "known_limit": false,
+  "ok": true,
+  "errors": [],
+  "entries": [
+   "garch_fit_algorithm"
+  ],
+  "negated_hits": []
+ },
+ {
+  "case": "a banned preprocessing step does not ban the method",
+  "known_limit": false,
+  "ok": true,
+  "errors": [],
+  "entries": [
+   "garch_fit_algorithm"
+  ],
+  "negated_hits": []
+ },
+ {
+  "case": "a banned method that returns through a link carries the task's sentence",
+  "known_limit": false,
+  "ok": true,
+  "errors": [],
+  "entries": [
+   "method_dcc_garch",
+   "garch_fit_algorithm"
+  ],
+  "negated_hits": [
+   "GARCH"
+  ]
+ },
+ {
+  "case": "a candidate past the full-package limit that another candidate needs is not cut off",
+  "known_limit": false,
+  "ok": true,
+  "errors": [],
+  "entries": [
+   "method_dcc_garch",
+   "method_evt_pot_tail_risk",
+   "filing_state_and_context",
+   "method_var_backtest_coverage"
+  ],
+  "negated_hits": []
+ }
+]

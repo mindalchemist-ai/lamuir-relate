@@ -1,0 +1,87 @@
+task,graph_route_v20114,baseline_v20102,full_v20111_20261207,full_v20113_20261207,full_v20114_20261208
+13f-amendment-aware-crowding,accepted,pass 51/51,pass 51/51,pass 51/51,pass 51/51
+alpha-hedge-strategy,no package,pass 1/1,pass 1/1,pass 1/1,fail 0/1
+american-option-fd-new,no package,pass 54/54,pass 54/54,pass 54/54,fail 0/54
+asian-option-levy-curran,no package,pass 24/24,pass 24/24,pass 24/24,pass 24/24
+barone-adesi-whaley,no package,pass 36/36,fail 34/36,pass 36/36,pass 36/36
+barrier-garch-var,accepted,pass 1/1,pass 1/1,fail 0/1,pass 1/1
+binance-btc-participation-tca,no package,pass 5/5,fail 2/5,pass 5/5,pass 5/5
+bl-regime-hmm,no package,pass 1/1,pass 1/1,fail 0/1,pass 1/1
+bollinger-backtest-aapl,no package,pass 35/35,pass 35/35,pass 35/35,pass 35/35
+brinson-sector-attribution,no package,pass 19/19,pass 19/19,fail 12/19,pass 19/19
+bs-greeks-pde,no package,pass 39/39,pass 39/39,pass 39/39,pass 39/39
+cir-bond-pricing,no package,pass 35/35,pass 35/35,pass 35/35,pass 35/35
+cliquet-ratchet-pricing,no package,pass 17/17,pass 17/17,fail 15/17,pass 17/17
+cme-hdd-option-pricing,no package,fail 45/46,fail 45/46,pass 46/46,pass 46/46
+compound-option-geske,no package,pass 34/34,pass 34/34,pass 34/34,pass 34/34
+copula-equity-fitting,no package,pass 28/28,pass 28/28,pass 28/28,pass 28/28
+copula-sampling-rank-correlation,no package,pass 31/31,pass 31/31,pass 31/31,pass 31/31
+corporate-action-adjustment,no package,pass 7/7,pass 7/7,pass 7/7,pass 7/7
+credit-migration-matrix,no package,fail 83/85,pass 85/85,fail 84/85,pass 85/85
+credit-portfolio-var-cvar,no package,pass 102/102,pass 102/102,pass 102/102,pass 102/102
+credit-spread-decomposition,no package,pass 22/22,pass 22/22,pass 22/22,pass 22/22
+creditmetrics-portfolio-var,no package,pass 26/26,pass 26/26,pass 26/26,fail 9/26
+cross-sectional-momentum,no package,pass 22/22,pass 22/22,pass 22/22,pass 22/22
+crypto-funding-rate-basis-carry,no package,fail 24/33,pass 33/33,fail 24/33,fail 24/33
+cta-basel-capital,accepted,fail 0/1,fail 0/1,fail 0/1,fail 0/1
+dcc-garch-portfolio-var,accepted,fail 61/63,pass 63/63,fail 51/63,pass 63/63
+delta-hedging-pnl-simulation,no package,pass 15/15,pass 15/15,pass 15/15,pass 15/15
+digital-barrier-options,no package,pass 35/35,pass 35/35,pass 35/35,pass 35/35
+double-sort,no package,fail 4/8,fail 4/8,fail 4/8,fail 4/8
+dupire-local-vol,no package,fail 67/68,pass 68/68,fail 67/68,pass 68/68
+earnings-surprise-calculator,no package,pass 8/8,pass 8/8,pass 8/8,pass 8/8
+etf-cross-asset-lead-lag,no package,fail 23/24,fail 21/24,fail 22/24,pass 24/24
+etf-overlap-redemption-pressure,no package,pass 40/40,fail 38/40,fail 28/40,fail 36/40
+event-study-earnings,no package,pass 34/34,fail 32/34,pass 34/34,pass 34/34
+evt-pot-var,accepted,fail 5/6,pass 6/6,pass 6/6,pass 6/6
+ewma-portfolio-risk-decomposition,no package,pass 9/9,pass 9/9,pass 9/9,pass 9/9
+fama-french-factor-model-new,no package,pass 101/101,pass 101/101,pass 101/101,pass 101/101
+fft-compound-poisson,no package,pass 18/18,pass 18/18,pass 18/18,pass 18/18
+first-passage-time,no package,fail 30/31,pass 31/31,fail 30/31,pass 31/31
+fomc-tone-event-study,no package,pass 20/20,pass 20/20,pass 20/20,pass 20/20
+form4-cross-sectional-sale-pressure,accepted,fail 29/48,fail 24/48,fail 23/48,fail 25/48
+fx-carry-forward-hedge,no package,fail 25/34,fail 25/34,fail 23/34,fail 27/34
+fx-forward-cross-rate,no package,pass 16/16,fail 15/16,pass 16/16,pass 16/16
+geometric-mean-reverting-jd,no package,fail 33/34,fail 33/34,fail 33/34,pass 34/34
+historical-var-data-prep,no package,pass 6/6,pass 6/6,pass 6/6,pass 6/6
+hull-white-swaption,no package,fail 40/43,fail 38/43,fail 40/43,fail 40/43
+implied-vol-approximations,no package,pass 10/10,pass 10/10,pass 10/10,pass 10/10
+interest-rate-cap-floor,no package,pass 7/7,pass 7/7,pass 7/7,pass 7/7
+intraday-volume-fitting-and-execution-scheduling,no package,pass 13/13,fail 10/13,pass 13/13,fail 10/13
+ipca-latent-factors,no package,fail 0/1,fail 0/1,fail 0/1,fail 0/1
+kelly-var-sizing,no package,pass 1/1,pass 1/1,fail 0/1,fail 0/1
+lob-pc-signal,no package,fail 1/2,pass 2/2,pass 2/2,fail 1/2
+localvol-barrier,no package,fail 18/24,fail 21/24,fail 18/24,fail 17/24
+lookback-options,no package,pass 25/25,pass 25/25,pass 25/25,pass 25/25
+mc-greek-surface-1,no package,pass 42/42,pass 42/42,pass 42/42,fail 41/42
+merton-jump-diffusion,no package,pass 22/22,pass 22/22,pass 22/22,pass 22/22
+momentum-backtest,no package,pass 26/26,pass 26/26,pass 26/26,pass 26/26
+mtm-xccy-basis-desk,no package,fail 56/83,fail 64/83,fail 44/83,fail 61/83
+multimodal-alpha-fusion-edgar-cot-gdelt,no package,fail 18/26,fail 17/26,fail 18/26,fail 17/26
+ohlc-realized-vol-estimators,no package,pass 33/33,pass 33/33,pass 33/33,pass 33/33
+option-put-call-parity-forward-audit,no package,pass 5/5,pass 5/5,pass 5/5,pass 5/5
+ou-jump-commodity,no package,pass 26/26,pass 26/26,pass 26/26,pass 26/26
+pca-factor-portfolio,no package,pass 8/8,pass 8/8,pass 8/8,pass 8/8
+polars-api-migration,no package,fail 7/9,fail 8/9,fail 3/9,fail 6/9
+prediction-markets-cross-venue-dislocation,no package,fail 22/25,fail 13/25,fail 13/25,fail 15/25
+realized-vol-estimators,no package,pass 24/24,pass 24/24,pass 24/24,pass 24/24
+regime-cta-vol-target,accepted,fail 0/1,fail 0/1,fail 0/1,fail 0/1
+regime-riskparity-cvar,no package,fail 0/1,fail 0/1,fail 0/1,fail 0/1
+residual-momentum,no package,pass 19/19,pass 19/19,pass 19/19,fail 15/19
+sec-10k-report-long,accepted,fail 1/2,fail 1/2,fail 1/2,fail 1/2
+sec-8k-event-alpha,accepted,fail 0/1,pass 1/1,pass 1/1,pass 1/1
+sentiment-factor-alpha,no package,fail 0/1,fail 0/1,fail 0/1,fail 0/1
+sma-crossover-spy,no package,pass 20/20,pass 20/20,pass 20/20,pass 20/20
+smith-tail-index,accepted,pass 33/33,pass 33/33,pass 33/33,pass 33/33
+spread-option-kirk-margrabe,no package,pass 33/33,pass 33/33,pass 33/33,pass 33/33
+stable-residual,no package,fail 7/12,fail 7/12,fail 7/12,fail 8/12
+standard-var-methods,accepted,pass 25/25,pass 25/25,fail 23/25,pass 25/25
+stochvol-implied-surface-new,no package,pass 64/64,pass 64/64,pass 64/64,pass 64/64
+structured-note-risk,accepted,fail 0/1,fail 0/1,fail 0/1,fail 0/1
+swap-curve-bootstrap-ois,no package,pass 12/12,pass 12/12,pass 12/12,pass 12/12
+var-es-estimation,no package,pass 47/47,pass 47/47,pass 47/47,pass 47/47
+variance-swap-replication,no package,pass 15/15,pass 15/15,pass 15/15,pass 15/15
+yield-curve-bond-immunization,no package,fail 26/34,fail 26/34,fail 27/34,fail 31/34
+yield-curve-bootstrap-immunization,no package,pass 52/52,fail 48/52,pass 52/52,pass 52/52
+yield-curve-pca-dynamics,no package,pass 33/33,pass 33/33,pass 33/33,pass 33/33
+zero-coupon-bootstrapping,no package,pass 6/6,pass 6/6,pass 6/6,pass 6/6

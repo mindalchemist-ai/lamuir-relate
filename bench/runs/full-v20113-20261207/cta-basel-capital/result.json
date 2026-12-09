@@ -1,0 +1,14 @@
+{
+  "task": "cta-basel-capital",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20113",
+  "agent_exit": 0,
+  "agent_seconds": 90.0,
+  "requests": 10,
+  "reward": 0.208333,
+  "passed": false,
+  "tests_passed": 0,
+  "tests_total": 1,
+  "seconds": 91.5
+}

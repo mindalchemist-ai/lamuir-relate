@@ -1,0 +1,14 @@
+{
+  "task": "digital-barrier-options",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20113",
+  "agent_exit": 0,
+  "agent_seconds": 53.8,
+  "requests": 7,
+  "reward": 1.0,
+  "passed": true,
+  "tests_passed": 35,
+  "tests_total": 35,
+  "seconds": 55.9
+}

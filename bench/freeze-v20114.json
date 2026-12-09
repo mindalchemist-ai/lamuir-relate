@@ -1,0 +1,32 @@
+{
+ "candidate": "v20114",
+ "base": "v20113 (tree a9c4b03ef73b3d84)",
+ "frozen_at": "2026-12-08T19:08:39",
+ "version_tree_sha16": "72a2245ae749b093",
+ "tree_hash_method": "sha256 over sorted 'relpath\\0sha256[:16]\\n' lines of every file, first 16 hex",
+ "n_files": 297,
+ "solver_agent_v205l.py": "ec48b1adbb13c042",
+ "solve.py": "c2035cbcea8e411d",
+ "qfref/qfref/entries/index.json": "36d97a975df4f6da",
+ "qfref/qfref/entries/forward_start.md": "e02f912b7ae59d08",
+ "qfref/qfref/entries/portfolio_attribution.md": "f3cfd3adcd7c8437",
+ "router_store": "store/router-v20114.db",
+ "router_corpus_hash": "8ff45d053dc034fb",
+ "router_version": "r3",
+ "router_qfref": "<repo>/bench/versions/v20114/qfref",
+ "run_script bench/scripts/run_qfbench.py": "d9b6f956cdbd644b",
+ "lamuir_router/route.py": "d116b1e868937aae",
+ "lamuir_router/__init__.py": "4cc0fcacb9919626",
+ "run_config": {
+  "model": "nvidia/nemotron-3-super-120b-a12b (run_qfbench default)",
+  "provider": "Nebius Token Factory",
+  "env": {
+   "LAMUIR_STORE": "store/router-v20114.db"
+  },
+  "jobs": 4,
+  "command": "cd bench && LAMUIR_STORE=<repo>/store/router-v20114.db python3 scripts/run_qfbench.py --qfbench <QuantitativeFinance-Bench> --version v20114 --tasks all --jobs 4 --runs-dir runs --graph-route <repo> --run-name full-v20114-<date>  (NEBIUS_MODEL unset)"
+ },
+ "tests": "cd tests && LAMUIR_COLCHECK_VERSION=v20114 python3 -m unittest test_listed_columns test_grid_check test_nested_keys: 48 tests OK",
+ "offline_checks": "route of barrier-garch-var with this store: package garch_fit_algorithm, 280/280 manifest hashes match v20114 qfref; nested_key_problems replay over 795 stored JSON outputs: 1 hit (the failing tgt-v20114-a brinson output), 0 on passing outputs",
+ "codex_review": "docs/codex-review-request-v20114-2026-12-08.md; revisions recorded in bench/versions/v20114/CHANGES.md"
+}

@@ -1,0 +1,14 @@
+{
+  "task": "event-study-earnings",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20113",
+  "agent_exit": 0,
+  "agent_seconds": 159.5,
+  "requests": 12,
+  "reward": 0.0,
+  "passed": false,
+  "tests_passed": 32,
+  "tests_total": 34,
+  "seconds": 161.8
+}

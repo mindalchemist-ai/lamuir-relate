@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lamuir × Relate: how the graph routes a task</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>How Lamuir's knowledge graph routes a task</h1>
+  <p class="sub">Every node and edge on this page comes from a Cypher query that Relate runs in your browser,
+    over the same graph the router uses before Lamuir starts solving. Only what a run actually recorded is shown.</p>
+  <div id="engine" class="engine">Starting Relate…</div>
+</header>
+
+<section class="controls">
+  <label>Run <select id="run"></select></label>
+  <span id="runinfo" class="runinfo"></span>
+  <label class="toggle"><input type="checkbox" id="api"> show API reference cards</label>
+</section>
+
+<nav id="steps" class="steps"></nav>
+<p id="stepdesc" class="stepdesc"></p>
+
+<main>
+  <div class="canvas"><svg id="svg" role="img" aria-label="Layered trace graph"></svg>
+    <div class="legend" id="legend"></div>
+  </div>
+  <aside id="side"></aside>
+</main>
+
+<details class="hood" id="hood">
+  <summary>Under the hood: the Cypher behind this view</summary>
+  <div id="hoodbody"></div>
+</details>
+
+<section class="coverage">
+  <h2>Coverage across recorded runs</h2>
+  <p class="sub">How many tasks each method or function reached, by strength of evidence. These are different
+    claims: retrieved by the router, referenced in the model's code, executed in the sandbox (call log).</p>
+  <div id="coverage"></div>
+</section>
+
+<footer id="footer"></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

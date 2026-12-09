@@ -1,0 +1,14 @@
+{
+  "task": "hull-white-swaption",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20113",
+  "agent_exit": 0,
+  "agent_seconds": 648.2,
+  "requests": 78,
+  "reward": 0.0,
+  "passed": false,
+  "tests_passed": 40,
+  "tests_total": 43,
+  "seconds": 650.0
+}

@@ -1,0 +1,14 @@
+{
+  "task": "double-sort",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 68.4,
+  "requests": 7,
+  "reward": 0.0,
+  "passed": false,
+  "tests_passed": 4,
+  "tests_total": 8,
+  "seconds": 69.8
+}

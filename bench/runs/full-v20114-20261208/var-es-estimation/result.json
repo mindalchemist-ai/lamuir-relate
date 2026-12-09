@@ -1,0 +1,14 @@
+{
+  "task": "var-es-estimation",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 99.5,
+  "requests": 5,
+  "reward": 1.0,
+  "passed": true,
+  "tests_passed": 47,
+  "tests_total": 47,
+  "seconds": 101.2
+}

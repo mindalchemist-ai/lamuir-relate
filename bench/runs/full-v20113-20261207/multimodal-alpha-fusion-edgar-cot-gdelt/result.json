@@ -1,0 +1,14 @@
+{
+  "task": "multimodal-alpha-fusion-edgar-cot-gdelt",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20113",
+  "agent_exit": 0,
+  "agent_seconds": 203.1,
+  "requests": 23,
+  "reward": 0.0,
+  "passed": false,
+  "tests_passed": 18,
+  "tests_total": 26,
+  "seconds": 206.4
+}

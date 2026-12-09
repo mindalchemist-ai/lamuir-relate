@@ -1,0 +1,14 @@
+{
+  "task": "smith-tail-index",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20113",
+  "agent_exit": 0,
+  "agent_seconds": 84.6,
+  "requests": 4,
+  "reward": 1.0,
+  "passed": true,
+  "tests_passed": 33,
+  "tests_total": 33,
+  "seconds": 86.2
+}

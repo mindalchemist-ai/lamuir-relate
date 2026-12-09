@@ -1,0 +1,47 @@
+{
+ "router_version": "r3",
+ "task": "delta-hedging-pnl-simulation",
+ "corpus_hash": "8ff45d053dc034fb",
+ "qfref": "bench/versions/v20114/qfref",
+ "sources": [
+  "instruction.md"
+ ],
+ "hits": [],
+ "negated_hits": [],
+ "banned": {},
+ "candidates": [],
+ "primary": null,
+ "chosen": [],
+ "sub_methods": [],
+ "links": {},
+ "also_matched": [],
+ "decisions": {},
+ "summarised": [],
+ "packages_text": "",
+ "entries": [],
+ "hashes": {},
+ "retrieved": [],
+ "cypher": [
+  {
+   "purpose": "store identity",
+   "cypher": "MATCH (m:Meta) RETURN m.corpus_hash AS h, m.qfref AS qfref, m.manifest AS mf",
+   "params": {},
+   "rows": 1
+  },
+  {
+   "purpose": "all trigger phrases",
+   "cypher": "MATCH (t:Term) RETURN t.name AS t",
+   "params": {},
+   "rows": 27
+  },
+  {
+   "purpose": "seed: methods with a package tagged by the phrases found",
+   "cypher": "MATCH (m:Method)-[:TAGGED]->(t:Term) WHERE t.name IN $hits AND m.package IS NOT NULL RETURN m.id AS id, m.priority AS pr, m.exclude_terms AS ex, collect(t.name) AS why",
+   "params": {
+    "hits": []
+   },
+   "rows": 0
+  }
+ ],
+ "task_statement_sha16": "a881d0edc1428a30"
+}

@@ -1,0 +1,14 @@
+{
+  "task": "merton-jump-diffusion",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20113",
+  "agent_exit": 0,
+  "agent_seconds": 311.5,
+  "requests": 14,
+  "reward": 1.0,
+  "passed": true,
+  "tests_passed": 22,
+  "tests_total": 22,
+  "seconds": 312.9
+}

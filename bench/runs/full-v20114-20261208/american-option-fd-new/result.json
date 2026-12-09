@@ -1,0 +1,14 @@
+{
+  "task": "american-option-fd-new",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 2284.8,
+  "requests": 5,
+  "reward": 0.0,
+  "passed": false,
+  "tests_passed": 0,
+  "tests_total": 54,
+  "seconds": 2286.6
+}

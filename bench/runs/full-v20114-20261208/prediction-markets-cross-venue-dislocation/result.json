@@ -1,0 +1,14 @@
+{
+  "task": "prediction-markets-cross-venue-dislocation",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 221.0,
+  "requests": 21,
+  "reward": 0.517857,
+  "passed": false,
+  "tests_passed": 15,
+  "tests_total": 25,
+  "seconds": 224.5
+}

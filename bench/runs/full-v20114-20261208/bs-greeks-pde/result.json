@@ -1,0 +1,14 @@
+{
+  "task": "bs-greeks-pde",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 39.6,
+  "requests": 10,
+  "reward": 1.0,
+  "passed": true,
+  "tests_passed": 39,
+  "tests_total": 39,
+  "seconds": 41.4
+}

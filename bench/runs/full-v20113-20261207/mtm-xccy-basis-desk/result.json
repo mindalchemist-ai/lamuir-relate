@@ -1,0 +1,14 @@
+{
+  "task": "mtm-xccy-basis-desk",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20113",
+  "agent_exit": 0,
+  "agent_seconds": 1359.8,
+  "requests": 70,
+  "reward": 0.448276,
+  "passed": false,
+  "tests_passed": 44,
+  "tests_total": 83,
+  "seconds": 1362.2
+}

@@ -1,0 +1,14 @@
+{
+  "task": "mc-greek-surface-1",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20113",
+  "agent_exit": 0,
+  "agent_seconds": 216.6,
+  "requests": 27,
+  "reward": 1.0,
+  "passed": true,
+  "tests_passed": 42,
+  "tests_total": 42,
+  "seconds": 221.5
+}

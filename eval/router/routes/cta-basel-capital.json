@@ -1,0 +1,534 @@
+{
+ "router_version": "r3",
+ "task": "cta-basel-capital",
+ "corpus_hash": "8ff45d053dc034fb",
+ "qfref": "bench/versions/v20114/qfref",
+ "sources": [
+  "instruction.md",
+  "data/params.json"
+ ],
+ "hits": [
+  "GARCH",
+  "GARCH(1,1)"
+ ],
+ "negated_hits": [],
+ "banned": {},
+ "candidates": [
+  {
+   "id": "garch_fit_algorithm",
+   "priority": 10,
+   "why": [
+    "GARCH",
+    "GARCH(1,1)"
+   ]
+  }
+ ],
+ "primary": "garch_fit_algorithm",
+ "chosen": [
+  "garch_fit_algorithm"
+ ],
+ "sub_methods": [],
+ "links": {
+  "garch_fit_algorithm": []
+ },
+ "also_matched": [],
+ "decisions": {
+  "garch_fit_algorithm": [
+   {
+    "param": "volatility_used",
+    "status": "no evidence",
+    "value": null,
+    "fields": [],
+    "evidence": [],
+    "concept": "arch_conventions",
+    "why": "The last in-sample conditional volatility and the one-step-ahead forecast are different numbers."
+   },
+   {
+    "param": "innovations",
+    "status": "no evidence",
+    "value": null,
+    "fields": [],
+    "evidence": [],
+    "concept": "arch_conventions",
+    "why": "fit_garch11 is Gaussian only; a Student-t or skew-t GARCH needs arch_model with dist=... instead."
+   },
+   {
+    "param": "mean",
+    "status": "evidence",
+    "value": null,
+    "fields": [],
+    "evidence": [
+     {
+      "file": "instruction.md",
+      "scope": "",
+      "sentence": "Fit GARCH with no mean term.",
+      "match": "no mean term",
+      "hint": "Zero"
+     }
+    ],
+    "concept": "arch_conventions",
+    "why": "fit_garch11 requires mean='Zero' or 'Constant'."
+   },
+   {
+    "param": "scale",
+    "status": "evidence",
+    "value": null,
+    "fields": [],
+    "evidence": [
+     {
+      "file": "instruction.md",
+      "scope": "",
+      "sentence": "Fit the GARCH(1,1) on the **raw** daily portfolio log-return series in its native units — do not rescale the returns to percent (×100) for numerical stability before fitting.",
+      "match": "native units",
+      "hint": 1
+     },
+     {
+      "file": "instruction.md",
+      "scope": "",
+      "sentence": "`arch.arch_model(..., rescale=True)`), disable that rescaling.",
+      "match": "disable that\nrescaling",
+      "hint": 1
+     },
+     {
+      "file": "instruction.md",
+      "scope": "",
+      "sentence": "Values around 1e-2 indicate the parameter was fit on percent-scale returns and not descaled — divide by 100² to get back to native units.",
+      "match": "native units",
+      "hint": 1
+     }
+    ],
+    "concept": "arch_conventions",
+    "why": "fit_garch11 requires it: 100 = fit on percent returns, 1 = raw units. Its results come back in the units of r either way."
+   }
+  ]
+ },
+ "summarised": [],
+ "packages_text": "Candidate method packages from Lamuir's knowledge graph (Relate), found from phrases in the task. They are references, not a plan: use a package only if the task actually requires that method; the task may need several of them, parts of them, or a method not listed here. Where the task text differs, follow the task text.\n\n[1] GARCH(1,1) fit - card `garch_fit_algorithm` - candidate (the task mentions: GARCH, GARCH(1,1))\nWhen it applies: The task fits a univariate GARCH(1,1) to one return series, or uses its conditional volatility / one-step forecast. The qfref functions below are for normal innovations only.\nParameters this method requires. Decide each from the whole task and its inputs; quoted sentences are candidate evidence the router found, not decisions and not the full requirement:\n  - volatility_used: The last in-sample conditional volatility and the one-step-ahead forecast are different numbers.  (the router found no sentence about it)\n  - innovations: fit_garch11 is Gaussian only; a Student-t or skew-t GARCH needs arch_model with dist=... instead.  (the router found no sentence about it)\n  - mean: fit_garch11 requires mean='Zero' or 'Constant'.\n      instruction.md: \"Fit GARCH with no mean term.\"\n  - scale: fit_garch11 requires it: 100 = fit on percent returns, 1 = raw units. Its results come back in the units of r either way.\n      instruction.md: \"Fit the GARCH(1,1) on the **raw** daily portfolio log-return series in its native units — do not rescale the returns to percent (×100) for numerical stability before fitting.\"\n      instruction.md: \"`arch.arch_model(..., rescale=True)`), disable that rescaling.\"\n      instruction.md: \"Values around 1e-2 indicate the parameter was fit on percent-scale returns and not descaled — divide by 100² to get back to native units.\"\nThe calls and check below apply only if the task's GARCH uses normal (Gaussian) innovations. For Student-t or skew-t innovations they do not apply: use arch_model(..., dist='t') as the method card describes.\nCall: fit = fit_garch11(r, mean=<mean>, scale=<scale>)  -> omega (units of r squared), alpha, beta, mu (units of r); sigma = in-sample conditional VOLATILITY; forecast_var = one-step VARIANCE (sqrt for volatility). All already converted back to the units of r: do not rescale them.\n  inputs: r: one clean 1-D return series (no prices, no NaN), in the units the task wants the results in\nCall: rolling_garch11_forecasts(r, window, mean=<mean>, scale=<scale>)  -> forecast_var (a VARIANCE, units of r squared) for each day from strictly past windows\n  inputs: a fixed-length rolling window of `window` past observations only; for an expanding window, refit fit_garch11 on each growing sample instead\nCheck: report = check_garch_fit(fit, r)\n  if it reports \"check units\" (diagnostic): Units: fit_garch11 already returns omega, sigma and forecast_var in the units of r (omega and forecast_var in r squared); do not rescale them again. Only numbers read directly from a model fitted on scaled returns (arch_model on 100*r) need converting: omega/1e4, volatility/100.\n  if it reports \"likelihood can still be improved\" (diagnostic): The optimizer may have stopped early. If the task asks for the maximum-likelihood estimate, refit (engine='numpy'); if it asks to reproduce a named tool's result (e.g. arch's), keep that result and say so.\n  if it reports \"outside the parameter space\" (must fix): Check the scale and that r is one clean 1-D return series (no NaN, no prices).\nLimits: A clean check is evidence, not proof of the global optimum, and says nothing about the rest of the task.",
+ "entries": [
+  "garch_fit_algorithm"
+ ],
+ "hashes": {
+  "garch_fit_algorithm": "a14ae63eb4543358",
+  "qfref.garch11.fit_garch11": "6ebabe6c7155aad2",
+  "qfref.garch11.rolling_garch11_forecasts": "d5c57d4cab490f55",
+  "qfref.garch11.check_garch_fit": "deec54b6a610dbc9"
+ },
+ "retrieved": [
+  "garch_fit_algorithm",
+  "arch_conventions",
+  "qfref.garch11.fit_garch11",
+  "qfref.garch11.rolling_garch11_forecasts",
+  "qfref.garch11.check_garch_fit"
+ ],
+ "cypher": [
+  {
+   "purpose": "store identity",
+   "cypher": "MATCH (m:Meta) RETURN m.corpus_hash AS h, m.qfref AS qfref, m.manifest AS mf",
+   "params": {},
+   "rows": 1
+  },
+  {
+   "purpose": "all trigger phrases",
+   "cypher": "MATCH (t:Term) RETURN t.name AS t",
+   "params": {},
+   "rows": 27
+  },
+  {
+   "purpose": "seed: methods with a package tagged by the phrases found",
+   "cypher": "MATCH (m:Method)-[:TAGGED]->(t:Term) WHERE t.name IN $hits AND m.package IS NOT NULL RETURN m.id AS id, m.priority AS pr, m.exclude_terms AS ex, collect(t.name) AS why",
+   "params": {
+    "hits": [
+     "GARCH",
+     "GARCH(1,1)"
+    ]
+   },
+   "rows": 1
+  },
+  {
+   "purpose": "REQUIRES*1..2: methods that may supply an input",
+   "cypher": "MATCH (m:Method {id:$id})-[rs:REQUIRES*1..2]->(s:Method) WHERE s.package IS NOT NULL RETURN s.id AS id, [r IN rs | r.when] AS whens, [r IN rs | r.provides] AS provides, [r IN rs | r.use_if] AS use_if",
+   "params": {
+    "id": "garch_fit_algorithm"
+   },
+   "rows": 0
+  },
+  {
+   "purpose": "package and card hash of the methods",
+   "cypher": "MATCH (m:Method) WHERE m.id IN $ids RETURN m.id AS id, m.package AS pkg, m.content_hash AS h",
+   "params": {
+    "ids": [
+     "garch_fit_algorithm"
+    ]
+   },
+   "rows": 1
+  },
+  {
+   "purpose": "REQUIRES_PARAMETER: parameters the method needs",
+   "cypher": "MATCH (m {id:$id})-[d:REQUIRES_PARAMETER]->(c) RETURN d.param AS param, d.why AS why, d.rules AS rules, d.from_fields AS from_fields, c.id AS concept",
+   "params": {
+    "id": "garch_fit_algorithm"
+   },
+   "rows": 4
+  },
+  {
+   "purpose": "IMPLEMENTED_BY: callable code",
+   "cypher": "MATCH (m {id:$id})-[e:IMPLEMENTED_BY]->(s:Snippet) RETURN s.id AS id, s.content_hash AS h, e.call AS call, e.returns AS returns, e.when AS w, e.condition AS cond, e.contract AS contract",
+   "params": {
+    "id": "garch_fit_algorithm"
+   },
+   "rows": 2
+  },
+  {
+   "purpose": "VALIDATED_BY: checks",
+   "cypher": "MATCH (m {id:$id})-[v:VALIDATED_BY]->(k:Snippet) RETURN k.id AS id, k.content_hash AS h, v.call AS call, v.when AS w, v.condition AS cond",
+   "params": {
+    "id": "garch_fit_algorithm"
+   },
+   "rows": 1
+  },
+  {
+   "purpose": "ON_FAIL: next step when a check fails",
+   "cypher": "MATCH (k {id:$id})-[f:ON_FAIL]->(t) RETURN f.match AS match, f.action AS action, f.kind AS kind, t.id AS target",
+   "params": {
+    "id": "qfref.garch11.check_garch_fit"
+   },
+   "rows": 3
+  },
+  {
+   "purpose": "trigger phrases of the methods (to show a ban next to a method that comes back through a link)",
+   "cypher": "MATCH (m:Method)-[:TAGGED]->(t:Term) WHERE m.id IN $ids AND t.name IN $b RETURN m.id AS id, collect(t.name) AS ts",
+   "params": {
+    "ids": [
+     "garch_fit_algorithm"
+    ],
+    "b": []
+   },
+   "rows": 0
+  }
+ ],
+ "task_statement_sha16": "a53beb706cf9e4e1",
+ "parts": {
+  "garch_fit_algorithm": {
+   "entry": [
+    {
+     "id": "qfref.garch11.fit_garch11",
+     "call": "fit = fit_garch11(r, mean=<mean>, scale=<scale>)"
+    },
+    {
+     "id": "qfref.garch11.rolling_garch11_forecasts",
+     "call": "rolling_garch11_forecasts(r, window, mean=<mean>, scale=<scale>)"
+    }
+   ],
+   "checks": [
+    {
+     "id": "qfref.garch11.check_garch_fit",
+     "call": "report = check_garch_fit(fit, r)",
+     "on_fail": [
+      {
+       "match": "check units|long-run variance",
+       "action": "Units: fit_garch11 already returns omega, sigma and forecast_var in the units of r (omega and forecast_var in r squared); do not rescale them again. Only numbers read directly from a model fitted on scaled returns (arch_model on 100*r) need converting: omega/1e4, volatility/100.",
+       "kind": "diagnostic",
+       "target": "arch_conventions"
+      },
+      {
+       "match": "likelihood can still be improved",
+       "action": "The optimizer may have stopped early. If the task asks for the maximum-likelihood estimate, refit (engine='numpy'); if it asks to reproduce a named tool's result (e.g. arch's), keep that result and say so.",
+       "kind": "diagnostic",
+       "target": "garch_fit_algorithm"
+      },
+      {
+       "match": "outside the parameter space|non-finite",
+       "action": "Check the scale and that r is one clean 1-D return series (no NaN, no prices).",
+       "kind": "contract",
+       "target": "arch_conventions"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "packages_chars": 3595,
+ "route_hash": "a7b7bbf192af8e22",
+ "manifest": {
+  "qfref/__init__.py": "525c3fbaea3a9891",
+  "qfref/_trace.py": "617a19368d82445f",
+  "qfref/a102_mapping.py": "dfa3d3b9276d0a7c",
+  "qfref/abbrev.py": "74d60dd4cef0fee7",
+  "qfref/abbrev_pairs.json": "414491afbd5df70c",
+  "qfref/addconst_check.py": "d90d43abed2b00a0",
+  "qfref/api_lint.py": "a49319fc8e85a15b",
+  "qfref/asof_value_check.py": "b39aa33d16e9e68a",
+  "qfref/bermudan_check.py": "5d2cd4692ee87769",
+  "qfref/check_output_tree.py": "303cbef1c9c31260",
+  "qfref/colon_list_keys.py": "70db987af271d840",
+  "qfref/common.py": "7eff99eea775819d",
+  "qfref/dates_calendar_start.py": "3804648e4e30fd3d",
+  "qfref/dates_utc_timestamps.py": "06d6198a003c902c",
+  "qfref/eightk.py": "2abc2fc0eefb9b8c",
+  "qfref/entries/absorption_risk_parity.md": "19996841009f878b",
+  "qfref/entries/absorption_risk_parity_rebalance.md": "aba71819ae88afc9",
+  "qfref/entries/alpha_signal_and_hedged_performance.md": "dc04db9d270f3314",
+  "qfref/entries/american_cn_psor.md": "7679b991e86d9db9",
+  "qfref/entries/annualization_and_return_conventions.md": "47c2d73e8c9cec55",
+  "qfref/entries/api_core_arch_arch_model.md": "2126b361e43b838e",
+  "qfref/entries/api_core_arch_bootstrap_stationarybootstrap.md": "fe92eab7de741c2b",
+  "qfref/entries/api_core_arch_bootstrap_stationarybootstrap_bootstrap.md": "b0dd12bab03b5f81",
+  "qfref/entries/api_core_arch_univariate_base_archmodel_fit.md": "ec99dee1d9e65176",
+  "qfref/entries/api_core_arch_univariate_base_archmodelforecast.md": "198e77f2b245c699",
+  "qfref/entries/api_core_arch_univariate_base_archmodelresult.md": "c5328126b8f77467",
+  "qfref/entries/api_core_arch_univariate_base_archmodelresult_conditional_volatility.md": "62934b2ab9e11410",
+  "qfref/entries/api_core_arch_univariate_base_archmodelresult_convergence_flag.md": "78b89ceb5b30fbcb",
+  "qfref/entries/api_core_arch_univariate_base_archmodelresult_forecast.md": "ed2b552762111675",
+  "qfref/entries/api_core_arch_univariate_base_archmodelresult_loglikelihood.md": "d8a232ab92fbf559",
+  "qfref/entries/api_core_arch_univariate_base_archmodelresult_nobs.md": "b33363bb9b8cb326",
+  "qfref/entries/api_core_arch_univariate_base_archmodelresult_optimization_result.md": "ff1e927feaaa746f",
+  "qfref/entries/api_core_arch_univariate_base_archmodelresult_params.md": "917579ecbd591474",
+  "qfref/entries/api_core_arch_univariate_base_archmodelresult_resid.md": "75fea190c6309e3a",
+  "qfref/entries/api_core_arch_univariate_base_archmodelresult_scale.md": "e1b17b3b4fbbfa42",
+  "qfref/entries/api_core_arch_univariate_base_archmodelresult_std_resid.md": "cfcf3551cc31b334",
+  "qfref/entries/api_core_arch_univariate_ewmavariance.md": "7f153bc1582e279d",
+  "qfref/entries/api_core_numpy_corrcoef_notes.md": "f15a2cfff2c5395c",
+  "qfref/entries/api_core_numpy_cov_notes.md": "842de5982861c144",
+  "qfref/entries/api_core_numpy_linalg_eigvalsh_notes.md": "9eab7187ee5badee",
+  "qfref/entries/api_core_numpy_linalg_solve_notes.md": "eda6d55cc2cf6a04",
+  "qfref/entries/api_core_numpy_median_notes.md": "d25e724986d6b6dd",
+  "qfref/entries/api_core_numpy_percentile.md": "fd873ddb001f8bea",
+  "qfref/entries/api_core_numpy_quantile.md": "e7bb264d1b25b12d",
+  "qfref/entries/api_core_numpy_quantile_notes.md": "9c742762cdcc3684",
+  "qfref/entries/api_core_numpy_random_default_rng_notes.md": "92d75ef212608244",
+  "qfref/entries/api_core_numpy_random_generator_multivariate_normal_notes.md": "c0d26f1586675274",
+  "qfref/entries/api_core_numpy_std_notes.md": "103ccb1d7c031ba6",
+  "qfref/entries/api_core_numpy_ufunc_accumulate.md": "f03dc9985aff8601",
+  "qfref/entries/api_core_numpy_ufunc_reduce.md": "65670172fd2c302a",
+  "qfref/entries/api_core_pandas_core_window_rolling_rolling_std_notes.md": "ab8e90a64bd5e136",
+  "qfref/entries/api_core_pandas_dataframe_corr_notes.md": "f6a243b045921d76",
+  "qfref/entries/api_core_pandas_dataframe_drop_duplicates_notes.md": "1afc5ce211df4342",
+  "qfref/entries/api_core_pandas_dataframe_dropna.md": "c1e7c62f3945c21c",
+  "qfref/entries/api_core_pandas_dataframe_ffill.md": "9a31d62d0035a271",
+  "qfref/entries/api_core_pandas_dataframe_rolling_notes.md": "572b47e8f803671f",
+  "qfref/entries/api_core_pandas_dataframe_shift.md": "98b57085d494d675",
+  "qfref/entries/api_core_pandas_datetimeindex_to_period.md": "9a9161f5f8a99c1d",
+  "qfref/entries/api_core_pandas_to_numeric.md": "9830e525a75a6a9e",
+  "qfref/entries/api_core_scipy_optimize_minimize.md": "1849cb0a4ff8d5be",
+  "qfref/entries/api_core_scipy_stats_chi2.md": "64b50084080e21b9",
+  "qfref/entries/api_core_scipy_stats_genpareto.md": "8dab3e2d7f42429c",
+  "qfref/entries/api_core_scipy_stats_norm.md": "496adf148c851528",
+  "qfref/entries/api_core_scipy_stats_rv_continuous_fit.md": "e662fb9d5085bb81",
+  "qfref/entries/api_core_scipy_stats_rv_continuous_fit_notes.md": "807c5b8e1e2fdd08",
+  "qfref/entries/arch_conventions.md": "961ccf33a0b1960a",
+  "qfref/entries/asian_options.md": "7646be99cd0fde54",
+  "qfref/entries/backtest_accounting.md": "9d0b116e6edeff83",
+  "qfref/entries/backtest_accounting_rebalance.md": "c9d975342eeb9c25",
+  "qfref/entries/baw.md": "cda93446db47d690",
+  "qfref/entries/binomial_option_valuation.md": "514ebb3db9beb5f7",
+  "qfref/entries/black_litterman.md": "95ab926241358c18",
+  "qfref/entries/black_scholes_greeks.md": "986e4db8b3d5a1d0",
+  "qfref/entries/bond_cashflows_risk.md": "213bc1930f30c8f0",
+  "qfref/entries/bootstrap_immunization.md": "f08650f3e2c9debc",
+  "qfref/entries/bump_and_revalue.md": "ed8e9ac211da54d9",
+  "qfref/entries/characteristic_function_pricing_checks.md": "859364983f175185",
+  "qfref/entries/cir_short_rate.md": "25d195424e3d197d",
+  "qfref/entries/collateralized_cross_currency_cashflows.md": "baf7001eb4491634",
+  "qfref/entries/compound_poisson_aggregate.md": "c4a4016eac9bc9d7",
+  "qfref/entries/compound_poisson_fft_algorithm.md": "38a0129ed8edb3b1",
+  "qfref/entries/conditional_volatility.md": "27e3023f3f3db5c8",
+  "qfref/entries/copula_credit_loss_methods.md": "90fcffb500770cc9",
+  "qfref/entries/copula_fitting.md": "bc25176bad6e9792",
+  "qfref/entries/copula_sampling.md": "6c3665c423c51409",
+  "qfref/entries/corrado_rank_test.md": "20e5b3328eac4ae4",
+  "qfref/entries/credit_migration_loss.md": "7568f9b8a9502c87",
+  "qfref/entries/credit_portfolio_vasicek.md": "0d500959382740a2",
+  "qfref/entries/curve_forward_rates_and_extrapolation.md": "a8212e63fc8932bb",
+  "qfref/entries/day_count_and_settlement_calendars.md": "999f6e8f39f30037",
+  "qfref/entries/dependent_resampling_and_coverage.md": "c26bcc5683913c96",
+  "qfref/entries/digital_gap_barrier.md": "aed5f0fcd4b4f703",
+  "qfref/entries/discrete_delta_hedging.md": "8f8f66e08c4b26c7",
+  "qfref/entries/estimator_variants.md": "bf913c1ade871661",
+  "qfref/entries/european_option_pde.md": "29759bbe1b022d7c",
+  "qfref/entries/event_study_conventions.md": "1c92bcb91fc880e5",
+  "qfref/entries/event_study_tests.md": "d232b52b7f4e9601",
+  "qfref/entries/evt_pot_gpd.md": "5bf2ff0d19ce6387",
+  "qfref/entries/ewma_covariance_euler.md": "6969ace688e509f7",
+  "qfref/entries/execution_measurement.md": "c4ba87452e854eb5",
+  "qfref/entries/factor_attribution.md": "5c9f44369aba0835",
+  "qfref/entries/factor_regression_conventions.md": "479129a52c1ebe3f",
+  "qfref/entries/fama_macbeth.md": "ad5013844f532e51",
+  "qfref/entries/filing_data_conventions.md": "7b7491b0cdaef44a",
+  "qfref/entries/filing_state_and_context.md": "fc4eab7c7b800005",
+  "qfref/entries/first_passage.md": "8613b87d4729da57",
+  "qfref/entries/forward_return_alignment.md": "4c6d8a13377b30b0",
+  "qfref/entries/forward_start.md": "e02f912b7ae59d08",
+  "qfref/entries/fundamental_report_measurement.md": "bfa0a8eb278998a5",
+  "qfref/entries/fx_carry_legs.md": "a6276c61d1407c03",
+  "qfref/entries/fx_conventions.md": "2ae360daa238aafb",
+  "qfref/entries/fx_forward_quote_foundations.md": "4f177a3c5e24f23f",
+  "qfref/entries/fx_option_delta_and_smile.md": "baf239ee15967ad5",
+  "qfref/entries/garch_fit_algorithm.md": "a14ae63eb4543358",
+  "qfref/entries/garch_fitting.md": "7dbdecb0382df389",
+  "qfref/entries/gaussian_likelihood_aic.md": "64584f085131f809",
+  "qfref/entries/gaussian_mixture_tail_risk.md": "cf730c5a70d65673",
+  "qfref/entries/gaussian_regime_hmm.md": "67bee43fc3e86d85",
+  "qfref/entries/geske_compound.md": "88a00494fe7edc30",
+  "qfref/entries/graph_packages.json": "b8b34624e65df089",
+  "qfref/entries/grid_finite_difference_local_vol.md": "69d73c7323139a60",
+  "qfref/entries/hac_time_and_rank_scope.md": "8e870d02cab223da",
+  "qfref/entries/heston.md": "84072c5e22a01f5c",
+  "qfref/entries/holdings_concentration_and_flows.md": "b76232a3f2b835ac",
+  "qfref/entries/holdings_flow_exposure.md": "5bd5a75c75ca4d6b",
+  "qfref/entries/holdings_selection_membership.md": "3179fbdc306318eb",
+  "qfref/entries/hs_var_es_backtest_algorithm.md": "d236f30bd1cb745e",
+  "qfref/entries/hull_white.md": "df7f5a539f7f45d4",
+  "qfref/entries/index.json": "36d97a975df4f6da",
+  "qfref/entries/instrumented_pca.md": "79908fa9a48aed1c",
+  "qfref/entries/intraday_bars_volume_profile_algorithm.md": "48e298cde3688d16",
+  "qfref/entries/iv_approximations.md": "369565509618a2af",
+  "qfref/entries/kelly_growth_and_risk_scaling.md": "fc6c2bb2ca0dcff8",
+  "qfref/entries/kirk.md": "0aa58a2d152c4048",
+  "qfref/entries/library_reference_arch.md": "49e9f7c44a438ee7",
+  "qfref/entries/library_reference_backtest_tools.md": "9c8a3ac5766a0cbe",
+  "qfref/entries/library_reference_backtrader.md": "00bb21e6cf55daa7",
+  "qfref/entries/library_reference_file_io.md": "74e3e28aa7c92cd6",
+  "qfref/entries/library_reference_howto_array_math.md": "1c6ca86c9c603299",
+  "qfref/entries/library_reference_howto_cash_clock.md": "157888fdb07cd7e9",
+  "qfref/entries/library_reference_howto_dates_align.md": "027633dbf7568ff1",
+  "qfref/entries/library_reference_howto_distribution.md": "c23f9a0a92c4b664",
+  "qfref/entries/library_reference_howto_dtype.md": "01a676b07b5bd682",
+  "qfref/entries/library_reference_howto_elementwise.md": "53e442bfe5b7e1af",
+  "qfref/entries/library_reference_howto_fft.md": "7c993a6e39dccb8a",
+  "qfref/entries/library_reference_howto_group_counts.md": "fa440eb625af09f5",
+  "qfref/entries/library_reference_howto_indicators.md": "173b687323971074",
+  "qfref/entries/library_reference_howto_integrate.md": "b07d27b165faeb18",
+  "qfref/entries/library_reference_howto_optimize.md": "87dd59eb034786b3",
+  "qfref/entries/library_reference_howto_orders.md": "1803e933c55ad4f9",
+  "qfref/entries/library_reference_howto_output.md": "13d13acd93fc3e8c",
+  "qfref/entries/library_reference_howto_pca.md": "3d4c1de949b185a4",
+  "qfref/entries/library_reference_howto_plots.md": "cd832850bf26b2ec",
+  "qfref/entries/library_reference_howto_polars.md": "86b5b61cc8b2419b",
+  "qfref/entries/library_reference_howto_quantiles.md": "0d65132fe25ea911",
+  "qfref/entries/library_reference_howto_randomization.md": "8c084fea25085633",
+  "qfref/entries/library_reference_howto_regression_hac.md": "91fb76e6f9d33bee",
+  "qfref/entries/library_reference_howto_simulation.md": "a7014429da318d38",
+  "qfref/entries/library_reference_howto_table_io.md": "3d5eefd8882f9126",
+  "qfref/entries/library_reference_howto_time_pairs.md": "e1111326584630ff",
+  "qfref/entries/library_reference_howto_transition.md": "35f04e35a85f86fb",
+  "qfref/entries/library_reference_howto_volatility.md": "a499c2b697125238",
+  "qfref/entries/library_reference_howto_xml_pairs.md": "9047b56decf2955f",
+  "qfref/entries/library_reference_index.json": "65ac6b717e22eadf",
+  "qfref/entries/library_reference_numpy.md": "81dc8c9b1a7f8d19",
+  "qfref/entries/library_reference_operations.json": "d831db14e86586ca",
+  "qfref/entries/library_reference_optional_runtime.md": "928ecf824e780f6d",
+  "qfref/entries/library_reference_pandas.md": "a11d2de9a7c77bef",
+  "qfref/entries/library_reference_plot_files.md": "6aa3deaf3ce472f8",
+  "qfref/entries/library_reference_polars.md": "1b6709a53d6d3456",
+  "qfref/entries/library_reference_refits_randomization.md": "2bf7029b824c9ecc",
+  "qfref/entries/library_reference_scipy_numerics.md": "2ad743c41454f887",
+  "qfref/entries/library_reference_scipy_optimize.md": "f1849662500166e3",
+  "qfref/entries/library_reference_scipy_stats.md": "89508177e6a4a64f",
+  "qfref/entries/library_reference_session_io.md": "59ab1a2a4ecc3047",
+  "qfref/entries/library_reference_sklearn.md": "08f0ef2544737a80",
+  "qfref/entries/library_reference_standard_library.md": "e623d31a346a147c",
+  "qfref/entries/library_reference_statsmodels.md": "3752343e100983bf",
+  "qfref/entries/library_reference_talib.md": "d8a0debf69726d75",
+  "qfref/entries/library_reference_time_windows.md": "b972444ee67449e0",
+  "qfref/entries/local_volatility_methods.md": "48e09548fef24164",
+  "qfref/entries/lookback.md": "ef4a73352754bcc5",
+  "qfref/entries/merton_jump_diffusion.md": "a8df73986712c0a0",
+  "qfref/entries/method_credit_portfolio_simulation.md": "7ce6c640e367ff7a",
+  "qfref/entries/method_dcc_garch.md": "3a5db1a61ce9caec",
+  "qfref/entries/method_evt_pot_tail_risk.md": "443253a639acd394",
+  "qfref/entries/method_filtered_historical_simulation.md": "ccd4cab8301f9837",
+  "qfref/entries/method_greek_var_decomposition.md": "a1f773f3dba5ca7a",
+  "qfref/entries/method_trend_following_vol_target.md": "faff42743c8680d0",
+  "qfref/entries/method_turnover_capped_rebalancing.md": "429b62fd307188a3",
+  "qfref/entries/method_var_backtest_coverage.md": "f59c46606b336a1c",
+  "qfref/entries/monte_carlo_greeks.md": "3ee356020d2622b1",
+  "qfref/entries/monte_carlo_sensitivity_algorithm.md": "aedb5b30e10ad1f1",
+  "qfref/entries/multicurve_rates.md": "6a6e4e51ba5241fc",
+  "qfref/entries/nelson_siegel_svensson.md": "601efcc288b5bc47",
+  "qfref/entries/newey_west.md": "6394d8d4640da635",
+  "qfref/entries/option_numerics_conventions.md": "112b763bb03c4a3a",
+  "qfref/entries/order_fill_position_state.md": "fca0860548d90963",
+  "qfref/entries/ordinal_ranking_and_entity_identifiers.md": "d689a62ab76cc89b",
+  "qfref/entries/ou_jump.md": "b77c60a6467c32f4",
+  "qfref/entries/output_number_formats.md": "9a4b7fedee985d2b",
+  "qfref/entries/parametric_var_es.md": "c2fa4d0c069248bc",
+  "qfref/entries/pca_risk_geometry.md": "785b2746c5405083",
+  "qfref/entries/performance_metrics_conventions.md": "3fd471faa13c4634",
+  "qfref/entries/perpetual_funding_carry.md": "d0ab9a9c083b41f2",
+  "qfref/entries/portfolio_attribution.md": "f3cfd3adcd7c8437",
+  "qfref/entries/portfolio_sorts.md": "f4a14089df77fffb",
+  "qfref/entries/product_barrier_option_and_structured_note.md": "9750db18a928b235",
+  "qfref/entries/provided_script_convention_audit.md": "12778140add5a574",
+  "qfref/entries/quadratic_portfolio_risk.md": "93e20592e3ff7808",
+  "qfref/entries/range_volatility.md": "beb72fd95721ae38",
+  "qfref/entries/rate_caps_floors.md": "ab4fcfcd6de984d9",
+  "qfref/entries/rates_conventions.md": "8e0d79fd8e2247c0",
+  "qfref/entries/rating_transition_matrices.md": "de2906aa9f124b7a",
+  "qfref/entries/realized_variance_noise.md": "f4a09546e851b907",
+  "qfref/entries/regression_vif_algorithm.md": "7b1037eb34d15a6e",
+  "qfref/entries/rolling_estimate_rebalance_workflow.md": "bccf1ef210ec5137",
+  "qfref/entries/security_events_and_claims.md": "3d6402602d1a204e",
+  "qfref/entries/signal_backtest_state_algorithm.md": "6cf7b7d7363ecc84",
+  "qfref/entries/simulated_and_discrete_loss_distributions.md": "358104e18861fa84",
+  "qfref/entries/stochastic_calibration_conventions.md": "661700a8757844cd",
+  "qfref/entries/structured_note_conventions.md": "43aa745c0fb5858e",
+  "qfref/entries/structured_note_payoff_and_risk.md": "57359b38bb798938",
+  "qfref/entries/svi.md": "5e251b1bd0ee25e2",
+  "qfref/entries/text_word_list_scoring.md": "fa3ff158d434c5f0",
+  "qfref/entries/tfidf_trailing_window_algorithm.md": "7940c6514f6c83b7",
+  "qfref/entries/time_series_cleaning.md": "9ff41c578adb10a9",
+  "qfref/entries/unit_conventions.md": "3dc577507a670a1a",
+  "qfref/entries/var_es_conventions_kelly.md": "45694f7dcaaa052b",
+  "qfref/entries/var_es_conventions_riskparity.md": "e4b43e245ce9f444",
+  "qfref/entries/var_es_return_series.md": "d9fbf1ae9dcf3e69",
+  "qfref/entries/variance_swap_replication.md": "180ee7ebb967ad08",
+  "qfref/entries/weather_degree_day_valuation.md": "bcce1d3c669012e2",
+  "qfref/entries/weighted_empirical_risk.md": "03dd8d11e1d05df0",
+  "qfref/entries/windows_boundaries_and_calendars.md": "7a884fe47a941402",
+  "qfref/estimation_fit_sample_count.py": "d3f270c2696d4a4e",
+  "qfref/execution_empty_bins.py": "b1e3e1582d443438",
+  "qfref/execution_ewma_profile.py": "19fd54301b00010a",
+  "qfref/execution_fill_balance.py": "fe37bb9b33e4e482",
+  "qfref/extract.py": "f23f1ce5ac54af4e",
+  "qfref/file_sections.py": "e7193256d2e45d3d",
+  "qfref/form4.py": "37ea80d99458535b",
+  "qfref/fx_k15.py": "1cffa4fb8d6982ee",
+  "qfref/fx_quote_identities.py": "653334322908bd61",
+  "qfref/fx_quote_side.py": "bdd409262c4322d8",
+  "qfref/garch11.py": "304d051f62ac9964",
+  "qfref/group_sum_check.py": "826e706767c8aea8",
+  "qfref/header_detect.py": "ba634cf3a076701a",
+  "qfref/header_detect_v2.py": "d31c5d6d4e9676e2",
+  "qfref/key_case_check.py": "52e2f81b54d327f5",
+  "qfref/key_name_consistency.py": "621c8b7eebc54ebc",
+  "qfref/library_reference_api_error_fixes.json": "4e790e40706a2975",
+  "qfref/library_reference_helper_sources.json": "6d2bc109b4b5c9b2",
+  "qfref/library_reference_installed_versions.json": "57c6a35b97a4da1e",
+  "qfref/mapping_note.py": "66f74107bd0d8cbc",
+  "qfref/oc11a_checks.py": "3df0fe6d14e412f7",
+  "qfref/oc9_checks.py": "47f0e5ea19d174c2",
+  "qfref/options_early_exercise.py": "98c92bfe920d298f",
+  "qfref/output_numeric_consistency.py": "a91b561fbf9f44c4",
+  "qfref/output_numeric_consistency_notes.py": "53ceb69cb7669d2b",
+  "qfref/output_pair_order.py": "3587e67c6755193e",
+  "qfref/output_placeholder_values.py": "6b691cf08462a918",
+  "qfref/output_rank_ties.py": "0521ca3fd89db33e",
+  "qfref/rates_cross_currency_identities.py": "98b2a22fbd95b611",
+  "qfref/rates_forward_identity.py": "95c3adfc49f9a252",
+  "qfref/replay.py": "bdecae312482d1fd",
+  "qfref/rules.py": "75af5ac28fc1c047",
+  "qfref/s1_v2.py": "8d18823059f68c1d",
+  "qfref/search_bound_check.py": "cb0795fe017b0c40",
+  "qfref/symbolic_label_check.py": "29488d78f2354ff5",
+  "qfref/theta_convention.py": "e382b4078ba3e37e",
+  "qfref/triage_checks.py": "10570779d39c63da",
+  "qfref/va2.py": "667db7705d11097b",
+  "qfref/va_cards.json": "7b825a47926379a4",
+  "qfref/va_cards_sc.json": "c574851fa6d4b90c",
+  "qfref/va_doc.py": "18bc08aedab787aa",
+  "qfref/var_backtest.py": "5dae60c93a1e6120",
+  "qfref/var_v2.py": "9b07bb51bd7958a5",
+  "qfref/xbrl_facts.py": "02e04f6afa43671e",
+  "rag_index_v1.json": "3d94fdf178b643d2"
+ }
+}

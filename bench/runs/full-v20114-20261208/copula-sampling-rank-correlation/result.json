@@ -1,0 +1,14 @@
+{
+  "task": "copula-sampling-rank-correlation",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 83.7,
+  "requests": 5,
+  "reward": 1.0,
+  "passed": true,
+  "tests_passed": 31,
+  "tests_total": 31,
+  "seconds": 85.5
+}

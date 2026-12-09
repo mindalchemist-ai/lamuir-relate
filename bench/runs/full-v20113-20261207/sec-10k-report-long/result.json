@@ -1,0 +1,14 @@
+{
+  "task": "sec-10k-report-long",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20113",
+  "agent_exit": 0,
+  "agent_seconds": 306.9,
+  "requests": 52,
+  "reward": 0.0,
+  "passed": false,
+  "tests_passed": 1,
+  "tests_total": 2,
+  "seconds": 308.5
+}

@@ -1,0 +1,14 @@
+{
+  "task": "form4-cross-sectional-sale-pressure",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20113",
+  "agent_exit": 0,
+  "agent_seconds": 598.0,
+  "requests": 71,
+  "reward": 0.0,
+  "passed": false,
+  "tests_passed": 23,
+  "tests_total": 48,
+  "seconds": 600.3
+}

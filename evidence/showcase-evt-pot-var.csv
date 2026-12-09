@@ -1,0 +1,14 @@
+phase,agent_version,run,result,evidence
+before graph routing,v20001,v20001,pass 6/6,"pre-routing runs, team run log"
+before graph routing,v20025,v20025,fail 5/6,"pre-routing runs, team run log"
+before graph routing,v20035,v20035,fail 3/6,"pre-routing runs, team run log"
+before graph routing,v20065,v20065,pass 6/6,"pre-routing runs, team run log"
+before graph routing,v20086,v20086,pass 6/6,"pre-routing runs, team run log"
+before graph routing,v20099,v20099 (re-run in batches),pass 6/6,"pre-routing runs, team run log"
+before graph routing,v20102,"v20102 (baseline, single full run)",fail 5/6,"pre-routing runs, team run log"
+graph-routed,v20111,val23-v20111-20261206 (23-task validation),pass 6/6,team run log; package accepted (validation table)
+graph-routed,v20111,full-v20111-20261207,pass 6/6,team run log; 12 packages accepted
+graph-routed,v20113,full-v20113-20261207,pass 6/6,bench/runs/full-v20113-20261207/evt-pot-var/result.json
+graph-routed,v20113,tgt-v20113-a-20261207,pass 6/6,bench/runs/tgt-v20113-a-20261207/evt-pot-var/result.json
+graph-routed,v20113,tgt-v20113-b-20261207,pass 6/6,bench/runs/tgt-v20113-b-20261207/evt-pot-var/result.json
+graph-routed,v20114,full-v20114-20261208,pass 6/6,bench/runs/full-v20114-20261208/evt-pot-var/result.json

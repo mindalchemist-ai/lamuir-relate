@@ -1,0 +1,14 @@
+{
+  "task": "first-passage-time",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20113",
+  "agent_exit": 0,
+  "agent_seconds": 143.5,
+  "requests": 8,
+  "reward": 0.0,
+  "passed": false,
+  "tests_passed": 30,
+  "tests_total": 31,
+  "seconds": 145.2
+}

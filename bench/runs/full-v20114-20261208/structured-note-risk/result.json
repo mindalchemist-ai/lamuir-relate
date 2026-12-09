@@ -1,0 +1,14 @@
+{
+  "task": "structured-note-risk",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 162.0,
+  "requests": 14,
+  "reward": 0.77381,
+  "passed": false,
+  "tests_passed": 0,
+  "tests_total": 1,
+  "seconds": 163.4
+}

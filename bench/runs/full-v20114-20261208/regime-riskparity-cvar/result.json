@@ -1,0 +1,14 @@
+{
+  "task": "regime-riskparity-cvar",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 150.3,
+  "requests": 13,
+  "reward": 0.75641,
+  "passed": false,
+  "tests_passed": 0,
+  "tests_total": 1,
+  "seconds": 151.8
+}

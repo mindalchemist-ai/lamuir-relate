@@ -1,0 +1,14 @@
+{
+  "task": "dupire-local-vol",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 643.4,
+  "requests": 19,
+  "reward": 1.0,
+  "passed": true,
+  "tests_passed": 68,
+  "tests_total": 68,
+  "seconds": 646.2
+}

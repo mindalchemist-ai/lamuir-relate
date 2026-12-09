@@ -1,0 +1,231 @@
+1
+00:00:00,120 --> 00:00:02,601
+Every number in a risk report looks right.
+
+2
+00:00:02,741 --> 00:00:03,970
+This one wasn't.
+
+3
+00:00:04,020 --> 00:00:07,238
+A risk desk asks: how bad can tomorrow get?
+
+4
+00:00:07,320 --> 00:00:09,886
+The textbook model allowed for ten bad days.
+
+5
+00:00:09,958 --> 00:00:11,915
+The market delivered twenty-five.
+
+6
+00:00:11,953 --> 00:00:14,034
+So the pros use a sharper method.
+
+7
+00:00:14,353 --> 00:00:16,319
+An AI agent writes the code.
+
+8
+00:00:16,459 --> 00:00:17,602
+It runs clean.
+
+9
+00:00:17,653 --> 00:00:19,220
+One hidden test fails.
+
+10
+00:00:19,353 --> 00:00:21,691
+In finance, wrong code doesn't crash.
+
+11
+00:00:21,763 --> 00:00:23,190
+It returns a number.
+
+12
+00:00:23,220 --> 00:00:24,378
+Four lines of code.
+
+13
+00:00:24,408 --> 00:00:25,442
+One is lying.
+
+14
+00:00:25,514 --> 00:00:26,245
+Which one?
+
+15
+00:00:27,820 --> 00:00:28,752
+Trick question.
+
+16
+00:00:28,782 --> 00:00:29,475
+All four.
+
+17
+00:00:29,505 --> 00:00:30,541
+Each one runs.
+
+18
+00:00:30,613 --> 00:00:32,255
+Each one bends the answer.
+
+19
+00:00:32,320 --> 00:00:34,515
+And nothing tells the model it's wrong.
+
+20
+00:00:34,553 --> 00:00:36,961
+Enter Lamuir, a quant coding agent:
+
+21
+00:00:36,991 --> 00:00:39,779
+third at Agenthon, tied on the top score.
+
+22
+00:00:39,853 --> 00:00:41,965
+Two hundred sixteen knowledge cards.
+
+23
+00:00:42,037 --> 00:00:45,389
+In a pile, it still failed this case three runs in seven.
+
+24
+00:00:45,420 --> 00:00:49,734
+So we gave it an evidence board: Relate, Neo4j's embedded graph.
+
+25
+00:00:49,806 --> 00:00:50,736
+No server.
+
+26
+00:00:50,820 --> 00:00:52,011
+Every card pinned.
+
+27
+00:00:52,151 --> 00:00:54,242
+Then what a pile can't hold: string.
+
+28
+00:00:54,420 --> 00:00:57,681
+Now every relationship is one Cypher query away.
+
+29
+00:00:58,620 --> 00:01:00,085
+A new case comes in.
+
+30
+00:01:00,120 --> 00:01:02,551
+Words in the task tip off the methods.
+
+31
+00:01:02,920 --> 00:01:05,261
+Each method names its accomplices.
+
+32
+00:01:05,320 --> 00:01:06,978
+Then an expert's questions.
+
+33
+00:01:07,008 --> 00:01:09,311
+Strictly above, or at-or-above?
+
+34
+00:01:09,353 --> 00:01:11,172
+Search finds what sounds alike.
+
+35
+00:01:11,202 --> 00:01:13,647
+The graph follows what the method requires.
+
+36
+00:01:13,687 --> 00:01:16,213
+Tested tools, fine print attached.
+
+37
+00:01:16,487 --> 00:01:17,853
+And an alibi check.
+
+38
+00:01:18,987 --> 00:01:21,288
+All of it sealed into one case brief
+
+39
+00:01:21,587 --> 00:01:23,626
+The graph doesn't answer the case.
+
+40
+00:01:23,766 --> 00:01:25,160
+It briefs the agent.
+
+41
+00:01:25,220 --> 00:01:27,206
+Now the code follows the clues.
+
+42
+00:01:27,520 --> 00:01:31,201
+And every clue leaves fingerprints, from graph to grader.
+
+43
+00:01:31,253 --> 00:01:32,124
+The verdict.
+
+44
+00:01:32,264 --> 00:01:34,595
+Twelve cases, routed through the graph.
+
+45
+00:01:34,853 --> 00:01:36,529
+Four solved becomes seven.
+
+46
+00:01:36,669 --> 00:01:37,601
+None lost.
+
+47
+00:01:38,053 --> 00:01:39,028
+And this case?
+
+48
+00:01:39,068 --> 00:01:41,366
+Four passes in seven runs before.
+
+49
+00:01:41,506 --> 00:01:42,990
+Six for six since.
+
+50
+00:01:43,053 --> 00:01:44,103
+And the breaches?
+
+51
+00:01:44,143 --> 00:01:44,747
+Twelve.
+
+52
+00:01:44,887 --> 00:01:46,908
+The textbook gave twenty-five.
+
+53
+00:01:46,953 --> 00:01:47,963
+Case closed.
+
+54
+00:01:48,653 --> 00:01:49,649
+Models guess.
+
+55
+00:01:49,789 --> 00:01:50,720
+Graphs know.
+
+56
+00:01:50,787 --> 00:01:54,557
+For quant and risk teams whose agents write the numbers they report.
+
+57
+00:01:55,053 --> 00:01:56,426
+Lamuir and Relate.
+
+58
+00:01:56,498 --> 00:01:58,583
+Give your agent an evidence board.

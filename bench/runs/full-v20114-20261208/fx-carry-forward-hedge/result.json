@@ -1,0 +1,14 @@
+{
+  "task": "fx-carry-forward-hedge",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 1006.7,
+  "requests": 89,
+  "reward": 0.844444,
+  "passed": false,
+  "tests_passed": 27,
+  "tests_total": 34,
+  "seconds": 1008.9
+}

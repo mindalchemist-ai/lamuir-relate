@@ -1,0 +1,14 @@
+{
+  "task": "sma-crossover-spy",
+  "model": "nvidia/nemotron-3-super-120b-a12b",
+  "provider": "Nebius Token Factory",
+  "agent_version": "v20114",
+  "agent_exit": 0,
+  "agent_seconds": 80.1,
+  "requests": 6,
+  "reward": 1.0,
+  "passed": true,
+  "tests_passed": 20,
+  "tests_total": 20,
+  "seconds": 81.9
+}
