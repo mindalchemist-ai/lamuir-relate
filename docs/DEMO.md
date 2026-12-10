@@ -22,7 +22,7 @@ other 153 nodes are 39 Snippet, 27 Term, 86 Task and 1 Meta.
 (:Method)-[:VALIDATED_BY]->(:Snippet)-[:ON_FAIL]->(...)      a check, and what to do when it fails
 ```
 
-For each task the router runs these as Cypher, seals the rows into one brief, and the agent writes code from it.
+For each task Lamuir runs these as Cypher, puts the rows into one briefing, and the agent writes code from it.
 
 Plain HTML, CSS and JavaScript. No build step, no network, fonts vendored. **Relate itself runs in the page**: the
 same graph, loaded into Relate WASM, answers the film's plan-B query and every query you type into the evidence board.
@@ -66,7 +66,7 @@ The submission video is rendered, not screen-recorded: see "3:2 and the video" b
 ## Where the content comes from
 
 `data/graph.js` is the real graph of the submission version (369 nodes; from `docs/trace/data/graph.json` and
-`graph_packages.json`). `data/story.js` holds the one route the story follows, `evt-pot-var` in run
+`graph_packages.json`). `data/story.js` holds the one task the story follows, `evt-pot-var` in run
 `full-v20114-20261208`: its cards, parameters, quoted task sentences, Cypher, code and run evidence.
 Sources for every figure are listed in [EVIDENCE.md](EVIDENCE.md).
 
