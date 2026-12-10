@@ -191,10 +191,10 @@ window.STORY = {
     { t: "forecast_sigma = np.sqrt(forecast_var)", from: 'b-vol' },
   ],
   ladder: [
-    { k: 'THE GRAPH RETURNED', n: '11', d: 'nodes, by 19 Cypher queries on this task' },
-    { k: 'THE AGENT SAW', n: '9', d: 'of them, sealed into its brief' },
-    { k: 'ITS CODE CALLED', n: '4,036', d: 'calls to the graph’s tested functions, every one logged' },
-    { k: 'THE GRADER SAID', n: '6 / 6', d: 'hidden tests passed' },
+    { k: 'WHAT THE GRAPH KNEW', n: '0.01', d: 'this test wants the chance of a bad day (1 in 100), not the confidence level (99%)' },
+    { k: 'WHAT THE CODE DID', n: 'alpha=0.01', c: 'mono', d: 'the line the briefing shaped' },
+    { k: 'GET IT BACKWARDS', n: 'alpha=0.99', c: 'mono bad', d: 'now the check expects losses to break the limit 99 days in 100. No error. Still a number.' },
+    { k: 'WHY IT MATTERS', n: 'real money', c: 'stake', d: 'a bank relies on this check to trust its risk number. Backwards, its verdict means nothing.' },
   ],
   /* camera framing per beat of the close-up board: centre x, centre y, zoom */
   cams: [ [530, 490, 1.1], [560, 490, 1.1], [900, 490, 1.1], [1300, 478, 1.15], [1310, 480, 1.1], [960, 540, 1], [1300, 522, 1.24] ],

@@ -43,6 +43,9 @@ let timers = [], instant = false;
 function later(fn, ms) { if (instant || ms <= 0) { fn(); return; } const id = setTimeout(() => { timers = timers.filter(t => t !== id); fn(); }, ms / speed); timers.push(id); }
 function killTimers() { timers.forEach(clearTimeout); timers = []; }
 const speed = parseFloat(Q.get('speed') || '1');
+/* Two narrations: the submission video (?cut=video, and the render harness) and the interactive page. */
+const VIDEO = Q.get('cut') === 'video' || Q.get('hold') === '1';
+document.documentElement.classList.toggle('cut-video', VIDEO);
 
 /* ---------- strings ---------- */
 function sagPath(a, b, sagK = 0.09, sagMin = 14) {
@@ -68,8 +71,7 @@ function addString(svg, a, b, cls, opts = {}) {
 function buildDots(id, n) { const d = $(id); d.innerHTML = ''; for (let i = 0; i < n; i++) d.appendChild(el('i')); }
 function lightDots(id, gap = 45, start = 0) { $$(id + ' i').forEach((d, i) => later(() => d.classList.add('on'), start + i * gap)); }
 function clearDots(id) { $$(id + ' i').forEach(d => d.classList.remove('on')); }
-buildDots('#dots-promised', 10); buildDots('#dots-delivered', 25);
-buildDots('#vd-promised', 10); buildDots('#vd-normal', 25); buildDots('#vd-lamuir', 12);
+buildDots('#dots-promised', 10); buildDots('#dots-delivered', 25); buildDots('#dots-evt', 12);
 
 /* ---------- terminal ---------- */
 const termBody = $('#term-body');
@@ -328,26 +330,28 @@ const brief = { strings: [] };
     c.appendChild(d);
   });
   const lad = $('#ladder');
-  ST.ladder.forEach(r => lad.appendChild(el('div', 'rung', `<div class="k">${r.k}</div><div class="n">${r.n}</div><div class="d">${r.d}</div>`)));
+  ST.ladder.forEach(r => lad.appendChild(el('div', 'rung ' + (r.c || ''), `<div class="k">${r.k}</div><div class="n">${r.n}</div><div class="d">${r.d}</div>`)));
 })();
 function briefCode() {
   const svg = $('#brief-strings'); svg.innerHTML = ''; brief.strings = [];
-  $$('#code-lines .cl').forEach((d, i) => later(() => d.classList.add('show'), 300 + i * 260));
+  $$('#code-lines .cl').forEach((d, i) => later(() => d.classList.add('show'), 200 + i * 110));
   later(() => {
     $$('#code-lines .cl').forEach((d, i) => {
       if (!d.dataset.from) return;
       const src = document.getElementById(d.dataset.from), a = rectOf(src), b = rectOf(d);
       const p = addString(svg, { x: a.x + a.w + 4, y: a.y + a.h / 2 }, { x: b.x - 2, y: b.y + b.h / 2 }, 'str thin', { sagK: 0.06, sagMin: 10 });
-      p._draw(i * 420);
-      later(() => { src.classList.add('lit'); d.classList.add('lit'); }, i * 420 + 500);
+      p._draw(i * 160);
+      later(() => { src.classList.add('lit'); d.classList.add('lit'); }, i * 160 + 400);
+      if (d.dataset.from === 'b-cc') later(() => { $('#sc-brief').classList.add('focus'); d.classList.add('hero'); src.classList.add('hero'); const a = $('#b-alpha'); if (a) a.classList.add('hero'); }, 1500);
     });
-  }, 2000);
+  }, 900);
 }
 function briefReset() {
   $('#brief-strings').innerHTML = '';
   $$('#code-lines .cl').forEach(d => d.classList.remove('show', 'lit'));
   $$('#brief-body .lit').forEach(d => d.classList.remove('lit'));
   $$('#ladder .rung').forEach(d => d.classList.remove('show'));
+  $('#sc-brief').classList.remove('focus'); $$('#sc-brief .hero').forEach(d => d.classList.remove('hero'));
 }
 
 /* ---------- close: a few decorative strings ---------- */
@@ -367,13 +371,12 @@ const SCENES = [
   { id: 'cover', name: 'Case file', steps: [
     { cap: 'Every number in a risk report looks right. This one wasn’t.', d: 3.4 },
   ]},
-  { id: 'crime', name: 'The crime', reset() { clearDots('#dots-promised'); clearDots('#dots-delivered'); $$('#term-body span').forEach(s => s.classList.remove('on')); }, steps: [
+  { id: 'crime', name: 'The crime', reset() { clearDots('#dots-promised'); clearDots('#dots-delivered'); clearDots('#dots-evt'); $$('#term-body span').forEach(s => s.classList.remove('on')); }, steps: [
     { cap: 'A risk desk asks: how bad can tomorrow get?', d: 3.05 },
-    { cap: 'The textbook model allowed for ten bad days. The market delivered twenty-five.', d: 4.3, on() { lightDots('#dots-promised', 60, 300); lightDots('#dots-delivered', 70, 1500); } },
-    { cap: 'So the pros use a sharper method.', d: 2.3 },
+    { cap: 'The answer is one number. Banks set their limits and their capital on it.', d: 4.0 },
     { cap: 'An AI agent writes the code. It runs clean.', d: 3.4, on() { $$('#term-body span').forEach((s, i) => later(() => s.classList.add('on'), 250 + i * 300)); } },
-    { cap: 'One hidden test fails.', d: 1.6, on() { thud(140); } },
-    { cap: 'In finance, wrong code doesn’t crash. It returns a number.', d: 3.6 },
+    { cap: 'No errors. No warnings. And the answer is wrong.', d: 3.55, on() { thud(1500); } },
+    { cap: 'In 2012, a spreadsheet error understated one bank’s risk. The trades behind it lost six billion dollars.', d: 7.45, on() { thud(900); } },
   ]},
   { id: 'lineup', name: 'The lineup', reset() { $$('.suspect').forEach(s => s.classList.remove('guilty', 'spot')); }, steps: [
     { cap: 'Four traps in one task. Which line is lying?', d: 2.75 },
@@ -383,41 +386,44 @@ const SCENES = [
   ]},
   { id: 'board', name: 'The evidence board', reset() { wide.set('pile'); wide.paths.forEach(p => p._hide()); $('#cnt-nodes').textContent = '0'; $('#cnt-edges').textContent = '0'; $$('#wide-legend .chip.on').forEach(c => c.click()); }, steps: [
     { cap: 'Enter Lamuir, a coding agent for quant and risk teams: third of sixty-one at Agenthon, same score as first.', d: 7.1 },
-    { cap: 'Two hundred sixteen knowledge cards, and nothing connecting them.', d: 3.9 },
+    { cap: '', d: 0.5, silent: true },
     { cap: 'So we gave it an evidence board: Relate, Neo4j’s embedded graph. No server.', d: 5.2, on() { wide.set('board'); } },
     { cap: 'Every card pinned. Then string: requires, implemented by, validated by, on fail.', d: 6.15, on() { wide.paths.forEach((p, i) => p._draw(700 + i * 16)); } },
-    { cap: 'Now every relationship is one Cypher query away.', d: 5.0,
+    { cap: 'Now every relationship is one Cypher query away.', d: 4.0,
       on() { wide.paths.forEach(p => p._draw(0)); countUp($('#cnt-nodes'), 369, 1600); countUp($('#cnt-edges'), 126, 2000); } },
   ]},
   { id: 'trail', name: 'Follow the string', reset: trailReset, steps: [
-    { cap: 'A new case comes in.', d: 1.45, on: () => trailStep(0, 0) },
-    { cap: 'Words in the task tip off the methods.', d: 2.4, on: () => trailStep(1, 1) },
-    { cap: 'Each method names what it needs.', d: 3.0, on: () => trailStep(2, 2) },
-    { cap: 'Then an expert’s questions. Strictly above, or at-or-above?', d: 4.5, on: () => trailStep(3, 3) },
+    { cap: '', d: 0.6, silent: true, on: () => trailStep(0, 0) },
+    { cap: 'Follow one thread. The task names a statistical test, and the graph knows what it needs.', d: 5.5, on: () => { trailStep(1, 1); later(() => trailStep(2, 2), 1900); later(() => trailStep(3, 3), 3500); } },
+    { cap: 'The config says 0.99. The function wants 0.01.', d: 4.15, on: () => trailStep(3, 6, 5) },
     { cap: 'Search finds what sounds alike. The graph follows what the method requires.', d: 4.35, on: () => trailStep(3, 6, 5) },
-    { cap: 'A tested function. And a test to check it.', d: 3.3, on: () => { trailStep(4, 4); later(() => trailStep(5, 5), 1500); } },
-    { cap: 'And when a check fails? Plan B is already on the board. That query just ran, live, in this browser tab.', d: 7.4, on: () => { trailStep(6, 5); liveAsk(); } },
+    { cap: '', d: 1.2, silent: true, on: () => { trailStep(4, 4); later(() => trailStep(5, 5), 500); } },
+    { cap: 'And when a check fails? Plan B is already in the graph, one query away.', d: 4.95, on: () => trailStep(6, 5),
+      web: { cap: 'And when a check fails? Plan B is already on the board. That query just ran, live, in this browser tab.', d: 7.4, clip: 'w20', on: () => { trailStep(6, 5); liveAsk(); } } },
+    { cap: '', d: 2.8, silent: true, on: () => { trailStep(6, 5); liveNow(); }, web: { d: 0.4 } },
   ]},
-  { id: 'brief', name: 'The case brief', reset: briefReset, steps: [
-    { cap: 'All of it sealed into one case brief…', d: 2.3 },
-    { cap: 'Every hop is a query you can read.', d: 2.2, on() { thud(160); } },
-    { cap: 'Now the code follows the clues.', d: 2.2, on: briefCode },
-    { cap: 'And every clue leaves fingerprints, from graph to grader.', d: 4.75, on() { $$('#ladder .rung').forEach((r, i) => later(() => r.classList.add('show'), 150 + i * 220)); } },
+  { id: 'brief', name: 'The briefing', reset: briefReset, steps: [
+    { cap: 'Before it writes a line, the agent gets a one-page briefing from the graph.', d: 4.0 },
+    { cap: 'The briefing says one percent. So does the code.', d: 3.7, on: briefCode },
+    { cap: 'Get it backwards, and the safety check tests the wrong thing. It still returns a number. And a bank’s risk limit rests on it.', d: 7.9, on() { $$('#ladder .rung').forEach((r, i) => later(() => r.classList.add('show'), 150 + i * 1000)); } },
   ]},
   { id: 'verdict', name: 'The verdict', steps: [
-    { cap: 'The verdict: twelve routed cases. Four solved becomes seven. None lost.', d: 4.9 },
-    { cap: 'And this case? Four passes in seven runs before. Six for six since.', d: 4.6 },
+    { cap: 'The result on this task. Before the graph, it passed 57 percent of its runs.', d: 5.2 },
+    { cap: 'With the graph: 100 percent.', d: 2.6 },
     { cap: 'Case closed.', d: 1.4, on() { thud(140); } },
   ]},
   { id: 'close', name: 'Models guess. Graphs know.', steps: [
     { cap: 'The graph doesn’t answer the case. It briefs the agent.', d: 3.2, on() { (brief.close || []).forEach((p, i) => p._draw(i * 150)); } },
-    { cap: 'Lamuir and Relate. Give your agent an evidence board.', d: 4.8 },
+    { cap: 'Lamuir and Relate. Every number looks right. Take the demo for a test drive, and check for yourself.', d: 5.8,
+      web: { cap: 'Lamuir and Relate. Every number looks right. Now you can check.', d: 4.3, clip: 'w29' } },
   ]},
 ];
+if (!VIDEO) SCENES.forEach(sc => sc.steps.forEach(st => { if (st.web) Object.assign(st, st.web); }));
 SCENES.forEach(s => { s.el = $('#sc-' + s.id); s.steps.forEach(st => { if (!st.d) st.d = Math.max(2.4, +(st.cap.split(/\s+/).length / 3.0 + 0.7).toFixed(1)); }); });
 const idx = id => SCENES.findIndex(s => s.id === id);
 const TOTAL = SCENES.reduce((a, s) => a + s.steps.reduce((b, st) => b + st.d, 0), 0);
-window.CASEFILE = { SCENES, TOTAL };
+window.CASEFILE = { SCENES, TOTAL, VIDEO };
+{ const u = Q.get('url'); if (u && $('#demo-url')) $('#demo-url').textContent = u.replace(/^https?:\/\//, ''); }
 
 /* ---------- engine ---------- */
 const state = { mode: 'idle', playing: false, voice: Q.get('voice') === '1', captions: Q.get('cap') !== '0' };
@@ -468,6 +474,7 @@ function setCaption(t) {
 }
 function elapsedBefore(si, st) { let t = 0; for (let i = 0; i < SCENES.length; i++) for (let k = 0; k < SCENES[i].steps.length; k++) { if (i > si || (i === si && k >= st)) return t; t += SCENES[i].steps[k].d; } return t; }
 function updateHud() {
+  if (cur.si < 0) return; // nothing is on stage yet (the voice manifest can arrive before the first scene)
   $('#progress-fill').style.width = (100 * (elapsedBefore(cur.si, cur.st) + SCENES[cur.si].steps[cur.st].d) / TOTAL) + '%';
   $('#btn-toggle').textContent = state.playing ? '❚❚' : '▶';
   $('#btn-voice').textContent = state.voice ? '🔊' : '🔇';
@@ -479,16 +486,15 @@ function prev() { if (cur.st > 0) go(cur.si, cur.st - 1, { instant: true }); els
 function schedule(step) {
   window.__cue = cueIndex(cur.si, cur.st);
   stepDone = false; speechDone = true;
-  const clip = state.voice && clips && clips[cueIndex(cur.si, cur.st)];
+  const clip = state.voice && clips && (step.clip ? clipsById[step.clip] : clips[cueIndex(cur.si, cur.st)]);
   if (clip) { speechDone = false; playClip(clip, () => { speechDone = true; if (stepDone) advance(); }); }
-  else if (state.voice && !clips && !step.silent && 'speechSynthesis' in window) { speechDone = false; speak(step.cap, () => { speechDone = true; if (stepDone) advance(); }); }
   autoTimer = setTimeout(() => { stepDone = true; if (speechDone) advance(); }, step.d * 1000 / speed);
 }
 function advance() { if (!state.playing) return; if (atEnd()) finish(); else next(); }
 function finish() { state.playing = false; setMode('explore'); updateHud(); }
 function setMode(m) { state.mode = m; stage.classList.remove('mode-idle', 'mode-auto', 'mode-explore'); stage.classList.add('mode-' + m); }
 function play(from) { setMode('auto'); state.playing = true; if (from) go(from[0], from[1]); else schedule(SCENES[cur.si].steps[cur.st]); updateHud(); }
-function pause() { state.playing = false; clearTimeout(autoTimer); if (clipAudio) clipAudio.pause(); if ('speechSynthesis' in window) speechSynthesis.cancel(); setMode('explore'); updateHud(); }
+function pause() { state.playing = false; clearTimeout(autoTimer); stopClip(); setMode('explore'); updateHud(); }
 
 /* ---------- Relate, live in the tab (relate-explorer module: Relate WASM on the same graph) ---------- */
 const live = { rx: null, graph: null, scene: null, explorer: null, raf: 0, failed: false };
@@ -512,6 +518,14 @@ function liveAsk() {
     tick();
   }, 2700);
 }
+function liveNow() {
+  const panel = $('#live-panel'); if (panel.classList.contains('show')) return;
+  cancelAnimationFrame(live.raf); panel.classList.add('show');
+  if (instant) { liveReady.then(() => { if (live.scene && panel.classList.contains('show')) live.scene.seek(99); }); return; }
+  const t0 = performance.now();
+  const tick = () => { const t = 2.6 + (performance.now() - t0) / 1000 * speed * 1.6; if (live.scene) live.scene.seek(t); if (t < 9 && panel.classList.contains('show')) live.raf = requestAnimationFrame(tick); };
+  tick();
+}
 function openExplorer() {
   if (state.playing) pause();
   $('#explorer-overlay').classList.add('show'); stage.classList.add('explorer-open');
@@ -520,14 +534,53 @@ function openExplorer() {
 function closeExplorer() { $('#explorer-overlay').classList.remove('show'); stage.classList.remove('explorer-open'); }
 
 /* ---------- voice clips (optional): voice/manifest.json + one mp3 per cue, ids c00, c01, … ---------- */
-let clips = null, clipAudio = null;
+let clips = null, clipAudio = null; const clipsById = {};
 function cueIndex(si, st) { let n = 0; for (let i = 0; i < si; i++) n += SCENES[i].steps.length; return n + st; }
-function playClip(c, done) {
-  if (clipAudio) { clipAudio.onended = null; clipAudio.pause(); }
-  let fired = false; const fin = () => { if (!fired) { fired = true; done(); } };
-  clipAudio = new Audio('voice/' + c.file); clipAudio.playbackRate = speed;
+/* Narration plays through ONE Web Audio context for the whole film: every clip is fetched and decoded up front and
+   played as a buffer on the same output stream. A new <audio> element per cue opens and closes an output stream at
+   every step, which is what glitched in Firefox. The render harness (?hold=1) keeps the plain <audio> path. */
+const AC = window.AudioContext || window.webkitAudioContext;
+const useWebAudio = !!AC && Q.get('hold') !== '1' && Q.get('audio') !== 'element';
+let actx = null, clipNode = null, clipSeq = 0;
+function audioCtx() { if (!actx && useWebAudio) { try { actx = new AC({ latencyHint: 'playback' }); } catch (e) { try { actx = new AC(); } catch (e2) { actx = null; } } } return actx; }
+window.__audio = () => ({ path: useWebAudio ? 'webaudio' : 'element', ctx: actx && actx.state, rate: actx && actx.sampleRate, playing: !!clipNode, element: !!clipAudio });
+function unlockAudio() { const c = audioCtx(); if (c && c.state === 'suspended') c.resume().catch(() => {}); }
+['pointerdown', 'keydown', 'touchend'].forEach(ev => addEventListener(ev, unlockAudio, { capture: true, passive: true }));
+function loadClip(c) {
+  if (!c._buf) c._buf = fetch('voice/' + c.file).then(r => { if (!r.ok) throw new Error('clip ' + r.status); return r.arrayBuffer(); })
+    .then(ab => new Promise((res, rej) => { const p = audioCtx().decodeAudioData(ab, res, rej); if (p && p.catch) p.catch(rej); }));
+  return c._buf;
+}
+function stopClip() {
+  clipSeq++;
+  if (clipNode) { const { src, gain } = clipNode; clipNode = null; src.onended = null;
+    try { const t = actx.currentTime; gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(0, t + 0.04); src.stop(t + 0.05); } catch (e) {} }
+  if (clipAudio) { clipAudio.onended = null; clipAudio.onerror = null; clipAudio.pause(); clipAudio = null; }
+}
+function playElement(c, fin) {
+  clipAudio = new Audio('voice/' + c.file); if (speed !== 1) clipAudio.playbackRate = speed;
   clipAudio.onended = fin; clipAudio.onerror = fin;
   const pr = clipAudio.play(); if (pr && pr.catch) pr.catch(e => { if (e && e.name === 'NotAllowedError' && Q.get('hold') !== '1') soundGate(); else fin(); });
+}
+function playClip(c, done) {
+  stopClip();
+  const seq = clipSeq; let fired = false; const fin = () => { if (!fired && seq === clipSeq) { fired = true; done(); } };
+  const ctx = audioCtx();
+  if (!ctx) { playElement(c, fin); return; }
+  const start = buf => {
+    if (seq !== clipSeq) return;
+    const src = ctx.createBufferSource(), gain = ctx.createGain();
+    src.buffer = buf; if (speed !== 1) src.playbackRate.value = speed;
+    src.connect(gain); gain.connect(ctx.destination);
+    src.onended = () => { if (clipNode && clipNode.src === src) clipNode = null; fin(); };
+    clipNode = { src, gain }; src.start(ctx.currentTime + 0.03);
+  };
+  const ready = ctx.state === 'running' ? Promise.resolve() : Promise.race([ctx.resume().catch(() => {}), new Promise(r => setTimeout(r, 500))]);
+  Promise.all([loadClip(c), ready]).then(([buf]) => {
+    if (seq !== clipSeq) return;
+    if (ctx.state !== 'running') { soundGate(); return; }   // blocked until the first click
+    start(buf);
+  }).catch(() => { if (seq === clipSeq) playElement(c, fin); });
 }
 /* browsers block audio until the first click: stop, and offer one clear button instead of playing silently */
 function soundGate() {
@@ -535,23 +588,15 @@ function soundGate() {
   pause(); go(0, 0, { instant: true }); setMode('idle');
   const g = el('div', '', '<button class="sg-go">▶ Play with sound</button><button class="sg-mute">or watch silently, with captions</button>'); g.id = 'sound-gate';
   stage.appendChild(g);
-  $('.sg-go', g).onclick = () => { g.remove(); play([0, 0]); };
+  $('.sg-go', g).onclick = () => { unlockAudio(); g.remove(); play([0, 0]); };
   $('.sg-mute', g).onclick = () => { g.remove(); state.voice = false; play([0, 0]); };
 }
 let clipsReady = Promise.resolve();
 if (Q.get('voice') !== '0') {
   clipsReady = fetch('voice/manifest.json').then(r => r.json()).then(m => {
-    clips = {}; (m.clips || []).forEach(c => { const k = /^c(\d+)$/.exec(c.id); if (k) clips[+k[1]] = c; }); state.voice = true; updateHud();
+    clips = {}; (m.clips || []).forEach(c => { clipsById[c.id] = c; const k = /^c(\d+)$/.exec(c.id); if (k) clips[+k[1]] = c; }); state.voice = true; try { updateHud(); } catch (e) {}
+    if (audioCtx()) Object.values(clips).forEach(c => loadClip(c).catch(() => { c._buf = null; }));
   }).catch(() => { clips = null; });
-}
-/* ---------- voice (optional, browser speech synthesis) ---------- */
-let voiceObj = null;
-function pickVoice() { const vs = speechSynthesis.getVoices(); const pref = ['Daniel', 'Google UK English Male', 'Arthur', 'Microsoft Ryan', 'Alex', 'Google US English']; for (const p of pref) { const v = vs.find(v => v.name.includes(p)); if (v) return v; } return vs.find(v => v.lang.startsWith('en')) || null; }
-if ('speechSynthesis' in window) { speechSynthesis.onvoiceschanged = () => voiceObj = pickVoice(); voiceObj = pickVoice(); }
-function speak(text, done) {
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace(/[—…]/g, ', ')); if (voiceObj) u.voice = voiceObj; u.rate = 1.02 * speed; u.pitch = 0.9;
-  u.onend = done; u.onerror = done; speechSynthesis.speak(u);
 }
 
 /* ---------- controls ---------- */
@@ -569,7 +614,7 @@ const acts = {
   prev() { if (state.playing) pause(); prev(); },
   next() { if (state.playing) pause(); next(); },
   toggle() { if (state.playing) pause(); else if (atEnd()) play([0, 0]); else play(); },
-  voice() { state.voice = !state.voice; if (!state.voice && clipAudio) clipAudio.pause(); if (!state.voice && 'speechSynthesis' in window) speechSynthesis.cancel(); updateHud(); },
+  voice() { state.voice = !state.voice; if (!state.voice) stopClip(); updateHud(); },
   captions() { state.captions = !state.captions; stage.classList.toggle('nocap', !state.captions); },
   home() { pause(); setMode('idle'); go(0, 0, { instant: true }); },
   'close-drawer'() { closeDrawer(); },

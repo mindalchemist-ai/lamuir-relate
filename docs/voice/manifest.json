@@ -1,781 +1,505 @@
 {
-  "version": "b-detective-v14",
-  "voice": "qwen3-tts-1.7b-customvoice:Aiden",
-  "cast": {},
-  "engine": "qwen",
-  "base_rate_pct": 4.0,
-  "base_pitch_hz": -2.0,
-  "target_lufs": -16.0,
-  "sample_rate": 48000,
-  "words": 297,
-  "speech_seconds": 100.09,
-  "full_mix": {
-    "file": "full.mp3",
-    "wav": "full.wav",
-    "duration": 103.693,
-    "note": "every clip placed at its mix_start; lay this under the screen capture"
-  },
-  "clips": [
+ "version": "b-detective-v19",
+ "voice": "qwen3-tts-1.7b-customvoice:Aiden",
+ "engine": "qwen",
+ "sample_rate": 48000,
+ "note": "cNN ids are the video cut, in cue order; w20 and w29 are the interactive page's own lines",
+ "clips": [
+  {
+   "id": "c00",
+   "file": "c00.mp3",
+   "duration": 3.048,
+   "text": "Every number in a risk report looks right. This one wasn't.",
+   "lines": [
     {
-      "id": "c00",
-      "title": "cover",
-      "file": "01_c00.mp3",
-      "duration": 3.019,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 0.0,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "Every number in a risk report looks right. This one wasn't.",
-      "lines": [
-        {
-          "text": "Every number in a risk report looks right.",
-          "start": 0.0,
-          "duration": 1.874
-        },
-        {
-          "text": "This one wasn't.",
-          "start": 2.146,
-          "duration": 0.874
-        }
-      ]
+     "text": "Every number in a risk report looks right.",
+     "start": 0.0,
+     "duration": 1.874
     },
     {
-      "id": "c01",
-      "title": "crime",
-      "file": "02_c01.mp3",
-      "duration": 2.787,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 3.139,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "A risk desk asks: how bad can tomorrow get?",
-      "lines": [
-        {
-          "text": "A risk desk asks: how bad can tomorrow get?",
-          "start": 0.0,
-          "duration": 2.787
-        }
-      ]
-    },
-    {
-      "id": "c02",
-      "title": "crime",
-      "file": "03_c02.mp3",
-      "duration": 4.025,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 6.047,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "The textbook model allowed for ten bad days. The market delivered twenty-five.",
-      "lines": [
-        {
-          "text": "The textbook model allowed for ten bad days.",
-          "start": 0.0,
-          "duration": 2.324
-        },
-        {
-          "text": "The market delivered twenty-five.",
-          "start": 2.596,
-          "duration": 1.429
-        }
-      ]
-    },
-    {
-      "id": "c03",
-      "title": "crime",
-      "file": "04_c03.mp3",
-      "duration": 2.07,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 10.191,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "So the pros use a sharper method.",
-      "lines": [
-        {
-          "text": "So the pros use a sharper method.",
-          "start": 0.0,
-          "duration": 2.07
-        }
-      ]
-    },
-    {
-      "id": "c04",
-      "title": "crime",
-      "file": "05_c04.mp3",
-      "duration": 3.205,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 12.382,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "An AI agent writes the code. It runs clean.",
-      "lines": [
-        {
-          "text": "An AI agent writes the code.",
-          "start": 0.0,
-          "duration": 1.666
-        },
-        {
-          "text": "It runs clean.",
-          "start": 1.938,
-          "duration": 1.267
-        }
-      ]
-    },
-    {
-      "id": "c05",
-      "title": "crime",
-      "file": "06_c05.mp3",
-      "duration": 1.365,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 15.707,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "One hidden test fails.",
-      "lines": [
-        {
-          "text": "One hidden test fails.",
-          "start": 0.0,
-          "duration": 1.365
-        }
-      ]
-    },
-    {
-      "id": "c06",
-      "title": "crime",
-      "file": "07_c06.mp3",
-      "duration": 3.252,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 17.191,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "In finance, wrong code doesn't crash. It returns a number.",
-      "lines": [
-        {
-          "text": "In finance, wrong code doesn't crash.",
-          "start": 0.0,
-          "duration": 1.987
-        },
-        {
-          "text": "It returns a number.",
-          "start": 2.259,
-          "duration": 0.993
-        }
-      ]
-    },
-    {
-      "id": "c07",
-      "title": "lineup",
-      "file": "08_c07.mp3",
-      "duration": 2.516,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 20.563,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "Four traps in one task. Which line is lying?",
-      "lines": [
-        {
-          "text": "Four traps in one task.",
-          "start": 0.0,
-          "duration": 1.227
-        },
-        {
-          "text": "Which line is lying?",
-          "start": 1.499,
-          "duration": 1.017
-        }
-      ]
-    },
-    {
-      "id": "c09",
-      "title": "lineup",
-      "file": "09_c09.mp3",
-      "duration": 5.113,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 23.199,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "Trick question. All four can. Each one runs. Each one bends the answer.",
-      "lines": [
-        {
-          "text": "Trick question.",
-          "start": 0.0,
-          "duration": 0.911
-        },
-        {
-          "text": "All four can.",
-          "start": 1.103,
-          "duration": 0.947
-        },
-        {
-          "text": "Each one runs.",
-          "start": 2.242,
-          "duration": 1.125
-        },
-        {
-          "text": "Each one bends the answer.",
-          "start": 3.639,
-          "duration": 1.474
-        }
-      ]
-    },
-    {
-      "id": "c10",
-      "title": "lineup",
-      "file": "10_c10.mp3",
-      "duration": 1.849,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 28.432,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "And nothing tells the model it's wrong.",
-      "lines": [
-        {
-          "text": "And nothing tells the model it's wrong.",
-          "start": 0.0,
-          "duration": 1.849
-        }
-      ]
-    },
-    {
-      "id": "c11",
-      "title": "board",
-      "file": "11_c11.mp3",
-      "duration": 6.902,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 30.402,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "Enter Lamuir, a coding agent for quant and risk teams: third of sixty-one at Agenthon, same score as first.",
-      "lines": [
-        {
-          "text": "Enter Lamuir, a coding agent for quant and risk teams:",
-          "start": 0.0,
-          "duration": 3.653
-        },
-        {
-          "text": "third of sixty-one at Agenthon, same score as first.",
-          "start": 3.813,
-          "duration": 3.089
-        }
-      ]
-    },
-    {
-      "id": "c12",
-      "title": "board",
-      "file": "12_c12.mp3",
-      "duration": 3.308,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 37.424,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "Two hundred sixteen knowledge cards, and nothing connecting them.",
-      "lines": [
-        {
-          "text": "Two hundred sixteen knowledge cards, and nothing connecting them.",
-          "start": 0.0,
-          "duration": 3.308
-        }
-      ]
-    },
-    {
-      "id": "c13",
-      "title": "board",
-      "file": "13_c13.mp3",
-      "duration": 4.98,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 40.852,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "So we gave it an evidence board: Relate, Neo4j's embedded graph. No server.",
-      "lines": [
-        {
-          "text": "So we gave it an evidence board: Relate, Neo4j's embedded graph.",
-          "start": 0.0,
-          "duration": 3.992
-        },
-        {
-          "text": "No server.",
-          "start": 4.264,
-          "duration": 0.716
-        }
-      ]
-    },
-    {
-      "id": "c14",
-      "title": "board",
-      "file": "14_c14.mp3",
-      "duration": 5.929,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 45.952,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "Every card pinned. Then string: requires, implemented by, validated by, on fail.",
-      "lines": [
-        {
-          "text": "Every card pinned.",
-          "start": 0.0,
-          "duration": 1.166
-        },
-        {
-          "text": "Then string: requires, implemented by, validated by, on fail.",
-          "start": 1.438,
-          "duration": 4.491
-        }
-      ]
-    },
-    {
-      "id": "c15",
-      "title": "board",
-      "file": "15_c15.mp3",
-      "duration": 3.075,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 52.0,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "Now every relationship is one Cypher query away.",
-      "lines": [
-        {
-          "text": "Now every relationship is one Cypher query away.",
-          "start": 0.0,
-          "duration": 3.075
-        }
-      ]
-    },
-    {
-      "id": "c16",
-      "title": "trail",
-      "file": "16_c16.mp3",
-      "duration": 1.278,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 55.196,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "A new case comes in.",
-      "lines": [
-        {
-          "text": "A new case comes in.",
-          "start": 0.0,
-          "duration": 1.278
-        }
-      ]
-    },
-    {
-      "id": "c17",
-      "title": "trail",
-      "file": "17_c17.mp3",
-      "duration": 1.872,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 56.594,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "Words in the task tip off the methods.",
-      "lines": [
-        {
-          "text": "Words in the task tip off the methods.",
-          "start": 0.0,
-          "duration": 1.872
-        }
-      ]
-    },
-    {
-      "id": "c18",
-      "title": "trail",
-      "file": "18_c18.mp3",
-      "duration": 1.94,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 58.586,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "Each method names what it needs.",
-      "lines": [
-        {
-          "text": "Each method names what it needs.",
-          "start": 0.0,
-          "duration": 1.94
-        }
-      ]
-    },
-    {
-      "id": "c19",
-      "title": "trail",
-      "file": "19_c19.mp3",
-      "duration": 4.096,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 60.646,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "Then an expert's questions. Strictly above, or at-or-above?",
-      "lines": [
-        {
-          "text": "Then an expert's questions.",
-          "start": 0.0,
-          "duration": 1.458
-        },
-        {
-          "text": "Strictly above, or at-or-above?",
-          "start": 1.73,
-          "duration": 2.366
-        }
-      ]
-    },
-    {
-      "id": "c20",
-      "title": "trail",
-      "file": "20_c20.mp3",
-      "duration": 4.126,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 64.861,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "Search finds what sounds alike. The graph follows what the method requires.",
-      "lines": [
-        {
-          "text": "Search finds what sounds alike.",
-          "start": 0.0,
-          "duration": 1.628
-        },
-        {
-          "text": "The graph follows what the method requires.",
-          "start": 1.9,
-          "duration": 2.226
-        }
-      ]
-    },
-    {
-      "id": "c21",
-      "title": "trail",
-      "file": "21_c21.mp3",
-      "duration": 2.707,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 69.108,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "A tested function. And a test to check it.",
-      "lines": [
-        {
-          "text": "A tested function.",
-          "start": 0.0,
-          "duration": 1.186
-        },
-        {
-          "text": "And a test to check it.",
-          "start": 1.426,
-          "duration": 1.281
-        }
-      ]
-    },
-    {
-      "id": "c22",
-      "title": "trail",
-      "file": "22_c22.mp3",
-      "duration": 6.401,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 71.935,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "And when a check fails? Plan B is already on the board. That query just ran, live, in this browser tab.",
-      "lines": [
-        {
-          "text": "And when a check fails?",
-          "start": 0.0,
-          "duration": 1.273
-        },
-        {
-          "text": "Plan B is already on the board.",
-          "start": 1.513,
-          "duration": 1.681
-        },
-        {
-          "text": "That query just ran, live, in this browser tab.",
-          "start": 3.466,
-          "duration": 2.935
-        }
-      ]
-    },
-    {
-      "id": "c23",
-      "title": "brief",
-      "file": "23_c23.mp3",
-      "duration": 2.025,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 78.456,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "All of it sealed into one case brief",
-      "lines": [
-        {
-          "text": "All of it sealed into one case brief",
-          "start": 0.0,
-          "duration": 2.025
-        }
-      ]
-    },
-    {
-      "id": "c24",
-      "title": "brief",
-      "file": "24_c24.mp3",
-      "duration": 1.8,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 80.601,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "Every hop is a query you can read.",
-      "lines": [
-        {
-          "text": "Every hop is a query you can read.",
-          "start": 0.0,
-          "duration": 1.8
-        }
-      ]
-    },
-    {
-      "id": "c25",
-      "title": "brief",
-      "file": "25_c25.mp3",
-      "duration": 1.905,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 82.521,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "Now the code follows the clues.",
-      "lines": [
-        {
-          "text": "Now the code follows the clues.",
-          "start": 0.0,
-          "duration": 1.905
-        }
-      ]
-    },
-    {
-      "id": "c26",
-      "title": "brief",
-      "file": "26_c26.mp3",
-      "duration": 3.511,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 84.546,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "And every clue leaves fingerprints, from graph to grader.",
-      "lines": [
-        {
-          "text": "And every clue leaves fingerprints, from graph to grader.",
-          "start": 0.0,
-          "duration": 3.511
-        }
-      ]
-    },
-    {
-      "id": "c27",
-      "title": "verdict",
-      "file": "27_c27.mp3",
-      "duration": 4.569,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 88.177,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "The verdict: twelve routed cases. Four solved becomes seven. None lost.",
-      "lines": [
-        {
-          "text": "The verdict: twelve routed cases.",
-          "start": 0.0,
-          "duration": 1.957
-        },
-        {
-          "text": "Four solved becomes seven.",
-          "start": 2.229,
-          "duration": 1.506
-        },
-        {
-          "text": "None lost.",
-          "start": 3.975,
-          "duration": 0.594
-        }
-      ]
-    },
-    {
-      "id": "c28",
-      "title": "verdict",
-      "file": "28_c28.mp3",
-      "duration": 4.307,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 92.866,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "And this case? Four passes in seven runs before. Six for six since.",
-      "lines": [
-        {
-          "text": "And this case?",
-          "start": 0.0,
-          "duration": 0.9
-        },
-        {
-          "text": "Four passes in seven runs before.",
-          "start": 1.092,
-          "duration": 1.824
-        },
-        {
-          "text": "Six for six since.",
-          "start": 3.188,
-          "duration": 1.119
-        }
-      ]
-    },
-    {
-      "id": "c29",
-      "title": "verdict",
-      "file": "29_c29.mp3",
-      "duration": 0.59,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 97.293,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "Case closed.",
-      "lines": [
-        {
-          "text": "Case closed.",
-          "start": 0.0,
-          "duration": 0.59
-        }
-      ]
-    },
-    {
-      "id": "c30",
-      "title": "close",
-      "file": "30_c30.mp3",
-      "duration": 2.718,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 98.003,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "The graph doesn't answer the case. It briefs the agent.",
-      "lines": [
-        {
-          "text": "The graph doesn't answer the case.",
-          "start": 0.0,
-          "duration": 1.513
-        },
-        {
-          "text": "It briefs the agent.",
-          "start": 1.785,
-          "duration": 0.933
-        }
-      ]
-    },
-    {
-      "id": "c31",
-      "title": "close",
-      "file": "31_c31.mp3",
-      "duration": 2.853,
-      "cue_start": null,
-      "window": null,
-      "fits": null,
-      "overflow": null,
-      "mix_start": 100.84,
-      "rate_bump_pct": 0,
-      "pause_scale": 0.8,
-      "text": "Lamuir and Relate. Give your agent an evidence board.",
-      "lines": [
-        {
-          "text": "Lamuir and Relate.",
-          "start": 0.0,
-          "duration": 1.054
-        },
-        {
-          "text": "Give your agent an evidence board.",
-          "start": 1.326,
-          "duration": 1.527
-        }
-      ]
+     "text": "This one wasn't.",
+     "start": 2.146,
+     "duration": 0.874
     }
-  ]
+   ]
+  },
+  {
+   "id": "c01",
+   "file": "c01.mp3",
+   "duration": 2.832,
+   "text": "A risk desk asks: how bad can tomorrow get?",
+   "lines": [
+    {
+     "text": "A risk desk asks: how bad can tomorrow get?",
+     "start": 0.0,
+     "duration": 2.787
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "file": "c02.mp3",
+   "duration": 3.768,
+   "text": "The answer is one number. Banks set their limits and their capital on it.",
+   "lines": [
+    {
+     "text": "The answer is one number.",
+     "start": 0.0,
+     "duration": 1.19
+    },
+    {
+     "text": "Banks set their limits and their capital on it.",
+     "start": 1.462,
+     "duration": 2.277
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "file": "c03.mp3",
+   "duration": 3.24,
+   "text": "An AI agent writes the code. It runs clean.",
+   "lines": [
+    {
+     "text": "An AI agent writes the code.",
+     "start": 0.0,
+     "duration": 1.666
+    },
+    {
+     "text": "It runs clean.",
+     "start": 1.938,
+     "duration": 1.267
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "file": "c04.mp3",
+   "duration": 3.288,
+   "text": "No errors. No warnings. And the answer is wrong.",
+   "lines": [
+    {
+     "text": "No errors.",
+     "start": 0.0,
+     "duration": 0.657
+    },
+    {
+     "text": "No warnings.",
+     "start": 0.865,
+     "duration": 0.771
+    },
+    {
+     "text": "And the answer is wrong.",
+     "start": 1.924,
+     "duration": 1.322
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "file": "c05.mp3",
+   "duration": 7.2,
+   "text": "In twenty twelve, a spreadsheet error understated one bank's risk. The trades behind it lost six billion dollars.",
+   "lines": [
+    {
+     "text": "In twenty twelve, a spreadsheet error understated one bank's risk.",
+     "start": 0.0,
+     "duration": 3.941
+    },
+    {
+     "text": "The trades behind it lost six billion dollars.",
+     "start": 4.213,
+     "duration": 2.951
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "file": "c06.mp3",
+   "duration": 2.544,
+   "text": "Four traps in one task. Which line is lying?",
+   "lines": [
+    {
+     "text": "Four traps in one task.",
+     "start": 0.0,
+     "duration": 1.227
+    },
+    {
+     "text": "Which line is lying?",
+     "start": 1.499,
+     "duration": 1.017
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "file": "c08.mp3",
+   "duration": 5.16,
+   "text": "Trick question. All four can. Each one runs. Each one bends the answer.",
+   "lines": [
+    {
+     "text": "Trick question.",
+     "start": 0.0,
+     "duration": 0.911
+    },
+    {
+     "text": "All four can.",
+     "start": 1.103,
+     "duration": 0.947
+    },
+    {
+     "text": "Each one runs.",
+     "start": 2.242,
+     "duration": 1.125
+    },
+    {
+     "text": "Each one bends the answer.",
+     "start": 3.639,
+     "duration": 1.474
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "file": "c09.mp3",
+   "duration": 1.896,
+   "text": "And nothing tells the model it's wrong.",
+   "lines": [
+    {
+     "text": "And nothing tells the model it's wrong.",
+     "start": 0.0,
+     "duration": 1.849
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "file": "c10.mp3",
+   "duration": 6.936,
+   "text": "Enter Lamuir, a coding agent for quant and risk teams: third of sixty-one at Agenthon, same score as first.",
+   "lines": [
+    {
+     "text": "Enter Lamuir, a coding agent for quant and risk teams:",
+     "start": 0.0,
+     "duration": 3.653
+    },
+    {
+     "text": "third of sixty-one at Agenthon, same score as first.",
+     "start": 3.813,
+     "duration": 3.089
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "file": "c12.mp3",
+   "duration": 5.016,
+   "text": "So we gave it an evidence board: Relate, Neo4j's embedded graph. No server.",
+   "lines": [
+    {
+     "text": "So we gave it an evidence board: Relate, Neo4j's embedded graph.",
+     "start": 0.0,
+     "duration": 3.992
+    },
+    {
+     "text": "No server.",
+     "start": 4.264,
+     "duration": 0.716
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "file": "c13.mp3",
+   "duration": 5.976,
+   "text": "Every card pinned. Then string: requires, implemented by, validated by, on fail.",
+   "lines": [
+    {
+     "text": "Every card pinned.",
+     "start": 0.0,
+     "duration": 1.166
+    },
+    {
+     "text": "Then string: requires, implemented by, validated by, on fail.",
+     "start": 1.438,
+     "duration": 4.491
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "file": "c14.mp3",
+   "duration": 3.12,
+   "text": "Now every relationship is one Cypher query away.",
+   "lines": [
+    {
+     "text": "Now every relationship is one Cypher query away.",
+     "start": 0.0,
+     "duration": 3.075
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "file": "c16.mp3",
+   "duration": 4.944,
+   "text": "Follow one thread. The task names a statistical test, and the graph knows what it needs.",
+   "lines": [
+    {
+     "text": "Follow one thread.",
+     "start": 0.0,
+     "duration": 0.915
+    },
+    {
+     "text": "The task names a statistical test, and the graph knows what it needs.",
+     "start": 1.187,
+     "duration": 3.72
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "file": "c17.mp3",
+   "duration": 3.912,
+   "text": "The config says point nine nine. The function wants point zero one.",
+   "lines": [
+    {
+     "text": "The config says point nine nine.",
+     "start": 0.0,
+     "duration": 1.565
+    },
+    {
+     "text": "The function wants point zero one.",
+     "start": 1.837,
+     "duration": 2.05
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "file": "c18.mp3",
+   "duration": 4.152,
+   "text": "Search finds what sounds alike. The graph follows what the method requires.",
+   "lines": [
+    {
+     "text": "Search finds what sounds alike.",
+     "start": 0.0,
+     "duration": 1.628
+    },
+    {
+     "text": "The graph follows what the method requires.",
+     "start": 1.9,
+     "duration": 2.226
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "file": "c20.mp3",
+   "duration": 4.752,
+   "text": "And when a check fails? Plan B is already in the graph, one query away.",
+   "lines": [
+    {
+     "text": "And when a check fails?",
+     "start": 0.0,
+     "duration": 1.273
+    },
+    {
+     "text": "Plan B is already in the graph, one query away.",
+     "start": 1.513,
+     "duration": 3.193
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "file": "c22.mp3",
+   "duration": 3.744,
+   "text": "Before it writes a line, the agent gets a one-page briefing from the graph.",
+   "lines": [
+    {
+     "text": "Before it writes a line, the agent gets a one-page briefing from the graph.",
+     "start": 0.0,
+     "duration": 3.703
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "file": "c23.mp3",
+   "duration": 2.688,
+   "text": "The briefing says one percent. So does the code.",
+   "lines": [
+    {
+     "text": "The briefing says one percent.",
+     "start": 0.0,
+     "duration": 1.471
+    },
+    {
+     "text": "So does the code.",
+     "start": 1.743,
+     "duration": 0.915
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "file": "c24.mp3",
+   "duration": 7.176,
+   "text": "Get it backwards, and the safety check tests the wrong thing. It still returns a number. And a bank's risk limit rests on it.",
+   "lines": [
+    {
+     "text": "Get it backwards, and the safety check tests the wrong thing.",
+     "start": 0.0,
+     "duration": 3.067
+    },
+    {
+     "text": "It still returns a number.",
+     "start": 3.339,
+     "duration": 1.385
+    },
+    {
+     "text": "And a bank's risk limit rests on it.",
+     "start": 4.997,
+     "duration": 2.153
+    }
+   ]
+  },
+  {
+   "id": "c25",
+   "file": "c25.mp3",
+   "duration": 4.92,
+   "text": "The result on this task. Before the graph, it passed fifty-seven percent of its runs.",
+   "lines": [
+    {
+     "text": "The result on this task.",
+     "start": 0.0,
+     "duration": 1.317
+    },
+    {
+     "text": "Before the graph, it passed fifty-seven percent of its runs.",
+     "start": 1.589,
+     "duration": 3.296
+    }
+   ]
+  },
+  {
+   "id": "c26",
+   "file": "c26.mp3",
+   "duration": 1.92,
+   "text": "With the graph: one hundred percent.",
+   "lines": [
+    {
+     "text": "With the graph:",
+     "start": 0.0,
+     "duration": 0.649
+    },
+    {
+     "text": "one hundred percent.",
+     "start": 0.969,
+     "duration": 0.904
+    }
+   ]
+  },
+  {
+   "id": "c27",
+   "file": "c27.mp3",
+   "duration": 0.624,
+   "text": "Case closed.",
+   "lines": [
+    {
+     "text": "Case closed.",
+     "start": 0.0,
+     "duration": 0.59
+    }
+   ]
+  },
+  {
+   "id": "c28",
+   "file": "c28.mp3",
+   "duration": 2.76,
+   "text": "The graph doesn't answer the case. It briefs the agent.",
+   "lines": [
+    {
+     "text": "The graph doesn't answer the case.",
+     "start": 0.0,
+     "duration": 1.513
+    },
+    {
+     "text": "It briefs the agent.",
+     "start": 1.785,
+     "duration": 0.933
+    }
+   ]
+  },
+  {
+   "id": "c29",
+   "file": "c29.mp3",
+   "duration": 5.088,
+   "text": "Lamuir and Relate. Every number looks right. Take the demo for a test drive, and check for yourself.",
+   "lines": [
+    {
+     "text": "Lamuir and Relate.",
+     "start": 0.0,
+     "duration": 1.054
+    },
+    {
+     "text": "Every number looks right.",
+     "start": 1.326,
+     "duration": 1.0
+    },
+    {
+     "text": "Take the demo for a test drive, and check for yourself.",
+     "start": 2.597,
+     "duration": 2.446
+    }
+   ]
+  },
+  {
+   "id": "w20",
+   "file": "w20.mp3",
+   "duration": 6.432,
+   "text": "And when a check fails? Plan B is already on the board. That query just ran, live, in this browser tab.",
+   "lines": [
+    {
+     "text": "And when a check fails?",
+     "start": 0.0,
+     "duration": 1.273
+    },
+    {
+     "text": "Plan B is already on the board.",
+     "start": 1.513,
+     "duration": 1.681
+    },
+    {
+     "text": "That query just ran, live, in this browser tab.",
+     "start": 3.466,
+     "duration": 2.935
+    }
+   ]
+  },
+  {
+   "id": "w29",
+   "file": "w29.mp3",
+   "duration": 3.504,
+   "text": "Lamuir and Relate. Every number looks right. Now you can check.",
+   "lines": [
+    {
+     "text": "Lamuir and Relate.",
+     "start": 0.0,
+     "duration": 1.054
+    },
+    {
+     "text": "Every number looks right.",
+     "start": 1.326,
+     "duration": 1.0
+    },
+    {
+     "text": "Now you can check.",
+     "start": 2.597,
+     "duration": 0.881
+    }
+   ]
+  }
+ ]
 }

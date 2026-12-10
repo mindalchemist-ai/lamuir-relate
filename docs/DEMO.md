@@ -3,6 +3,14 @@
 An interactive detective story about Lamuir × Relate. An AI agent writes risk code that runs clean and is quietly
 wrong; Lamuir goes in briefed, because Relate turned its 216 knowledge cards into an evidence board.
 
+**The story in four sentences.** A bank's risk number is one number, and limits and capital rest on it. An AI agent
+can write the code for it, run without a single error, and still be wrong. Lamuir keeps what a specialist knows as a
+graph in Relate, so before it writes a line it gets a one-page briefing: for this task, that the safety check takes
+the chance of a breach (0.01) and not the confidence level (0.99). The film follows that one fact from the graph to
+the line of code it shaped, then shows the record on the task: 4 of 7 runs passed before the graph (57%), 6 of 6
+with it (100%). These are every run on record, not a controlled on/off test; agent versions before and with the
+graph differ in more than the graph.
+
 **What connects to what.** The graph lives in one Relate store (`relate-db 1.2.0`, Directory mode, no server):
 369 nodes and 126 relationships. The 216 knowledge cards are the 115 Method, 16 Concept and 85 APIRef nodes; the
 other 153 nodes are 39 Snippet, 27 Term, 86 Task and 1 Meta.
@@ -31,7 +39,10 @@ Relate parts need the local server above.
 
 ## Three ways in
 
-- **Play the case**: autoplay with narration and captions, 1:57. This is the cut for the submission video.
+- **Play the case**: autoplay with narration and captions. The interactive page has its own closing lines and its
+  live-query line ("That query just ran, live, in this browser tab").
+- **The video cut**: `index.html?cut=video` plays the narration of the submission video, 1:56: no browser lines,
+  and a closing call to action. `&url=<demo address>` puts the demo link on the end card.
 - **Investigate it yourself**: step with the arrow keys, click the suspects, click any card on the close-up board
   to read the real evidence, hover the 369 pins on the wide board, filter by node type.
 
@@ -42,7 +53,7 @@ Relate parts need the local server above.
 |---|---|
 | Space | play / pause |
 | ← → | previous / next beat |
-| V | browser voice narration on / off (for rehearsal) |
+| V | narration on / off |
 | C | captions on / off |
 | H | hide the controls (clean frame for recording) |
 | Home | back to the cover |
@@ -109,8 +120,13 @@ nothing is pre-baked. It is the same graph the agent reads, not the same store: 
 
 ## Voice
 
-Recorded narration plays by default: `voice/manifest.json` lists one mp3 per cue (ids `c00` to `c34`, matching
-`data/cues.json`), each clip starts on its cue, and the step holds until the clip ends. Add `?voice=0` for a silent
+All narration clips are fetched and decoded when the page loads and play through one Web Audio context, so the
+browser keeps a single audio output open for the whole film (a new `<audio>` element per cue glitched in Firefox).
+There is no browser text-to-speech fallback: without the clips the film plays silently with captions. `?audio=element`
+forces the plain `<audio>` path.
+
+Recorded narration plays by default: `voice/manifest.json` lists one mp3 per cue of the video cut (ids `c00` to `c29`, matching
+`data/cues.json`), plus `w20` and `w29`, the two lines only the interactive page speaks;, each clip starts on its cue, and the step holds until the clip ends. Add `?voice=0` for a silent
 run with captions. Browsers block sound until the first click, so press Play rather than relying on `?auto=1` unless
 the recorder allows autoplay.
 

@@ -684,3 +684,133 @@ body{font-variant-ligatures:none}
 .rung .k{font-size:17px}.rung .d{font-size:19px}
 .chip:last-child i{outline:1px solid #f4ecd8aa}
 .ar32 #closed-stamp{bottom:22px}
+
+/* ================= v18: stakes, and a record that shows every run ================= */
+/* crime scene lost one step: everything after the dots arrives one step earlier */
+#sc-crime.st-1 .memo-so{opacity:1;transition-delay:3.6s}
+#sc-crime.st-2 #crime-term{opacity:1;transform:rotate(1deg)}
+#sc-crime.st-2 .memo{transform:rotate(-1.4deg)}
+#sc-crime.st-3 #crime-stamp{opacity:1;transform:rotate(-9deg) scale(1)}
+#sc-crime.st-4 .punch{opacity:1;transform:none}
+.promise-row.good .promise-n{color:var(--green)}
+.clip{position:absolute;left:1040px;top:150px;width:800px;padding:34px 40px 30px;background:#f4ecd8;color:#1d1711;box-shadow:0 30px 80px #000c;transform:rotate(1.6deg) translateY(30px) scale(.96);opacity:0;transition:opacity .45s .7s,transform .5s .7s;z-index:20}
+#sc-crime.st-5 .clip{opacity:1;transform:rotate(1.6deg)}
+#sc-crime.st-5 #crime-term,#sc-crime.st-5 #crime-stamp{opacity:.25;transition:opacity .5s}
+.clip span{display:block;font-family:Elite,monospace;letter-spacing:.22em;font-size:20px;color:#a31f1b}
+.clip b{display:block;font-family:Playfair,serif;font-weight:900;font-size:44px;line-height:1.15;margin-top:12px}
+.clip em{display:block;font-family:Playfair,serif;font-style:normal;font-weight:900;font-size:150px;line-height:1;color:#b3261e;margin-top:18px;white-space:nowrap}
+.clip i{display:block;font-style:normal;font:600 32px Inter,sans-serif;margin-top:4px}
+.clip small{display:block;font:19px/1.45 Inter,sans-serif;color:#5b4a36;margin-top:20px;border-top:1px solid #0003;padding-top:14px}
+/* brief scene lost one step */
+#sc-brief.st-0 .seal{opacity:1;transform:scale(1) rotate(-12deg);transition-delay:.9s}
+#sc-brief.st-0 .brief-when{opacity:1}
+#sc-brief.st-1 .brief-when{opacity:0}
+#sc-brief.st-1 #codepanel{opacity:1;transform:rotate(.6deg)}
+#sc-brief.st-2 .prints{opacity:1;transform:none}
+/* the record */
+.v-grid{grid-template-columns:1fr 1fr;gap:40px;padding:0 20px;margin-top:34px}
+.v-cell{min-height:392px;padding:26px 30px}
+.v-rows{margin:26px 0 18px}
+.v-rows>div{display:flex;align-items:center;gap:18px;margin-top:16px}
+.v-rows label{width:190px;font:600 23px Inter,sans-serif;color:#3b352c}
+.v-dotrow{display:inline-flex;gap:9px}
+.v-dotrow i{width:27px;height:27px;border-radius:50%;background:#cfc7b6;border:2px solid #b0a794}
+.v-dotrow i.p{background:var(--green);border-color:var(--green)}
+.v-dotrow i.new{box-shadow:0 0 0 4px #17804955}
+.v-rows b{font-family:Playfair,serif;font-weight:900;font-size:76px;line-height:1;margin-left:8px}
+.v-rows b.was{color:#a39a8b}.v-rows b.now{color:var(--green)}
+.v-note{font:19px/1.45 Inter,sans-serif;color:#5b4a36;margin-top:12px}
+.v-runs{margin-top:26px}
+.v-runs>div{display:flex;align-items:center;gap:22px;margin-top:20px}
+.v-ticks{display:inline-flex;gap:8px;width:370px}
+.v-ticks i{width:44px;height:52px;border-radius:6px;display:flex;align-items:center;justify-content:center;font:800 30px Inter,sans-serif;font-style:normal;color:#fff;background:var(--green)}
+.v-ticks i.f{background:#b3261e}
+.v-runs label{font:500 25px Inter,sans-serif;color:#3b352c;white-space:nowrap}
+.v-runs label b{font-family:Playfair,serif;font-weight:900;font-size:46px;color:#8f8676;margin-right:8px}
+.v-runs .since label b{color:var(--green)}
+.v-runs small{display:block;font:19px Inter,sans-serif;color:#7a6a55;margin-top:2px}
+.v-foot{font-size:19px;line-height:1.5;margin-top:22px}
+.ar32 #sc-verdict .verdict{top:170px;height:700px}
+.clip em{font-size:124px}
+.clip{width:820px}
+.v-ticks{width:auto;gap:6px}.v-ticks i{width:38px;height:46px;font-size:26px}
+.v-runs>div{gap:18px}.v-runs label{font-size:22px}.v-runs label b{font-size:40px}.v-runs small{font-size:18px}
+#sc-verdict.st-0:not(.st-1) #v1,#sc-verdict.st-1:not(.st-2) #v2{transform:scale(1.02)}
+.memo{height:auto!important;padding-bottom:34px}
+
+/* v18: the crime scene is five steps; "It returns a number." is on screen, the stakes are spoken */
+#sc-crime.st-3 .punch{opacity:1;transform:none;transition-delay:.9s}
+#sc-crime.st-4 .clip{opacity:1;transform:rotate(1.6deg)}
+#sc-crime.st-4 #crime-term,#sc-crime.st-4 #crime-stamp{opacity:.25;transition:opacity .5s}
+
+/* ================= v19: plain words, one traced example, video and web cuts ================= */
+.cut-video .web-only{display:none!important}
+html:not(.cut-video) .video-only{display:none!important}
+/* crime: no model comparison, just the question and what rides on it */
+.promise{display:none}
+.memo-so{font-size:34px!important;line-height:1.3;margin-top:34px}
+#sc-crime.st-1 .memo-so{transition-delay:1.2s}
+#crime-stamp b{font-size:92px;letter-spacing:.04em}
+#crime-stamp span{font-size:19px;letter-spacing:.12em}
+/* briefing */
+.seal{display:none}
+#sc-brief.focus .brief-body>*:not(.hero),#sc-brief.focus .code-lines .cl:not(.hero){opacity:.32;transition:opacity .5s}
+#sc-brief.focus .hero{box-shadow:0 0 0 4px #ffd94d,0 10px 30px #0008;position:relative;z-index:3;transition:box-shadow .4s}
+.code-lines .cl.hero{font-size:21px}
+.rung{opacity:0}
+.rung .n{white-space:nowrap}
+.rung.mono .n{font-family:JBMono,monospace;font-weight:700;font-size:40px;line-height:1.3}
+.rung.bad{background:#fbe3df}.rung.bad .n{color:#b3261e}
+.rung.stake{background:#1d1711!important;color:#f4ecd8}.rung.stake .k{color:#ffd94d}.rung.stake .d{color:#e9dfc8}.rung.stake .n{color:#ffd94d}
+.rung:last-child{background:#1d1711}
+.rung .k{font-size:17px}.rung .d{font-size:20px;line-height:1.3}
+/* the record: one task, two rates */
+.v-grid{grid-template-columns:1fr 1fr;gap:44px;padding:0 60px;margin-top:30px}
+.v-cell{min-height:400px;padding:28px 34px;text-align:center}
+.v-lab{font-size:24px;letter-spacing:.2em}
+.v-rate{font-family:Playfair,serif;font-weight:900;font-size:190px;line-height:1.05;margin:14px 0 10px}
+.v-rate.was{color:#a39a8b}.v-rate.now{color:var(--green)}
+.v-runline{display:flex;flex-direction:column;align-items:center;gap:12px}
+.v-runline label{font:600 27px Inter,sans-serif;color:#3b352c}
+.v-ticks{width:auto;gap:7px}.v-ticks i{width:42px;height:48px;font-size:27px}
+.v-foot{font-family:Inter,sans-serif;font-size:21px;line-height:1.5;margin-top:22px}
+.ar32 #sc-verdict .verdict{top:150px;height:740px}
+/* end card */
+.close-cta{font:600 34px Inter,sans-serif;color:#fff7e6;margin-top:30px;opacity:0;transition:opacity .8s .5s}
+.close-cta b{color:#ffd94d;font-weight:700}
+#sc-close.st-1 .close-cta{opacity:1}
+.cut-video .close-run{font-size:22px;margin-top:16px;opacity:.85}.cut-video .close-run code{font-size:20px}
+.v-cell{min-height:330px;padding:22px 30px}
+.v-rate{font-size:168px}
+.ar32 #sc-verdict .verdict{top:140px;height:650px}
+#sc-brief.focus .brief-body .hero{transform:scale(1.06);transform-origin:left center}
+.code-lines .cl.hero{font-size:22px}
+.brief{height:660px}
+
+/* ---- v19b: fresh-eyes critic pass ---- */
+.cover-foot{font-size:23px;opacity:.9}
+.clip small{font-size:22px;line-height:1.4}
+.close-cta{font-size:42px;margin-top:34px}
+.cut-video .close-run{font-size:25px;margin-top:20px;opacity:.9}.cut-video .close-run code{font-size:23px}
+.badge-bot{font-size:16px;line-height:1.25}
+#ladder .rung .d,#ladder .rung p{font-size:21px}
+
+/* ---- v19.1: second fresh-eyes pass ---- */
+.why-graph{position:absolute;left:620px;top:112px;width:1230px;background:#14110dee;border:1px solid #ffd94d55;border-radius:10px;padding:18px 26px 20px;box-shadow:0 18px 40px #000c;opacity:0;transform:translateY(-14px);transition:opacity .5s,transform .5s;z-index:30;pointer-events:none}
+#sc-trail.st-3 .why-graph{opacity:1;transform:none}
+#sc-trail.st-5 .why-graph{opacity:0}
+.wg-row{display:flex;align-items:baseline;gap:22px;font:500 30px/1.3 Inter,sans-serif;color:#b9ad94}
+.wg-row+.wg-row{margin-top:12px;padding-top:12px;border-top:1px solid #fff2}
+.wg-row.on{color:#fff7e6}
+.wg-k{flex:none;width:130px;font:700 21px JBMono,monospace;letter-spacing:.14em;color:#9a8f78}
+.wg-row.on .wg-k{color:#ffd94d}
+.wg-v b{color:#ffd94d;font-weight:700}
+.wg-v i{font:600 21px JBMono,monospace;font-style:normal;color:#9ff0b8;margin-left:18px;white-space:nowrap}
+.trail-note small{font-size:25px;font-weight:700}
+.brief-when span{font-size:30px;color:#e9dfc8}.brief-when span b{color:#ffd94d;font-style:normal}
+.close-tag{font-size:84px;line-height:1.12;text-align:center}
+#sc-close .close-vision{display:none}
+.wg-row{font-size:27px}.wg-v b{white-space:nowrap}
+.trail-note small{font-size:23px}
+.why-graph{left:560px;width:1296px}.wg-row{font-size:26px}.wg-row:first-child .wg-v b{color:#fff7e6}
+.why-graph{background:#14110d}

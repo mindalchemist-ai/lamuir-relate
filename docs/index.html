@@ -54,17 +54,29 @@
           <span class="dots" id="dots-delivered"></span>
           <span class="promise-n">25</span>
         </div>
-        <div class="promise-src">S&amp;P 500 · 1,006 trading days · 99% bell-curve limit · measured in Lamuir's own run</div>
+        <div class="promise-row good">
+          <span class="promise-lab">GARCH-EVT <b>got</b></span>
+          <span class="dots" id="dots-evt"></span>
+          <span class="promise-n">12</span>
+        </div>
+        <div class="promise-src">S&amp;P 500 · 1,006 trading days · 99% limits · both measured in Lamuir's own run</div>
       </div>
-      <p class="memo-so">So the pros use a sharper method — <b>GARCH-EVT</b>.<br>More moving parts. Every one of them a trap.</p>
+      <p class="memo-so">Get it too low, and the bank is exposed<br>without knowing it.</p>
     </div>
 
     <div class="terminal" id="crime-term">
-      <div class="term-bar"><i></i><i></i><i></i><span>agent run — evt-pot-var — a run before routing</span></div>
+      <div class="term-bar"><i></i><i></i><i></i><span>AI agent — the S&amp;P 500 risk task — before the graph</span></div>
       <pre id="term-body"></pre>
     </div>
 
-    <div class="stamp red" id="crime-stamp">BASELINE RUN<b>5 / 6</b><span>HIDDEN TESTS</span></div>
+    <div class="stamp red" id="crime-stamp">RAN CLEAN<b>WRONG</b><span>FAILED THE BENCHMARK’S TESTS</span></div>
+    <div class="clip" id="crime-clip">
+      <span>ON THE RECORD · 2012</span>
+      <b>A spreadsheet error understated one bank's risk number.</b>
+      <em>$6.2 billion</em>
+      <i>lost on the trades behind it</i>
+      <small>JPMorgan Chase, the "London Whale". A formula divided by a sum instead of an average and lowered the reported risk (VaR).<br>Source: JPMorgan Chase Management Task Force report, January 2013.</small>
+    </div>
     <div class="punch" id="crime-punch">In finance, wrong code doesn't crash.<br><em>It returns a number.</em></div>
   </section>
 
@@ -96,7 +108,7 @@
       <div class="badge-shield">
         <div class="badge-top">QUANT · CODING · AGENT</div>
         <div class="badge-name">LAMUIR</div>
-        <div class="badge-bot">3rd of 61 · Agenthon 2026<br>tied on the top score</div>
+        <div class="badge-bot">3rd of 61 teams · Agenthon,<br>an AI agent competition<br>tied on the top score</div>
       </div>
     </div>
     <div class="pile-copy" id="pile-copy">
@@ -122,8 +134,8 @@
     <div class="board-stats" id="board-stats">
       <div class="stat"><b id="cnt-nodes">0</b><span>nodes</span></div>
       <div class="stat"><b id="cnt-edges">0</b><span>relationships</span></div>
-      <div class="stat small"><b>0</b><span>servers · Directory mode<br>on the host, before the sandboxed agent starts</span></div>
-      <div class="stat small"><b>17</b><span>methods wired so far<br>the rest are ready for string</span></div>
+      <div class="stat small"><b>0</b><span>servers to run<br>the graph lives on local disk</span></div>
+      <div class="stat small"><b>115</b><span>quant methods<br>on the board</span></div>
     </div>
     <div class="legend" id="wide-legend"></div>
     <div class="legend rels" id="wide-rels"><span class="rchip"><b>71</b> :REQUIRES</span><span class="rchip"><b>27</b> :TAGGED</span><span class="rchip"><b>11</b> :REQUIRES_PARAMETER</span><span class="rchip"><b>7</b> :IMPLEMENTED_BY</span><span class="rchip"><b>3</b> :VALIDATED_BY</span><span class="rchip"><b>6</b> :ON_FAIL</span><span class="rchip"><b>1</b> :REPLACES</span></div>
@@ -151,6 +163,10 @@
     </div>
     <div class="cork-frame outer"></div>
     <div class="chapter-tag">EXHIBIT D · FOLLOW THE STRING</div>
+    <div class="why-graph" id="why-graph">
+      <div class="wg-row"><span class="wg-k">SEARCH</span><span class="wg-v">matches words. “Kupiec” appears in <b>5 of the 115</b> method playbooks. Which one?</span></div>
+      <div class="wg-row on"><span class="wg-k">GRAPH</span><span class="wg-v">has one link. <b>Kupiec</b> → <b>VaR coverage tests</b> → needs <b>alpha = 0.01</b><i>2 hops · 1 query</i></span></div>
+    </div>
     <div class="qstrip" id="qstrip">
       <div class="q-edge" id="q-edge"></div>
       <div class="q-human" id="q-human"></div>
@@ -158,7 +174,7 @@
       <div class="q-rows" id="q-rows"></div>
     </div>
     <div class="paper live-panel" id="live-panel">
-      <div class="live-chip"><i></i>SAME GRAPH · LIVE IN THIS BROWSER TAB · RELATE WASM</div>
+      <div class="live-chip"><i></i><span class="web-only">SAME GRAPH · LIVE IN THIS BROWSER TAB · RELATE WASM</span><span class="video-only">THE SAME QUERY, RUN LIVE · RELATE IN A BROWSER, NO SERVER</span></div>
       <div class="live-wait"><i></i>Loading Relate (WebAssembly) and the graph…</div>
       <div class="live-slow">Relate is still loading on this connection. Until it is ready, these are the recorded rows of the same query:
         <table><tr><th>check</th><th>if it reports</th><th>go to</th></tr>
@@ -178,20 +194,20 @@
   <!-- ============ 6 · THE BRIEF ============ -->
   <section class="scene desk" id="sc-brief">
     <div class="lamp"></div>
-    <div class="chapter-tag">EXHIBIT E · THE CASE BRIEF</div>
+    <div class="chapter-tag">EXHIBIT E · THE BRIEFING</div>
     <div class="paper brief" id="brief">
-      <div class="brief-head">CASE BRIEF <span>method package · from the graph</span></div>
+      <div class="brief-head">BRIEFING <span>from the graph · before any code is written</span></div>
       <div class="brief-body" id="brief-body"></div>
       <div class="seal" id="seal"><div>SEALED</div><small>a29cca64e421fddc</small></div>
     </div>
-    <div class="brief-when" id="brief-when">Handed over <b>before</b> the agent writes a single line.<br><span>19 Cypher queries · sealed with a fingerprint of exactly what the graph said</span></div>
+    <div class="brief-when" id="brief-when">Handed over <b>before</b> the agent writes a single line.<br><span>assembled by <b>19 Cypher queries</b> on this task</span></div>
     <div class="codepanel" id="codepanel">
-      <div class="term-bar"><i></i><i></i><i></i><span>lamuir — evt-pot-var — the routed run</span></div>
+      <div class="term-bar"><i></i><i></i><i></i><span>lamuir — the code it wrote for this task</span></div>
       <div class="code-lines" id="code-lines"></div>
     </div>
     <svg id="brief-strings" viewBox="0 0 1920 1080"></svg>
     <div class="prints" id="prints">
-      <div class="prints-title">EVERY CLUE LEAVES FINGERPRINTS</div>
+      <div class="prints-title">ONE LINE OF CODE, TRACED</div>
       <div class="ladder" id="ladder"></div>
     </div>
   </section>
@@ -201,27 +217,20 @@
     <div class="lamp"></div>
     <div class="chapter-tag">THE VERDICT</div>
     <div class="paper verdict">
-      <div class="v-head">The verdict: <em>before and after routing.</em></div>
+      <div class="v-head">The record <em>on this task.</em></div>
       <div class="v-grid">
         <div class="v-cell" id="v1">
-          <div class="v-lab">THE 12 ROUTED TASKS</div>
-          <div class="v-big"><span class="was">4</span><i>→</i><span class="now">7</span><small>solved</small></div>
-          <div class="v-sub"><b>3 fixed. None lost.</b><br>The tasks the graph briefs.</div>
+          <div class="v-lab">BEFORE THE GRAPH</div>
+          <div class="v-rate was">57%</div>
+          <div class="v-runline"><span class="v-ticks"><i class="p">✓</i><i class="f">✗</i><i class="f">✗</i><i class="p">✓</i><i class="p">✓</i><i class="p">✓</i><i class="f">✗</i></span><label>4 of 7 runs passed</label></div>
         </div>
         <div class="v-cell" id="v2">
-          <div class="v-lab">THE SHOWCASE TASK · BENCHMARK RUNS PASSED</div>
-          <div class="v-pair"><div><span class="was">4 of 7</span><small>before routing</small></div><div><span class="now">6 of 6</span><small>after routing</small></div></div>
-        </div>
-        <div class="v-cell" id="v3">
-          <div class="v-lab">WHY THE METHOD MATTERS<br>BAD DAYS IN 1,006 · ONE RUN</div>
-          <div class="v-dots">
-            <div><span class="dots" id="vd-promised"></span><label>target · 10</label></div>
-            <div class="bad"><span class="dots" id="vd-normal"></span><label>textbook model · 25</label></div>
-            <div class="good"><span class="dots" id="vd-lamuir"></span><label>the tail model, coded right · 12</label></div>
-          </div>
+          <div class="v-lab">WITH THE GRAPH</div>
+          <div class="v-rate now">100%</div>
+          <div class="v-runline"><span class="v-ticks"><i class="p">✓</i><i class="p">✓</i><i class="p">✓</i><i class="p">✓</i><i class="p">✓</i><i class="p">✓</i></span><label>6 of 6 runs passed</label></div>
         </div>
       </div>
-      <div class="v-foot">QF-Bench hidden tests · 12 routed tasks: two agent versions, one benchmark run each<br>showcase task: every benchmark run we have · all 86 tasks: 57 → 58 (74 are not routed yet)</div>
+      <div class="v-foot">Every run on record of this task, graded by the benchmark's own tests.<br>Before: 7 agent builds, one run each. With the graph: 3 builds, 6 runs.</div>
     </div>
     <div class="stamp green" id="closed-stamp">CASE<b>CLOSED</b></div>
   </section>
@@ -231,16 +240,17 @@
     <div class="cork full dim"><div class="cork-frame"></div></div>
     <svg id="close-strings" viewBox="0 0 1920 1080"></svg>
     <div class="close-inner">
-      <div class="close-tag">Models guess. <em>Graphs know.</em></div>
+      <div class="close-tag">The graph doesn’t answer the case.<br><em>It briefs the agent.</em></div>
       <div class="pillars">
         <div class="pillar"><b>Knows the method</b><span>The right playbook, pulled in by the task's own words.</span></div>
         <div class="pillar"><b>Asks the right questions</b><span>Names every convention that can silently flip the answer.</span></div>
-        <div class="pillar"><b>Proves what it used</b><span>Sealed briefs. Fingerprints on every clue.</span></div>
+        <div class="pillar"><b>Proves what it used</b><span>Every briefing is saved with the run, so you can see what the agent was told.</span></div>
       </div>
       <div class="close-vision">The graph doesn’t answer the case. <b>It briefs the agent.</b></div>
       <div class="close-brand">LAMUIR <i>×</i> RELATE</div>
       <div class="close-sub">Give your agent an evidence board.</div>
       <div class="close-for">For quant and risk teams whose agents write the numbers they report.</div>
+      <div class="close-cta video-only">▶ Take it for a test drive: <b id="demo-url">demo link in the description</b></div>
       <div class="close-run">Check every number yourself:&nbsp; <code>pip install -r requirements.txt</code> &nbsp;·&nbsp; <code>python3 demo/briefing.py</code></div>
       <div class="cover-cta explore-only-flex">
         <button class="btn primary" data-act="replay">↺&nbsp; Replay the case</button>

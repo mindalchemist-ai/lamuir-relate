@@ -19,193 +19,193 @@ The textbook model allowed for ten bad days.
 The market delivered twenty-five.
 
 6
-00:00:10,853 --> 00:00:13,123
-So the pros use a sharper method.
-
-7
-00:00:13,153 --> 00:00:15,019
+00:00:10,853 --> 00:00:12,719
 An AI agent writes the code.
 
-8
-00:00:15,091 --> 00:00:16,523
+7
+00:00:12,791 --> 00:00:14,223
 It runs clean.
 
-9
-00:00:16,553 --> 00:00:18,118
+8
+00:00:14,253 --> 00:00:15,818
 One hidden test fails.
 
+9
+00:00:15,853 --> 00:00:19,994
+In twenty twelve, a spreadsheet error understated one bank's risk.
+
 10
-00:00:18,153 --> 00:00:20,340
-In finance, wrong code doesn't crash.
+00:00:20,066 --> 00:00:23,217
+The trades behind it lost six billion dollars.
 
 11
-00:00:20,412 --> 00:00:21,605
-It returns a number.
-
-12
-00:00:21,753 --> 00:00:23,180
+00:00:23,320 --> 00:00:24,747
 Four traps in one task.
 
-13
-00:00:23,252 --> 00:00:24,469
+12
+00:00:24,819 --> 00:00:26,036
 Which line is lying?
 
-14
-00:00:25,720 --> 00:00:26,793
+13
+00:00:27,253 --> 00:00:28,326
 Trick question.
 
-15
-00:00:26,823 --> 00:00:27,932
+14
+00:00:28,356 --> 00:00:29,465
 All four can.
 
-16
-00:00:27,962 --> 00:00:29,287
+15
+00:00:29,495 --> 00:00:30,820
 Each one runs.
 
-17
-00:00:29,359 --> 00:00:31,023
+16
+00:00:30,892 --> 00:00:32,566
 Each one bends the answer.
 
-18
-00:00:31,053 --> 00:00:33,102
+17
+00:00:32,620 --> 00:00:34,669
 And nothing tells the model it's wrong.
 
-19
-00:00:33,153 --> 00:00:36,936
+18
+00:00:34,720 --> 00:00:38,503
 Enter Lamuir, a coding agent for quant and risk teams:
 
-20
-00:00:36,966 --> 00:00:40,223
+19
+00:00:38,533 --> 00:00:41,790
 third of sixty-one at Agenthon, same score as first.
 
-21
-00:00:40,253 --> 00:00:43,761
+20
+00:00:41,820 --> 00:00:45,328
 Two hundred sixteen knowledge cards, and nothing connecting them.
 
-22
-00:00:44,153 --> 00:00:48,345
+21
+00:00:45,720 --> 00:00:49,912
 So we gave it an evidence board: Relate, Neo4j's embedded graph.
 
-23
-00:00:48,417 --> 00:00:49,323
+22
+00:00:49,984 --> 00:00:50,890
 No server.
 
-24
-00:00:49,353 --> 00:00:50,719
+23
+00:00:50,920 --> 00:00:52,286
 Every card pinned.
 
-25
-00:00:50,791 --> 00:00:55,482
+24
+00:00:52,358 --> 00:00:57,023
 Then string: requires, implemented by, validated by, on fail.
 
-26
-00:00:55,520 --> 00:00:58,795
+25
+00:00:57,053 --> 00:01:00,328
 Now every relationship is one Cypher query away.
 
-27
-00:01:00,520 --> 00:01:01,923
-A new case comes in.
-
-28
-00:01:01,953 --> 00:01:04,025
+26
+00:01:02,053 --> 00:01:04,125
 Words in the task tip off the methods.
 
-29
-00:01:04,353 --> 00:01:06,493
+27
+00:01:04,453 --> 00:01:06,593
 Each method names what it needs.
 
+28
+00:01:06,953 --> 00:01:08,718
+The config says point nine nine.
+
+29
+00:01:08,790 --> 00:01:11,040
+The function wants point zero one.
+
 30
-00:01:07,353 --> 00:01:09,011
-Then an expert's questions.
-
-31
-00:01:09,083 --> 00:01:11,649
-Strictly above, or at-or-above?
-
-32
-00:01:11,853 --> 00:01:13,681
+00:01:11,120 --> 00:01:12,948
 Search finds what sounds alike.
 
-33
-00:01:13,753 --> 00:01:16,179
+31
+00:01:13,020 --> 00:01:15,423
 The graph follows what the method requires.
 
-34
-00:01:16,220 --> 00:01:17,606
+32
+00:01:15,453 --> 00:01:16,839
 A tested function.
 
-35
-00:01:17,646 --> 00:01:19,127
+33
+00:01:16,879 --> 00:01:18,360
 And a test to check it.
 
-36
-00:01:19,520 --> 00:01:20,993
+34
+00:01:18,753 --> 00:01:20,226
 And when a check fails?
 
-37
-00:01:21,033 --> 00:01:22,914
+35
+00:01:20,266 --> 00:01:22,147
 Plan B is already on the board.
 
-38
-00:01:22,986 --> 00:01:26,121
+36
+00:01:22,219 --> 00:01:25,354
 That query just ran, live, in this browser tab.
 
-39
-00:01:26,920 --> 00:01:29,145
+37
+00:01:26,153 --> 00:01:28,378
 All of it sealed into one case brief
 
-40
-00:01:29,220 --> 00:01:31,220
-Every hop is a query you can read.
-
-41
-00:01:31,420 --> 00:01:33,525
+38
+00:01:28,453 --> 00:01:30,558
 Now the code follows the clues.
 
+39
+00:01:30,653 --> 00:01:32,125
+Eleven nodes returned.
+
+40
+00:01:32,155 --> 00:01:33,146
+Nine in the brief.
+
+41
+00:01:33,176 --> 00:01:35,746
+Over four thousand calls logged.
+
 42
-00:01:33,620 --> 00:01:37,331
-And every clue leaves fingerprints, from graph to grader.
+00:01:35,786 --> 00:01:37,251
+Six of six tests.
 
 43
-00:01:38,353 --> 00:01:40,510
-The verdict: twelve routed cases.
+00:01:37,353 --> 00:01:40,810
+On the twelve tasks the graph briefs, the baseline solved four.
 
 44
-00:01:40,582 --> 00:01:42,288
-Four solved becomes seven.
+00:01:40,882 --> 00:01:42,681
+The submitted build solves seven.
 
 45
-00:01:42,328 --> 00:01:43,122
-None lost.
-
-46
-00:01:43,253 --> 00:01:44,315
+00:01:42,820 --> 00:01:44,392
 And this case?
 
+46
+00:01:44,422 --> 00:01:47,389
+Every run on record: four of seven passed before routing.
+
 47
-00:01:44,345 --> 00:01:46,369
-Four passes in seven runs before.
+00:01:47,461 --> 00:01:49,228
+All six passed after.
 
 48
-00:01:46,441 --> 00:01:47,760
-Six for six since.
-
-49
-00:01:47,853 --> 00:01:48,643
+00:01:49,353 --> 00:01:50,143
 Case closed.
 
-50
-00:01:49,253 --> 00:01:50,966
+49
+00:01:50,753 --> 00:01:52,466
 The graph doesn't answer the case.
 
-51
-00:01:51,038 --> 00:01:52,171
+50
+00:01:52,538 --> 00:01:53,671
 It briefs the agent.
 
-52
-00:01:52,453 --> 00:01:53,707
+51
+00:01:53,953 --> 00:01:55,207
 Lamuir and Relate.
 
+52
+00:01:55,279 --> 00:01:56,479
+Every number looks right.
+
 53
-00:01:53,779 --> 00:01:55,506
-Give your agent an evidence board.
+00:01:56,550 --> 00:01:57,631
+Now you can check.
