@@ -311,8 +311,6 @@ debt amounts out of SEC 8-K filings (`sec-8k-event-alpha`).
 **Routed through the graph: 6 runs, 6 passes.** Its baseline run passed 5 of 6 hidden tests; the routed run passed
 6 of 6.
 
-Across all 86 benchmark tasks the submission run scores 58, against 57 for the baseline run.
-
 QuantitativeFinance-Bench, each task graded by its own hidden tests; NVIDIA Nemotron 3 Super 120B on Nebius Token
 Factory throughout. Sources: [docs/EVIDENCE.md](docs/EVIDENCE.md).
 

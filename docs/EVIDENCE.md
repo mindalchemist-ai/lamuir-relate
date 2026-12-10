@@ -39,7 +39,6 @@ store. Commands run from the repository root after `pip install -r requirements.
 | 12 tasks routed through the graph in the submission run | `evidence/results-by-task.csv`, `graph_route_v20114 = accepted` (from `route_state` in `docs/trace/data/graph.json`) |
 | On those 12 tasks: 4 passes in the baseline run, 7 in the routed run; 3 fixed, none lost | `evidence/results-by-task.csv`, rows with `accepted`: fixed `dcc-garch-portfolio-var`, `evt-pot-var`, `sec-8k-event-alpha` |
 | 74 of the 86 tasks are not routed yet (no package accepted) | `evidence/results-by-task.csv`, `graph_route_v20114 = no package` (86 − 12) |
-| All 86 tasks: 57 in the baseline run, 58 in the submission run | `evidence/results-by-task.csv` (column counts); `bench/runs/full-v20114-20261208/*/result.json` |
 | Same model throughout | `model` in every `result.json`; `bench/freeze-v20114.json` |
 
 ## How the evidence files were made
