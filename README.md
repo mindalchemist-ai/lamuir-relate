@@ -40,7 +40,7 @@ outputs, graded by hidden tests.
 
 For this hackathon we gave it a memory that reasons like an expert. Every one of Lamuir's 216 knowledge cards is now a
 node in an embedded **Relate** graph, and the methods it relies on most are wired into the dependencies an expert
-would follow. On every task, a router reads the task, finds the phrases that matter, runs Cypher against the graph,
+would follow. On every task, Lamuir reads the task, finds the phrases that matter, runs Cypher against the graph,
 and hands the agent a **briefing** before the model starts.
 
 ## 2. Use case
@@ -57,9 +57,9 @@ call and its input contract, the check to run, and the next step when the check 
 
 **What it delivers.**
 
-- **Twelve benchmark tasks are routed through the graph. Passes went from 4 to 7. Three fixed, none lost.**
+- **The graph briefs the agent on twelve benchmark tasks. Before the graph the agent passed 4 of them; with it, 7. Three fixed, none lost.**
 - **The showcase task** (extreme-loss risk on the S&P 500, "how bad can a bad day get?") passed 4 of 7 benchmark
-  runs before graph routing. **Routed through the graph: 6 runs, 6 passes.**
+  runs before the graph. **With the graph: 6 runs, 6 passes.**
 - On that task the agent called the tested functions the graph pointed it to **4,036 times**, with no error.
 - The whole briefing, **19 Cypher queries, takes a few milliseconds** on a laptop: no server, no network hop.
 
@@ -75,9 +75,8 @@ Every figure is mapped to a file or a query in [docs/EVIDENCE.md](docs/EVIDENCE.
 | Extreme-value method (EVT, GPD) | model only the worst days, the tail, instead of all days |
 | GARCH | a model of how jumpy the market is, day by day |
 | Knowledge card | one page of Lamuir's expert notes: a method, a convention, or library documentation |
-| Method package | a method the graph can brief end to end: decisions, tested function, check, fallback |
 | QF-Bench | QuantitativeFinance-Bench, 86 finance coding tasks, each graded by hidden tests the agent never sees |
-| Baseline / submission run | one full benchmark run of the agent before graph routing (v20102) and of the submitted version (v20114) |
+| Before / with the graph | one full benchmark run of the last agent version before the graph (v20102), and of the submitted version (v20114) |
 
 </details>
 
@@ -85,18 +84,18 @@ Every figure is mapped to a file or a query in [docs/EVIDENCE.md](docs/EVIDENCE.
 
 **Mode: Directory** (embedded, no server). Store: `store/router-v20114.db/`.
 
-**Why this mode:** Directory mode gives the agent a persistent graph that ships inside the repo and runs embedded with no server: the router opens store/router-v20114.db/ read-only and briefs the agent with Cypher before the sandboxed model starts. Because the store is plain files in git, a hash chain pins it to the exact knowledge the agent ships with, and judges inspect the very graph the agent used.
+**Why this mode:** Directory mode gives the agent a persistent graph that ships inside the repo and runs embedded with no server: Lamuir opens store/router-v20114.db/ read-only and briefs the agent with Cypher before the sandboxed model starts. Because the store is plain files in git, a hash chain pins it to the exact knowledge the agent ships with, and judges inspect the very graph the agent used.
 
-Embedded is not a convenience here, it is the design: the router runs on the host before a sandboxed agent starts,
+Embedded is not a convenience here, it is the design: the graph is queried on the host before a sandboxed agent starts,
 there is no server to deploy, and the committed directory is the exact graph the agent used.
 
-![Follow the string: one real route through the graph](docs/img/trail.jpg)
+![Follow the string: one real path through the graph](docs/img/trail.jpg)
 
 ### What the graph models: how an expert works, not what documents are about
 
 **369 nodes, 126 relationships.** All 216 knowledge cards are already nodes; 17 methods are wired with
-relationships, five of them heading executable method packages, and the rest are ready to be wired next. The 86
-`Task` nodes hold a hash of each benchmark task, so a route can be tied to the exact statement it read; tasks reach
+relationships, five of them briefed end to end (decisions, tested function, check, fallback), and the rest are ready to be wired next. The 86
+`Task` nodes hold a hash of each benchmark task, so a briefing can be tied to the exact statement it read; tasks reach
 the graph through the `Term`s their text contains, matched at run time.
 
 ```mermaid
@@ -155,7 +154,7 @@ greater than."*) and, for `alpha`, reads the value from the task's parameter fil
 
 - **The embedded Python library** `relate-db`: `relate.connect("store/router-v20114.db", read_only=True)`.
 - **Cypher with parameters and variable-length paths** (`REQUIRES*1..2`): 19 Cypher queries brief the agent on the
-  showcase task, each logged with its parameters and row count in the route record.
+  showcase task, each recorded with its parameters and row count.
 - **A second store for run evidence**: `lamuir_router.runs` records what a run `RETRIEVED`, `PREPARED`, `INJECTED`
   and `EXECUTED` as its own Relate graph, built from the run folders, so "the graph knew", "the model was told" and
   "the model used it" are three separate facts. The submission run's evidence ships as its export,
@@ -165,7 +164,7 @@ greater than."*) and, for `alpha`, reads the value from the task's parameter fil
   and its Cypher explorer compute every row in the tab, with no server (`docs/relate-explorer/`). The trace viewer
   (`docs/trace/`, `make viz`) does too, loading the same graph's methods, concepts, library docs, functions and
   checks with the submission run's evidence, and draws only what Cypher returns.
-- **A hash chain**: the store's `Meta` node holds the hash of every knowledge file. The router refuses a stale store,
+- **A hash chain**: the store's `Meta` node holds the hash of every knowledge file. Lamuir refuses a stale store,
   and inside the sandbox the agent re-checks the hashes before it accepts a briefing.
 
 ## 4. Setup and run
@@ -213,9 +212,9 @@ Check: problems = check_backtest(res, v)
 ...
 ```
 
-The script replays the exact queries the router ran in the benchmark, live against the committed store, and checks
+The script replays the exact queries Lamuir ran in the benchmark, live against the committed store, and checks
 that every row count matches the record. `--full` prints the whole briefing; `--task sec-8k-event-alpha` replays
-another routed task.
+another task the graph briefs.
 
 ### b. Ask the graph yourself
 
@@ -289,12 +288,12 @@ More in [bench/README.md](bench/README.md).
 | Path | What it is |
 |---|---|
 | `store/router-v20114.db/` | the Relate store (Directory mode), committed: 369 nodes, 126 relationships |
-| `eval/router/routes/*.json` | the recorded route of each of the 86 tasks: phrases, Cypher, rows, briefing, hashes |
+| `eval/router/routes/*.json` | the recorded graph lookup for each of the 86 tasks: phrases, Cypher, rows, briefing, hashes |
 | `docs/trace/data/graph.json` | export of the same graph plus the submission run's evidence (retrieved, injected, executed) |
 | `bench/runs/*/*/result.json` | hidden-test score of each task in the cited runs |
 | `evidence/` | per-task results and the showcase task's run history, mapped in [docs/EVIDENCE.md](docs/EVIDENCE.md) |
-| `bench/versions/v20114/` | the agent: solver, model loop, 216 knowledge cards, method packages, tested functions |
-| `lamuir_router/` | builds the store from the agent's knowledge, routes a task, records runs, exports the viewer data |
+| `bench/versions/v20114/` | the agent: solver, model loop, 216 knowledge cards, the five end-to-end methods, tested functions |
+| `lamuir_router/` | builds the store from the agent's knowledge, briefs a task, records runs, exports the viewer data |
 | `docs/` | the story demo (GitHub Pages root), its live Relate WASM module (`docs/relate-explorer/`), the trace viewer (`docs/trace/`), design notes |
 
 ---
@@ -303,12 +302,12 @@ More in [bench/README.md](bench/README.md).
 
 ![The verdict](docs/img/verdict.jpg)
 
-**Twelve benchmark tasks are routed through the graph. Passes went from 4 to 7. Three fixed, none lost.** The three:
+**The graph briefs the agent on twelve benchmark tasks. Passes went from 4 before the graph to 7 with it. Three fixed, none lost.** The three:
 a multi-asset portfolio risk model (`dcc-garch-portfolio-var`), the showcase task (`evt-pot-var`), and reading
 debt amounts out of SEC 8-K filings (`sec-8k-event-alpha`).
 
-**The showcase task** (extreme-loss risk on the S&P 500) passed 4 of 7 benchmark runs before graph routing.
-**Routed through the graph: 6 runs, 6 passes.** Its baseline run passed 5 of 6 hidden tests; the routed run passed
+**The showcase task** (extreme-loss risk on the S&P 500) passed 4 of 7 benchmark runs before the graph.
+**With the graph: 6 runs, 6 passes.** The last run before the graph passed 5 of 6 hidden tests; the submitted run passed
 6 of 6.
 
 QuantitativeFinance-Bench, each task graded by its own hidden tests; NVIDIA Nemotron 3 Super 120B on Nebius Token
@@ -322,23 +321,23 @@ Factory throughout. Sources: [docs/EVIDENCE.md](docs/EVIDENCE.md).
    hidden tests ◀── outputs ◀── checks (from the graph) ◀── code (tested functions) ◀┘
 ```
 
-1. **Phrases.** The router reads the task and its small data files and matches the graph's trigger terms.
+1. **Phrases.** Lamuir reads the task and its small data files and matches the graph's trigger terms.
 2. **Cypher.** It seeds the methods `TAGGED` by those phrases, follows `REQUIRES*1..2`, and collects each method's
    `REQUIRES_PARAMETER`, `IMPLEMENTED_BY`, `VALIDATED_BY` and `ON_FAIL` edges, quoting the task's own sentences as
    evidence for each decision.
-3. **Briefing.** The rows become one briefing, sealed with the hash of the store, of the task and of its own text.
-4. **Code.** Inside the sandbox the agent verifies the seal, accepts the briefing all or nothing, and writes its code
+3. **Briefing.** The rows become one briefing, stamped with the hash of the store, of the task and of its own text.
+4. **Code.** Inside the sandbox the agent verifies the stamp, accepts the briefing all or nothing, and writes its code
    with the tested functions importable.
 5. **Checks and grade.** The checks the graph named run on the results; the benchmark's hidden tests grade the
    outputs.
 
 **Receipts from the showcase task:** 19 Cypher queries; 11 knowledge nodes returned, 9 put into the briefing; 4,036
-logged calls to the tested functions; 6 of 6 hidden tests.
+recorded calls to the tested functions; 6 of 6 hidden tests.
 
-![Every clue leaves fingerprints: from graph to grader](docs/img/brief.jpg)
+![Every clue leaves a trail: from graph to grader](docs/img/brief.jpg)
 
 Deeper: [docs/ontology.md](docs/ontology.md) (what every node and edge means, and why),
-[docs/router.md](docs/router.md) (matching, evidence, the hash chain).
+[docs/router.md](docs/router.md) (how a task is matched to the graph, evidence, the hash chain).
 
 ## Disclosures
 
@@ -346,9 +345,9 @@ Deeper: [docs/ontology.md](docs/ontology.md) (what every node and edge means, an
   reference functions and knowledge cards. In this repo they sit inside `bench/versions/v20114/` (`solve.py`,
   `solver_agent_v205l.py`, `mini_driver.py`, `msw/`, `msw_session/`, `peek_data_v7.py`, `profile_data.py`, `qfref/`),
   with the benchmark runner in `bench/scripts/` and `bench/docker/`.
-- **Built during the contest (from November 11, 2026):** the Relate graph and router (`lamuir_router/`, `store/`); the
-  run-evidence export (`docs/trace/data/`); the method packages
-  (`bench/versions/v20114/qfref/qfref/entries/graph_packages.json`), the agent's graph-route step and later changes
+- **Built during the contest (from November 11, 2026):** the Relate graph and the code that queries it (`lamuir_router/`, `store/`); the
+  run-evidence export (`docs/trace/data/`); the five end-to-end methods
+  (`bench/versions/v20114/qfref/qfref/entries/graph_packages.json`), the step where the agent consults the graph and later changes
   (listed in `bench/versions/v20114/CHANGES.md`); the `--graph-route` option of `bench/scripts/run_qfbench.py`; the
   evaluations and evidence (`eval/`, `evidence/`, `bench/runs/`); the tests (`tests/`); the demos (`demo/`, `docs/`).
 - **AI tools:** Claude Code (Anthropic) wrote most of the code and documentation under the authors' direction; Codex
@@ -357,7 +356,7 @@ Deeper: [docs/ontology.md](docs/ontology.md) (what every node and edge means, an
   for full benchmark runs. The demo, the graph and the tests need no key.
 - **Third-party material:** numpy, pandas and scipy docstrings (BSD-3-Clause) and arch docstrings (NCSA) quoted in
   knowledge cards; Relate WASM (Apache-2.0) in the story demo and the trace viewer; QuantitativeFinance-Bench task
-  sentences (CC BY-NC 4.0) in route records and the demo; fonts under SIL OFL 1.1 and Apache-2.0. Details:
+  sentences (CC BY-NC 4.0) in the recorded graph lookups and the demo; fonts under SIL OFL 1.1 and Apache-2.0. Details:
   [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - **Audio:** the narration is synthesized speech generated locally with Qwen3-TTS (Apache-2.0). There is no
   third-party music and no sound effects; the narration clips are the film's only audio.
