@@ -2,7 +2,7 @@
 
 **Models guess. Graphs know.** An AI coding agent for quantitative finance, briefed by a Relate knowledge graph before it writes a line of code.
 
-**[▶ Watch the 2-minute video](<VIDEO_URL>)** · **[Try the live demo](https://mindalchemist-ai.github.io/lamuir-relate/)**: the real graph runs in your browser tab, no install, no key · [Run it locally in 60 seconds](#4-setup-and-run)
+**[▶ Watch the 2-minute video](https://www.youtube.com/watch?v=cSBleK9rU0k)** · **[Try the live demo](https://mindalchemist-ai.github.io/lamuir-relate/)**: the real graph runs in your browser tab, no install, no key · [Run it locally in 60 seconds](#4-setup-and-run)
 
 [![The Number That Looked Right: the story demo](docs/img/cover.jpg)](https://mindalchemist-ai.github.io/lamuir-relate/)
 
