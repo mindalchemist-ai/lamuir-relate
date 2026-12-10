@@ -2,9 +2,9 @@
 
 **Models guess. Graphs know.** An AI coding agent for quantitative finance, briefed by a Relate knowledge graph before it writes a line of code.
 
-**[▶ Watch the 2-minute video](<VIDEO_URL>)** · **[Try the live demo](<DEMO_URL>)**: the real graph runs in your browser tab, no install, no key · [Run it locally in 60 seconds](#4-setup-and-run)
+**[▶ Watch the 2-minute video](<VIDEO_URL>)** · **[Try the live demo](https://mindalchemist-ai.github.io/lamuir-relate/)**: the real graph runs in your browser tab, no install, no key · [Run it locally in 60 seconds](#4-setup-and-run)
 
-[![The Number That Looked Right: the story demo](docs/img/cover.jpg)](<DEMO_URL>)
+[![The Number That Looked Right: the story demo](docs/img/cover.jpg)](https://mindalchemist-ai.github.io/lamuir-relate/)
 
 Lamuir turns everything it knows into a graph that ships inside the repo and runs embedded in Relate. Before the agent
 writes a single line of code, the graph briefs it: which method the task calls for, which decisions that method
@@ -174,7 +174,7 @@ greater than."*) and, for `alpha`, reads the value from the task's parameter fil
 Python 3.11+.
 
 ```bash
-git clone <REPO_URL> lamuir-relate && cd lamuir-relate
+git clone https://github.com/mindalchemist-ai/lamuir-relate.git lamuir-relate && cd lamuir-relate
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python3 demo/briefing.py
